@@ -209,10 +209,13 @@ const Index = () => {
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
             <span className="h-2 w-2 rounded-full bg-primary animate-pulse" /> {t.liveBadge}
           </span>
-          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[0.95] tracking-tighter md:text-7xl lg:text-8xl">
-            {t.heroLine1} <span className="text-chaos italic">{t.heroAll}</span><br />
-            {t.heroLine2}<br />
-            <span className="text-chaos">{t.heroLine3}</span>
+          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">
+            <span className="inline-block">{t.heroLine1}</span>{" "}
+            <span className="inline-block px-2 text-chaos italic">{t.heroAll}</span>
+            <br />
+            <span className="inline-block">{t.heroLine2}</span>
+            <br />
+            <span className="inline-block px-2 text-chaos">{t.heroLine3}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl whitespace-pre-line text-base text-muted-foreground md:text-lg">
             {t.heroSub}
