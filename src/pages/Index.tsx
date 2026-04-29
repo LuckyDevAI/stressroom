@@ -54,9 +54,14 @@ const Index = () => {
     setPromptIdx(Math.floor(Math.random() * 5));
     const storedIntensity = Number(localStorage.getItem("sr_intensity"));
     if (storedIntensity >= 1 && storedIntensity <= 10) setIntensity(storedIntensity);
+    const storedMethod = localStorage.getItem("sr_method") as Method | null;
+    if (storedMethod && ["burn","explode","shred","vortex"].includes(storedMethod)) {
+      setMethod(storedMethod);
+    }
   }, []);
 
   useEffect(() => { localStorage.setItem("sr_intensity", String(intensity)); }, [intensity]);
+  useEffect(() => { localStorage.setItem("sr_method", method); }, [method]);
 
   useEffect(() => {
     localStorage.setItem("sr_lang", lang);
