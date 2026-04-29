@@ -64,6 +64,8 @@ export interface Translation {
   steps: { n: string; t: string; d: string }[];
   footer: string;
   language: string;
+  intensity?: string;
+  intensityHint?: (n: number) => string;
 }
 
 const T: Record<LangCode, Translation> = {
