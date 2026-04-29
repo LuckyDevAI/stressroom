@@ -250,35 +250,41 @@ const Index = () => {
               <span>{t.charCount(text.length)}</span>
               <div className="flex items-center gap-3">
                 {stt.isSupported && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-start gap-3">
                     <MicLevelMeter active={isListening} />
-                    <button
-                      type="button"
-                      onClick={() => setTtsEnabled((v) => !v)}
-                      aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
-                      title={ttsEnabled ? "Voice ON" : "Voice OFF"}
-                      className={`inline-flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-widest transition-all ${
-                        ttsEnabled
-                          ? "border-primary bg-primary/20 text-primary shadow-glow"
-                          : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
-                      }`}
-                    >
-                      {ttsEnabled ? <Volume2 className="h-6 w-6" /> : <VolumeX className="h-6 w-6" />}
-                      TTS
-                    </button>
-                    <button
-                      type="button"
-                      onClick={stt.toggle}
-                      aria-label={isListening ? "Stop microphone" : "Start microphone"}
-                      className={`inline-flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-widest transition-all ${
-                        isListening
-                          ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
-                          : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
-                      }`}
-                    >
-                      {isListening ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
-                      {isListening ? "REC" : "MIC"}
-                    </button>
+                    <div className="flex flex-col items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setTtsEnabled((v) => !v)}
+                        aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
+                        title={ttsEnabled ? "Voice ON" : "Voice OFF"}
+                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all ${
+                          ttsEnabled
+                            ? "border-primary bg-primary/20 text-primary shadow-glow"
+                            : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
+                        }`}
+                      >
+                        {ttsEnabled ? <Volume2 className="h-6 w-6" /> : <VolumeX className="h-6 w-6" />}
+                      </button>
+                      <span className={`font-display text-[11px] font-bold uppercase tracking-widest ${ttsEnabled ? "text-primary" : "text-muted-foreground"}`}>TTS</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={stt.toggle}
+                        aria-label={isListening ? "Stop microphone" : "Start microphone"}
+                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all ${
+                          isListening
+                            ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
+                            : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
+                        }`}
+                      >
+                        {isListening ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
+                      </button>
+                      <span className={`font-display text-[11px] font-bold uppercase tracking-widest ${isListening ? "text-primary" : "text-muted-foreground"}`}>
+                        {isListening ? "REC" : "MIC"}
+                      </span>
+                    </div>
                   </div>
                 )}
                 <span className="uppercase">{t.noSave}</span>
