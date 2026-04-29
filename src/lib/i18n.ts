@@ -475,7 +475,7 @@ const T: Record<LangCode, Translation> = {
   it: {
     tagline: "STRESS ROOM", brandSub: "Senza filtro. Senza memoria. Senza pietà.", obliterated: "distrutti", liveBadge: "Valvola di sfogo in diretta",
     heroLine1: "Tira", heroAll: "tutto", heroLine2: "fuori come", heroLine3: "mai prima.",
-    heroSub: "Scrivi la rabbia, lo sfogo, ciò che non puoi dire. Scegli come distruggerlo. Guardalo sparire per sempre.",
+    heroSub: "Scrivi la rabbia, lo sfogo,\nciò che non puoi dire.\nScegli come distruggerlo.\nGuardalo sparire per sempre.",
     ventLabel: "Lo Sfogo",
     prompts: ["Cosa ti sta divorando adesso?","A chi vuoi mandarne quattro?","Cosa ha tentato di toglierti oggi?","Sputa fuori quello che non osi dire.","Qual è il pensiero più forte nella tua testa?"],
     placeholder: "VAI. TUTTO MAIUSCOLO SE SERVE. NESSUNO LEGGE.",
