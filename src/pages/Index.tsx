@@ -217,7 +217,7 @@ const Index = () => {
             <br />
             <span className="inline-block px-2 text-chaos">{t.heroLine3}</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl whitespace-pre-line text-base text-muted-foreground md:text-lg">
+          <p className="mx-auto mt-6 max-w-xl whitespace-pre-line text-base leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed">
             {t.heroSub}
           </p>
         </section>
