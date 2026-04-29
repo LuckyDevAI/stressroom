@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
-import { Flame, Zap, Scissors, Wind, Skull, Sparkles, Mic, MicOff } from "lucide-react";
+import { Flame, Zap, Scissors, Wind, Skull, Sparkles, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import IntensitySlider from "@/components/IntensitySlider";
 import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint } from "@/lib/i18n";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import MicLevelMeter from "@/components/MicLevelMeter";
+import { supabase } from "@/integrations/supabase/client";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -43,7 +44,11 @@ const Index = () => {
   const [count, setCount] = useState(0);
   const [shake, setShake] = useState(false);
   const [promptIdx, setPromptIdx] = useState(0);
+  const [ttsEnabled, setTtsEnabled] = useState(true);
+  const [roast, setRoast] = useState<string | null>(null);
+  const [roastLoading, setRoastLoading] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const t = useMemo(() => getTranslation(lang), [lang]);
   const langInfo = useMemo(() => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0], [lang]);
@@ -66,10 +71,13 @@ const Index = () => {
     if (storedMethod && ["burn","explode","shred","vortex"].includes(storedMethod)) {
       setMethod(storedMethod);
     }
+    const storedTts = localStorage.getItem("sr_tts");
+    if (storedTts !== null) setTtsEnabled(storedTts === "1");
   }, []);
 
   useEffect(() => { localStorage.setItem("sr_intensity", String(intensity)); }, [intensity]);
   useEffect(() => { localStorage.setItem("sr_method", method); }, [method]);
+  useEffect(() => { localStorage.setItem("sr_tts", ttsEnabled ? "1" : "0"); }, [ttsEnabled]);
 
   useEffect(() => {
     localStorage.setItem("sr_lang", lang);
@@ -87,30 +95,82 @@ const Index = () => {
     setTimeout(() => setShake(false), base);
   };
 
-  const obliterate = () => {
-    if (!text.trim()) { triggerShake(); return; }
-    const id = Date.now();
-    setDestroying({ id, text: text.trim(), method, intensity });
-    setText("");
-    triggerShake(true);
+  const playTTS = async (roastText: string) => {
+    try {
+      const { data, error } = await supabase.functions.invoke("tts-speak", {
+        body: { text: roastText },
+      });
+      if (error) throw error;
+      // data is a Blob when content-type is audio/mpeg
+      const blob = data instanceof Blob ? data : new Blob([data], { type: "audio/mpeg" });
+      const url = URL.createObjectURL(blob);
+      if (audioRef.current) { audioRef.current.pause(); }
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.onended = () => URL.revokeObjectURL(url);
+      await audio.play();
+    } catch (e) {
+      console.warn("TTS failed:", e);
+    }
+  };
 
+  const fetchRoast = async (input: string): Promise<string | null> => {
+    setRoastLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("roast-validate", {
+        body: { text: input, lang },
+      });
+      if (error) throw error;
+      const r = (data as any)?.roast as string | undefined;
+      return r && r.length > 0 ? r : null;
+    } catch (e) {
+      console.warn("roast failed:", e);
+      return null;
+    } finally {
+      setRoastLoading(false);
+    }
+  };
+
+  const runConfetti = () => {
     const colors = ["#ef2b2b", "#ff7a1a", "#ffd11a", "#22c55e", "#1aa3ff"];
-    const k = intensity / 10;                              // 0.1 → 1.0
-    const main = Math.round(20 + 200 * k);                 // 22 → 220
-    const side = Math.round(10 + 140 * k);                 // 14 → 150
-    const velocity = 30 + 50 * k;                          // 35 → 80
-    const spread = 50 + 70 * k;                            // 57 → 120
-    const scalar = 0.8 + 0.7 * k;                          // 0.87 → 1.5
+    const k = intensity / 10;
+    const main = Math.round(20 + 200 * k);
+    const side = Math.round(10 + 140 * k);
+    const velocity = 30 + 50 * k;
+    const spread = 50 + 70 * k;
+    const scalar = 0.8 + 0.7 * k;
     confetti({ particleCount: main, spread, startVelocity: velocity, origin: { y: 0.55 }, colors, shapes: ["square", "circle"], scalar });
     if (intensity >= 3) {
       setTimeout(() => confetti({ particleCount: side, angle: 60, spread: spread * 0.8, origin: { x: 0, y: 0.7 }, colors, scalar }), 150);
       setTimeout(() => confetti({ particleCount: side, angle: 120, spread: spread * 0.8, origin: { x: 1, y: 0.7 }, colors, scalar }), 250);
     }
     if (intensity >= 8) {
-      // extra burst from above for max chaos
       setTimeout(() => confetti({ particleCount: Math.round(side * 1.2), startVelocity: velocity * 1.2, spread: 160, origin: { y: 0.2 }, colors, scalar }), 400);
     }
+  };
 
+  const obliterate = async () => {
+    if (!text.trim()) { triggerShake(); return; }
+    const id = Date.now();
+    const userText = text.trim();
+    setText("");
+    triggerShake(true);
+
+    // 1) Fetch roast from OpenRouter
+    const roastText = await fetchRoast(userText);
+
+    // 2) Show roast on screen for 5s, fire TTS in parallel
+    if (roastText) {
+      setRoast(roastText);
+      if (ttsEnabled) playTTS(roastText);
+      await new Promise((r) => setTimeout(r, 5000));
+      setRoast(null);
+    }
+
+    // 3) Fire destruction animation + confetti
+    setDestroying({ id, text: userText, method, intensity });
+    triggerShake(true);
+    runConfetti();
     setCount((c) => c + 1);
     setTimeout(() => setDestroying(null), 1800);
   };
@@ -141,6 +201,19 @@ const Index = () => {
               <span className="font-display text-sm font-bold">{count}</span>
               <span className="text-xs text-muted-foreground">{t.obliterated}</span>
             </div>
+            <button
+              type="button"
+              onClick={() => setTtsEnabled((v) => !v)}
+              aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
+              title={ttsEnabled ? "Voice ON" : "Voice OFF"}
+              className={`grid h-10 w-10 place-items-center rounded-full border transition-all ${
+                ttsEnabled
+                  ? "border-primary bg-primary/15 text-primary shadow-glow"
+                  : "border-border bg-card/60 text-muted-foreground hover:border-primary/50"
+              }`}
+            >
+              {ttsEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            </button>
             <LanguageSwitcher value={lang} onChange={setLang} label={t.language} />
           </div>
         </header>
@@ -242,9 +315,10 @@ const Index = () => {
 
             <button
               onClick={obliterate}
+              disabled={roastLoading}
               className="mt-6 group relative w-full overflow-hidden rounded-2xl bg-chaos px-6 py-5 font-display text-xl font-extrabold uppercase tracking-wider text-primary-foreground shadow-chaos transition-transform hover:scale-[1.02] active:scale-[0.98] md:text-2xl"
             >
-              <span className="relative z-10">{t.cta}</span>
+              <span className="relative z-10">{roastLoading ? "…" : t.cta}</span>
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-electric/0 via-electric/40 to-electric/0 transition-transform duration-700 group-hover:translate-x-full" />
             </button>
           </div>
@@ -266,9 +340,23 @@ const Index = () => {
       </main>
 
       {destroying && <DestructionOverlay vented={destroying} />}
+      {roast && <RoastOverlay text={roast} ttsOn={ttsEnabled} />}
     </div>
   );
 };
+
+const RoastOverlay = ({ text, ttsOn }: { text: string; ttsOn: boolean }) => (
+  <div className="fixed inset-0 z-40 flex items-center justify-center bg-background/85 backdrop-blur-md animate-fade-in">
+    <div className="relative mx-6 max-w-3xl rounded-3xl border-2 border-primary bg-card/90 p-8 shadow-chaos md:p-12">
+      <div className="absolute -top-3 left-6 rounded-full bg-chaos px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground">
+        {ttsOn ? "🔊 SCREAMROOM SAYS" : "SCREAMROOM SAYS"}
+      </div>
+      <p className="font-display text-2xl font-extrabold uppercase leading-tight text-foreground md:text-4xl">
+        {text}
+      </p>
+    </div>
+  </div>
+);
 
 const DestructionOverlay = ({ vented }: { vented: Vented }) => {
   const { text, method, intensity } = vented;
