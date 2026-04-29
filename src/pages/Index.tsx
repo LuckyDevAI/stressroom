@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
-import { Flame, Zap, Scissors, Wind, Skull, Sparkles } from "lucide-react";
+import { Flame, Zap, Scissors, Wind, Skull, Sparkles, Mic, MicOff } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import IntensitySlider from "@/components/IntensitySlider";
 import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint } from "@/lib/i18n";
+import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -48,6 +49,12 @@ const Index = () => {
   const isRTL = !!langInfo.rtl;
   const intensityLabel = getIntensityLabel(lang);
   const intensityHints = getIntensityHint(lang);
+
+  const stt = useSpeechRecognition({
+    language: lang,
+    onFinalText: (chunk) => setText((prev) => (prev ? prev + " " : "") + chunk.trim()),
+  });
+  const isListening = stt.status === "listening" || stt.status === "processing";
 
   useEffect(() => {
     setLang(detectLang());
@@ -163,16 +170,41 @@ const Index = () => {
             <textarea
               id="vent"
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => setText(e.target.value.toUpperCase())}
               placeholder={t.placeholder}
               rows={6}
               dir={isRTL ? "rtl" : "ltr"}
-              className="w-full resize-none rounded-2xl border border-border bg-background/60 p-5 font-body text-lg leading-snug text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/20"
+              className="w-full resize-none rounded-2xl border border-border bg-background/60 p-5 font-body text-lg uppercase leading-snug text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/20"
             />
+            {stt.interim && (
+              <p className="mt-2 rounded-lg bg-primary/10 px-3 py-2 text-sm uppercase italic text-primary">
+                {stt.interim}
+              </p>
+            )}
+            {stt.error && (
+              <p className="mt-2 text-xs uppercase text-destructive">{stt.error}</p>
+            )}
 
             <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
               <span>{t.charCount(text.length)}</span>
-              <span>{t.noSave}</span>
+              <div className="flex items-center gap-3">
+                {stt.isSupported && (
+                  <button
+                    type="button"
+                    onClick={stt.toggle}
+                    aria-label={isListening ? "Stop microphone" : "Start microphone"}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-display text-[11px] font-bold uppercase tracking-widest transition-all ${
+                      isListening
+                        ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
+                        : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
+                    }`}
+                  >
+                    {isListening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                    {isListening ? "REC" : "MIC"}
+                  </button>
+                )}
+                <span className="uppercase">{t.noSave}</span>
+              </div>
             </div>
 
             <div className="mt-6">
