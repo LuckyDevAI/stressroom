@@ -261,13 +261,13 @@ const Index = () => {
                         onClick={() => setTtsEnabled((v) => !v)}
                         aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
                         title={ttsEnabled ? "Voice ON" : "Voice OFF"}
-                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all ${
+                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-glow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           ttsEnabled
                             ? "border-primary bg-primary/20 text-primary shadow-glow"
                             : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
                         }`}
                       >
-                        {ttsEnabled ? <Volume2 className="h-6 w-6" /> : <VolumeX className="h-6 w-6" />}
+                        {ttsEnabled ? <Volume2 className="h-6 w-6 transition-transform group-active:scale-90" /> : <VolumeX className="h-6 w-6" />}
                       </button>
                       <span className={`font-display text-[11px] font-bold uppercase tracking-widest ${ttsEnabled ? "text-primary" : "text-muted-foreground"}`}>TTS</span>
                     </div>
@@ -276,7 +276,7 @@ const Index = () => {
                         type="button"
                         onClick={stt.toggle}
                         aria-label={isListening ? "Stop microphone" : "Start microphone"}
-                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all ${
+                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-glow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           isListening
                             ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
                             : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
