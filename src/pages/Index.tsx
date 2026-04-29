@@ -230,10 +230,11 @@ const Index = () => {
 };
 
 const DestructionOverlay = ({ vented }: { vented: Vented }) => {
-  const { text, method } = vented;
+  const { text, method, intensity } = vented;
+  const k = intensity / 10;
 
   if (method === "shred") {
-    const strips = 14;
+    const strips = Math.max(4, Math.round(4 + 16 * k));   // 6 → 20
     const arr = Array.from({ length: strips });
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
@@ -243,8 +244,8 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
               key={i}
               className="relative h-64 flex-1 overflow-hidden"
               style={{
-                animation: `shred 1.4s cubic-bezier(.6,.04,.98,.34) ${i * 0.04}s forwards`,
-                ["--r" as string]: `${(Math.random() - 0.5) * 40}deg`,
+                animation: `shred ${1.6 - 0.6 * k}s cubic-bezier(.6,.04,.98,.34) ${i * 0.04}s forwards`,
+                ["--r" as string]: `${(Math.random() - 0.5) * 20 + (Math.random() - 0.5) * 60 * k}deg`,
               }}
             >
               <div
@@ -262,6 +263,10 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
 
   if (method === "explode") {
     const letters = Array.from(text);
+    const reach = 400 + 1200 * k;     // 520 → 1600
+    const reachY = 300 + 1000 * k;
+    const rot = 360 + 1440 * k;
+    const stagger = 0.04 - 0.03 * k;  // tighter at high intensity
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
         <div className="flex max-w-[90vw] flex-wrap justify-center font-display text-4xl font-extrabold text-chaos md:text-6xl">
@@ -270,10 +275,10 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
               key={i}
               className="inline-block"
               style={{
-                animation: `explode 1.2s cubic-bezier(.5,.5,.2,1) ${i * 0.015}s forwards`,
-                ["--tx" as string]: `${(Math.random() - 0.5) * 1200}px`,
-                ["--ty" as string]: `${(Math.random() - 0.5) * 1000}px`,
-                ["--rot" as string]: `${(Math.random() - 0.5) * 1440}deg`,
+                animation: `explode ${1.6 - 0.5 * k}s cubic-bezier(.5,.5,.2,1) ${i * Math.max(0.005, stagger)}s forwards`,
+                ["--tx" as string]: `${(Math.random() - 0.5) * reach}px`,
+                ["--ty" as string]: `${(Math.random() - 0.5) * reachY}px`,
+                ["--rot" as string]: `${(Math.random() - 0.5) * rot}deg`,
               }}
             >
               {ch === " " ? "\u00A0" : ch}
