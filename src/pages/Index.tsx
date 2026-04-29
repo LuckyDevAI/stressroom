@@ -5,6 +5,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import IntensitySlider from "@/components/IntensitySlider";
 import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint } from "@/lib/i18n";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
+import MicLevelMeter from "@/components/MicLevelMeter";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -189,19 +190,22 @@ const Index = () => {
               <span>{t.charCount(text.length)}</span>
               <div className="flex items-center gap-3">
                 {stt.isSupported && (
-                  <button
-                    type="button"
-                    onClick={stt.toggle}
-                    aria-label={isListening ? "Stop microphone" : "Start microphone"}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-display text-[11px] font-bold uppercase tracking-widest transition-all ${
-                      isListening
-                        ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
-                        : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
-                    }`}
-                  >
-                    {isListening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
-                    {isListening ? "REC" : "MIC"}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <MicLevelMeter active={isListening} />
+                    <button
+                      type="button"
+                      onClick={stt.toggle}
+                      aria-label={isListening ? "Stop microphone" : "Start microphone"}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-display text-[11px] font-bold uppercase tracking-widest transition-all ${
+                        isListening
+                          ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
+                          : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
+                      }`}
+                    >
+                      {isListening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                      {isListening ? "REC" : "MIC"}
+                    </button>
+                  </div>
                 )}
                 <span className="uppercase">{t.noSave}</span>
               </div>
