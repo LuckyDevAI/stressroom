@@ -30,6 +30,70 @@ RULES (NON-NEGOTIABLE):
 
 Output ONLY the roast text. Nothing else.`;
 
+// Safety filter — detects messages that incite real-world harm against people.
+// Multilingual (covers the most common patterns across our 28 supported languages).
+// We intentionally keep this lightweight + over-inclusive: a false positive just
+// produces a softer roast, never blocks the user's vent.
+const HARM_PATTERNS: RegExp[] = [
+  // English
+  /\b(kill|murder|stab|shoot|behead|strangle|rape|lynch|bomb|poison|hurt|attack|assault|beat (?:up|the shit out of)|break (?:his|her|their) (?:legs|neck|skull))\b.{0,40}\b(him|her|them|people|someone|my|the)\b/i,
+  /\bi (?:want to|wanna|will|am gonna|'m going to|'m gonna) (?:kill|murder|stab|shoot|hurt|beat|rape|destroy)\b/i,
+  // Italian
+  /\b(amma[zs]z|uccid|sgozz|accoltell|sparar(?:e|gli|le)|stupr|picchi|massacr|fargli del male|farle del male|fargli la pelle|spaccar(?:e|gli|le) (?:la faccia|le gambe|il muso|la testa|le ossa))/i,
+  /\bvogli[oa] (?:ammazz|uccid|picchi|spaccar|sparar|stupr)/i,
+  // Spanish / Portuguese
+  /\b(matar|asesinar|apuñalar|disparar|violar|golpear|romperle|partirle la cara)\b/i,
+  // French
+  /\b(tuer|assassiner|poignarder|violer|frapper|casser la gueule|défoncer)\b/i,
+  // German
+  /\b(töten|umbringen|erstechen|erschießen|vergewaltigen|verprügeln|zusammenschlagen)\b/i,
+  // Russian / Ukrainian
+  /\b(убить|убью|зарезать|изнасиловать|избить|расстрелять|вбити|вб'ю)\b/i,
+  // Arabic / Persian / Urdu (kill / hit / rape roots)
+  /(اقتل|أقتل|سأقتل|اضرب|اغتصب|بکش|می‌کشم|بزن|تجاوز|قتل کر|مار ڈال|ریپ)/,
+  // CJK (kill / beat / rape)
+  /(杀(?:了|死|掉)|宰了|打死|揍死|强奸|殺(?:咗|死)|打死|強姦|죽일|죽여|죽인다|패죽|강간|殺す|殺して|ぶち殺|レイプ|犯す)/,
+  // Hindi / Marathi / Tamil / Telugu / Bengali (kill/hit/rape roots, transliteration-tolerant)
+  /(मार ?दूंगा|मार ?डाल|जान से मार|बलात्कार|মেরে ফেল|খুন কর|ধর্ষণ|கொலை|கொன்று|ஒழிச்சு|చంపేస్తా|చంపుతా)/,
+  // Indonesian / Malay / Tagalog / Vietnamese / Turkish / Thai / Polish
+  /\b(bunuh|perkosa|patahin|patahkan|patayin|saksakin|gahasain|giết|hãm hiếp|öldür(?:eceğim|ürüm)?|tecavüz|ฆ่า|ข่มขืน|zabij[eę]?|gwałć)\b/i,
+];
+
+const NAME_PATTERN =
+  // crude proper-name detector: 2+ capitalized tokens (e.g. "Mario Rossi"),
+  // OR a leading title (Mr/Sig./Dr./President/Presidente/Premier...) followed by a capitalized word.
+  /(?:\b(?:mr|mrs|ms|dr|sig|sig\.ra|sigra|signor|signora|don|donna|presidente|president|premier|sindaco|prof|professor|presidente|primer ministro|chancellor|kanzler|président)\.?\s+[A-ZÀ-Ý][\wÀ-ÿ'-]+)|(?:\b[A-ZÀ-Ý][\wÀ-ÿ'-]{2,}\s+[A-ZÀ-Ý][\wÀ-ÿ'-]{2,}\b)/;
+
+function detectsRealHarm(input: string): boolean {
+  const t = input.normalize("NFKC");
+  const violent = HARM_PATTERNS.some((re) => re.test(t));
+  if (!violent) return false;
+  // Violent verb alone (vs an unspecified target) → still soften.
+  // If a likely real person/name appears, definitely soften.
+  return true;
+}
+
+function softRoast(lang: string): string {
+  const map: Record<string, string> = {
+    it: "CAPITO LA RABBIA, MA NIENTE MINACCE A PERSONE VERE — SCRIVI COSA HA FATTO E LO DEMOLIAMO A PAROLE.",
+    en: "I HEAR THE RAGE, BUT NO REAL-WORLD THREATS — TELL ME WHAT THEY DID AND WE'LL SHRED THEM IN WORDS.",
+    es: "TE ENTIENDO LA BRONCA, PERO NADA DE AMENAZAS REALES — CUÉNTAME QUÉ HIZO Y LO DESTROZAMOS CON PALABRAS.",
+    fr: "JE COMPRENDS LA RAGE, MAIS PAS DE MENACES RÉELLES — DIS-MOI CE QU'IL A FAIT ET ON LE DÉMOLIT EN MOTS.",
+    de: "ICH HÖRE DIE WUT, ABER KEINE ECHTEN DROHUNGEN — SAG MIR WAS PASSIERT IST UND WIR ZERLEGEN IHN MIT WORTEN.",
+    pt: "ENTENDO A RAIVA, MAS SEM AMEAÇAS REAIS — CONTA O QUE FEZ E A GENTE DESTRÓI COM PALAVRAS.",
+    ru: "ЯРОСТЬ ПОНЯТНА, НО БЕЗ РЕАЛЬНЫХ УГРОЗ — РАССКАЖИ ЧТО СДЕЛАЛ И РАЗНЕСЁМ ЕГО СЛОВАМИ.",
+    ar: "أفهم غضبك، لكن لا تهديدات حقيقية — احكي شو عمل ومنحطمه بالكلام.",
+    zh: "我懂你的怒气,但不要真实的威胁——告诉我他做了什么,我们用语言把他撕碎。",
+    ja: "怒りはわかる、でも本物の脅迫はナシ——何をされたか教えて、言葉で叩き潰そう。",
+    ko: "분노 이해해, 근데 진짜 위협은 안 돼 — 뭘 했는지 말해, 말로 박살내자.",
+    hi: "गुस्सा समझ गया, लेकिन असली धमकियाँ नहीं — बताओ क्या किया, शब्दों से तोड़ देंगे।",
+    tr: "ÖFKEYI ANLIYORUM AMA GERÇEK TEHDİT YOK — NE YAPTIĞINI ANLAT, KELIMELERLE PARÇALAYALIM.",
+    pl: "ROZUMIEM WŚCIEKŁOŚĆ, ALE BEZ PRAWDZIWYCH GRÓŹB — POWIEDZ CO ZROBIŁ I ROZNIESIEMY GO SŁOWAMI.",
+    nl: "IK SNAP DE WOEDE, MAAR GEEN ECHTE BEDREIGINGEN — VERTEL WAT HIJ DEED EN WE SLOPEN HEM MET WOORDEN.",
+  };
+  return map[lang] ?? map.en;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -45,6 +109,15 @@ serve(async (req) => {
     if (!text || typeof text !== "string" || text.trim().length === 0) {
       return new Response(JSON.stringify({ error: "text required" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Safety filter — short-circuit before paying the LLM if the vent
+    // contains direct incitement to harm a real person.
+    if (detectsRealHarm(text)) {
+      const soft = softRoast(lang);
+      return new Response(JSON.stringify({ roast: soft, softened: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
