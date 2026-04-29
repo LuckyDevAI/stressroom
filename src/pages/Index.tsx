@@ -1,44 +1,64 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Flame, Zap, Scissors, Wind, Skull, Sparkles } from "lucide-react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { LANGUAGES, LangCode, getTranslation } from "@/lib/i18n";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
-const PROMPTS = [
-  "What's eating you alive right now?",
-  "Who do you need to tell off?",
-  "What did today try to take from you?",
-  "Spit out the thing you can't say out loud.",
-  "What's the loudest thought in your head?",
+const METHOD_META: { id: Method; icon: typeof Flame }[] = [
+  { id: "burn",    icon: Flame },
+  { id: "explode", icon: Zap },
+  { id: "shred",   icon: Scissors },
+  { id: "vortex",  icon: Wind },
 ];
 
-const METHODS: { id: Method; label: string; icon: typeof Flame; desc: string }[] = [
-  { id: "burn", label: "BURN IT", icon: Flame, desc: "Set the words on fire" },
-  { id: "explode", label: "BLOW IT UP", icon: Zap, desc: "Detonate every letter" },
-  { id: "shred", label: "SHRED IT", icon: Scissors, desc: "Tear it into ribbons" },
-  { id: "vortex", label: "VOID IT", icon: Wind, desc: "Suck it into the abyss" },
-];
+interface Vented { id: number; text: string; method: Method; }
 
-interface Vented {
-  id: number;
-  text: string;
-  method: Method;
-}
+const detectLang = (): LangCode => {
+  const stored = typeof window !== "undefined" ? (localStorage.getItem("sr_lang") as LangCode | null) : null;
+  if (stored && LANGUAGES.some((l) => l.code === stored)) return stored;
+  if (typeof navigator === "undefined") return "en";
+  const navLangs = navigator.languages ?? [navigator.language];
+  for (const raw of navLangs) {
+    const lower = raw.toLowerCase();
+    const base = lower.split("-")[0];
+    // special case Cantonese
+    if (lower.startsWith("zh-hk") || lower.startsWith("zh-yue") || lower.startsWith("yue")) return "yue";
+    const match = LANGUAGES.find((l) => l.code === base);
+    if (match) return match.code;
+  }
+  return "en";
+};
 
 const Index = () => {
+  const [lang, setLang] = useState<LangCode>("en");
   const [text, setText] = useState("");
   const [method, setMethod] = useState<Method>("burn");
   const [destroying, setDestroying] = useState<Vented | null>(null);
   const [count, setCount] = useState(0);
   const [shake, setShake] = useState(false);
-  const [prompt] = useState(() => PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
+  const [promptIdx, setPromptIdx] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
 
+  const t = useMemo(() => getTranslation(lang), [lang]);
+  const langInfo = useMemo(() => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0], [lang]);
+  const isRTL = !!langInfo.rtl;
+
+  // Detect once on mount
   useEffect(() => {
-    document.title = "Stress Room — Let it all out";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Scream, vent, and watch your stress get burned, exploded, shredded or sucked into the void. A digital release valve.");
+    setLang(detectLang());
+    setPromptIdx(Math.floor(Math.random() * 5));
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem("sr_lang", lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isRTL ? "rtl" : "ltr";
+    document.title = `${t.tagline} — ${t.heroLine3}`;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", t.heroSub);
+  }, [lang, isRTL, t]);
 
   const triggerShake = (hard = false) => {
     setShake(true);
@@ -46,26 +66,14 @@ const Index = () => {
   };
 
   const obliterate = () => {
-    if (!text.trim()) {
-      triggerShake();
-      return;
-    }
+    if (!text.trim()) { triggerShake(); return; }
     const id = Date.now();
     setDestroying({ id, text: text.trim(), method });
     setText("");
     triggerShake(true);
 
-    // Confetti chaos
     const colors = ["#ef2b2b", "#ff7a1a", "#ffd11a", "#22c55e", "#1aa3ff"];
-    confetti({
-      particleCount: 120,
-      spread: 100,
-      startVelocity: 60,
-      origin: { y: 0.55 },
-      colors,
-      shapes: ["square", "circle"],
-      scalar: 1.3,
-    });
+    confetti({ particleCount: 120, spread: 100, startVelocity: 60, origin: { y: 0.55 }, colors, shapes: ["square", "circle"], scalar: 1.3 });
     setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: 0.7 }, colors }), 150);
     setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors }), 250);
 
@@ -73,53 +81,54 @@ const Index = () => {
     setTimeout(() => setDestroying(null), 1800);
   };
 
+  const prompt = t.prompts[promptIdx % t.prompts.length];
+
   return (
-    <div ref={rootRef} className={`grain relative min-h-screen overflow-hidden ${shake ? "animate-shake-hard" : ""}`}>
-      {/* Floating blobs */}
+    <div ref={rootRef} dir={isRTL ? "rtl" : "ltr"} className={`grain relative min-h-screen overflow-hidden ${shake ? "animate-shake-hard" : ""}`}>
       <div className="pointer-events-none absolute -top-32 -left-32 h-[500px] w-[500px] rounded-full bg-primary/30 blur-3xl animate-blob" />
       <div className="pointer-events-none absolute top-1/3 -right-40 h-[600px] w-[600px] rounded-full bg-secondary/25 blur-3xl animate-blob" style={{ animationDelay: "-6s" }} />
       <div className="pointer-events-none absolute bottom-0 left-1/3 h-[500px] w-[500px] rounded-full bg-accent/30 blur-3xl animate-blob" style={{ animationDelay: "-12s" }} />
 
       <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
-        {/* Header */}
-        <header className="flex items-center justify-between">
+        <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative grid h-11 w-11 place-items-center rounded-2xl bg-chaos shadow-glow">
               <Skull className="h-6 w-6 text-primary-foreground" />
               <span className="absolute inset-0 rounded-2xl animate-pulse-ring" />
             </div>
             <div>
-              <p className="font-display text-xl font-bold tracking-tight">STRESS ROOM</p>
-              <p className="text-xs text-muted-foreground -mt-0.5">No filter. No memory. No mercy.</p>
+              <p className="font-display text-xl font-bold tracking-tight">{t.tagline}</p>
+              <p className="text-xs text-muted-foreground -mt-0.5">{t.brandSub}</p>
             </div>
           </div>
-          <div className="hidden items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 backdrop-blur sm:flex">
-            <Sparkles className="h-4 w-4 text-electric" />
-            <span className="font-display text-sm font-bold">{count}</span>
-            <span className="text-xs text-muted-foreground">obliterated</span>
+          <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 backdrop-blur sm:flex">
+              <Sparkles className="h-4 w-4 text-electric" />
+              <span className="font-display text-sm font-bold">{count}</span>
+              <span className="text-xs text-muted-foreground">{t.obliterated}</span>
+            </div>
+            <LanguageSwitcher value={lang} onChange={setLang} label={t.language} />
           </div>
         </header>
 
-        {/* Hero */}
         <section className="mt-12 text-center md:mt-20">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
-            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" /> Live release valve
+            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" /> {t.liveBadge}
           </span>
           <h1 className="mt-6 font-display text-5xl font-extrabold leading-[0.95] tracking-tighter md:text-7xl lg:text-8xl">
-            Let it <span className="text-chaos italic">all</span><br />
-            out like<br />
-            <span className="text-chaos">never before.</span>
+            {t.heroLine1} <span className="text-chaos italic">{t.heroAll}</span><br />
+            {t.heroLine2}<br />
+            <span className="text-chaos">{t.heroLine3}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground md:text-lg">
-            Type the rage, the rant, the thing you can't say. Pick how to destroy it. Watch it disappear forever.
+            {t.heroSub}
           </p>
         </section>
 
-        {/* Vent box */}
         <section className="relative mt-12 md:mt-16">
           <div className="relative rounded-3xl border-2 border-border bg-card/70 p-6 shadow-chaos backdrop-blur md:p-8">
-            <div className="absolute -top-3 left-6 rounded-full bg-chaos px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground">
-              The Vent
+            <div className={`absolute -top-3 ${isRTL ? "right-6" : "left-6"} rounded-full bg-chaos px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground`}>
+              {t.ventLabel}
             </div>
 
             <label htmlFor="vent" className="mb-3 block text-sm font-medium text-muted-foreground">
@@ -129,36 +138,35 @@ const Index = () => {
               id="vent"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="GO. ALL CAPS IF YOU NEED TO. NO ONE'S READING."
+              placeholder={t.placeholder}
               rows={6}
+              dir={isRTL ? "rtl" : "ltr"}
               className="w-full resize-none rounded-2xl border border-border bg-background/60 p-5 font-body text-lg leading-snug text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/20"
             />
 
             <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-              <span>{text.length} characters of pure honesty</span>
-              <span>Nothing is saved. Ever.</span>
+              <span>{t.charCount(text.length)}</span>
+              <span>{t.noSave}</span>
             </div>
 
-            {/* Method selector */}
             <div className="mt-6">
-              <p className="mb-3 font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">Choose your weapon</p>
+              <p className="mb-3 font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">{t.chooseWeapon}</p>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                {METHODS.map((m) => {
+                {METHOD_META.map((m) => {
                   const Icon = m.icon;
                   const active = method === m.id;
+                  const [label, desc] = t.methods[m.id];
                   return (
                     <button
                       key={m.id}
                       onClick={() => setMethod(m.id)}
                       className={`group relative overflow-hidden rounded-2xl border-2 p-4 text-left transition-all ${
-                        active
-                          ? "border-primary bg-primary/15 shadow-glow"
-                          : "border-border bg-background/40 hover:border-primary/50 hover:bg-primary/5"
+                        active ? "border-primary bg-primary/15 shadow-glow" : "border-border bg-background/40 hover:border-primary/50 hover:bg-primary/5"
                       }`}
                     >
                       <Icon className={`h-6 w-6 ${active ? "text-primary" : "text-foreground"}`} />
-                      <p className="mt-3 font-display text-sm font-bold tracking-tight">{m.label}</p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">{m.desc}</p>
+                      <p className="mt-3 font-display text-sm font-bold tracking-tight">{label}</p>
+                      <p className="mt-0.5 text-[11px] text-muted-foreground">{desc}</p>
                       {active && <div className="absolute inset-x-0 bottom-0 h-1 bg-chaos" />}
                     </button>
                   );
@@ -170,19 +178,14 @@ const Index = () => {
               onClick={obliterate}
               className="mt-6 group relative w-full overflow-hidden rounded-2xl bg-chaos px-6 py-5 font-display text-xl font-extrabold uppercase tracking-wider text-primary-foreground shadow-chaos transition-transform hover:scale-[1.02] active:scale-[0.98] md:text-2xl"
             >
-              <span className="relative z-10">💥 OBLITERATE IT 💥</span>
+              <span className="relative z-10">{t.cta}</span>
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-electric/0 via-electric/40 to-electric/0 transition-transform duration-700 group-hover:translate-x-full" />
             </button>
           </div>
         </section>
 
-        {/* How it feels */}
         <section className="mt-16 grid gap-4 md:grid-cols-3 md:mt-24">
-          {[
-            { n: "01", t: "Type it raw", d: "Whatever's burning a hole in your chest. Spelling? Don't care." },
-            { n: "02", t: "Pick the chaos", d: "Burn, blow up, shred, or send it through a void. Your call." },
-            { n: "03", t: "Watch it die", d: "It's gone. Forever. No screenshots, no logs, no evidence." },
-          ].map((s) => (
+          {t.steps.map((s) => (
             <div key={s.n} className="rounded-2xl border border-border bg-card/50 p-6 backdrop-blur transition-colors hover:border-primary/50">
               <span className="font-display text-3xl font-extrabold text-chaos">{s.n}</span>
               <h3 className="mt-3 font-display text-lg font-bold">{s.t}</h3>
@@ -192,11 +195,10 @@ const Index = () => {
         </section>
 
         <footer className="mt-auto pt-16 text-center text-xs text-muted-foreground">
-          Built for the worst days. <span className="text-primary">Stress Room</span> · 100% local · 0% judgmental
+          {t.footer}
         </footer>
       </main>
 
-      {/* Destruction overlay */}
       {destroying && <DestructionOverlay vented={destroying} />}
     </div>
   );
@@ -234,7 +236,7 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
   }
 
   if (method === "explode") {
-    const letters = text.split("");
+    const letters = Array.from(text);
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
         <div className="flex max-w-[90vw] flex-wrap justify-center font-display text-4xl font-extrabold text-chaos md:text-6xl">
@@ -268,7 +270,6 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
     );
   }
 
-  // burn (default)
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
       <div className="relative">
