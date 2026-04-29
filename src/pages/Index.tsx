@@ -2,7 +2,8 @@ import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Flame, Zap, Scissors, Wind, Skull, Sparkles } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { LANGUAGES, LangCode, getTranslation } from "@/lib/i18n";
+import IntensitySlider from "@/components/IntensitySlider";
+import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint } from "@/lib/i18n";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -13,7 +14,7 @@ const METHOD_META: { id: Method; icon: typeof Flame }[] = [
   { id: "vortex",  icon: Wind },
 ];
 
-interface Vented { id: number; text: string; method: Method; }
+interface Vented { id: number; text: string; method: Method; intensity: number; }
 
 const detectLang = (): LangCode => {
   const stored = typeof window !== "undefined" ? (localStorage.getItem("sr_lang") as LangCode | null) : null;
@@ -35,6 +36,7 @@ const Index = () => {
   const [lang, setLang] = useState<LangCode>("en");
   const [text, setText] = useState("");
   const [method, setMethod] = useState<Method>("burn");
+  const [intensity, setIntensity] = useState<number>(7);
   const [destroying, setDestroying] = useState<Vented | null>(null);
   const [count, setCount] = useState(0);
   const [shake, setShake] = useState(false);
@@ -44,12 +46,17 @@ const Index = () => {
   const t = useMemo(() => getTranslation(lang), [lang]);
   const langInfo = useMemo(() => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0], [lang]);
   const isRTL = !!langInfo.rtl;
+  const intensityLabel = getIntensityLabel(lang);
+  const intensityHints = getIntensityHint(lang);
 
-  // Detect once on mount
   useEffect(() => {
     setLang(detectLang());
     setPromptIdx(Math.floor(Math.random() * 5));
+    const storedIntensity = Number(localStorage.getItem("sr_intensity"));
+    if (storedIntensity >= 1 && storedIntensity <= 10) setIntensity(storedIntensity);
   }, []);
+
+  useEffect(() => { localStorage.setItem("sr_intensity", String(intensity)); }, [intensity]);
 
   useEffect(() => {
     localStorage.setItem("sr_lang", lang);
@@ -62,20 +69,34 @@ const Index = () => {
 
   const triggerShake = (hard = false) => {
     setShake(true);
-    setTimeout(() => setShake(false), hard ? 1200 : 600);
+    // duration scales: 200ms (low) → 1800ms (max). Hard hits get full intensity-based scale.
+    const base = hard ? 400 + intensity * 140 : 200 + intensity * 50;
+    setTimeout(() => setShake(false), base);
   };
 
   const obliterate = () => {
     if (!text.trim()) { triggerShake(); return; }
     const id = Date.now();
-    setDestroying({ id, text: text.trim(), method });
+    setDestroying({ id, text: text.trim(), method, intensity });
     setText("");
     triggerShake(true);
 
     const colors = ["#ef2b2b", "#ff7a1a", "#ffd11a", "#22c55e", "#1aa3ff"];
-    confetti({ particleCount: 120, spread: 100, startVelocity: 60, origin: { y: 0.55 }, colors, shapes: ["square", "circle"], scalar: 1.3 });
-    setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: 0.7 }, colors }), 150);
-    setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors }), 250);
+    const k = intensity / 10;                              // 0.1 → 1.0
+    const main = Math.round(20 + 200 * k);                 // 22 → 220
+    const side = Math.round(10 + 140 * k);                 // 14 → 150
+    const velocity = 30 + 50 * k;                          // 35 → 80
+    const spread = 50 + 70 * k;                            // 57 → 120
+    const scalar = 0.8 + 0.7 * k;                          // 0.87 → 1.5
+    confetti({ particleCount: main, spread, startVelocity: velocity, origin: { y: 0.55 }, colors, shapes: ["square", "circle"], scalar });
+    if (intensity >= 3) {
+      setTimeout(() => confetti({ particleCount: side, angle: 60, spread: spread * 0.8, origin: { x: 0, y: 0.7 }, colors, scalar }), 150);
+      setTimeout(() => confetti({ particleCount: side, angle: 120, spread: spread * 0.8, origin: { x: 1, y: 0.7 }, colors, scalar }), 250);
+    }
+    if (intensity >= 8) {
+      // extra burst from above for max chaos
+      setTimeout(() => confetti({ particleCount: Math.round(side * 1.2), startVelocity: velocity * 1.2, spread: 160, origin: { y: 0.2 }, colors, scalar }), 400);
+    }
 
     setCount((c) => c + 1);
     setTimeout(() => setDestroying(null), 1800);
@@ -150,6 +171,10 @@ const Index = () => {
             </div>
 
             <div className="mt-6">
+              <IntensitySlider value={intensity} onChange={setIntensity} label={intensityLabel} hints={intensityHints} />
+            </div>
+
+            <div className="mt-6">
               <p className="mb-3 font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">{t.chooseWeapon}</p>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 {METHOD_META.map((m) => {
@@ -205,10 +230,11 @@ const Index = () => {
 };
 
 const DestructionOverlay = ({ vented }: { vented: Vented }) => {
-  const { text, method } = vented;
+  const { text, method, intensity } = vented;
+  const k = intensity / 10;
 
   if (method === "shred") {
-    const strips = 14;
+    const strips = Math.max(4, Math.round(4 + 16 * k));   // 6 → 20
     const arr = Array.from({ length: strips });
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
@@ -218,8 +244,8 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
               key={i}
               className="relative h-64 flex-1 overflow-hidden"
               style={{
-                animation: `shred 1.4s cubic-bezier(.6,.04,.98,.34) ${i * 0.04}s forwards`,
-                ["--r" as string]: `${(Math.random() - 0.5) * 40}deg`,
+                animation: `shred ${1.6 - 0.6 * k}s cubic-bezier(.6,.04,.98,.34) ${i * 0.04}s forwards`,
+                ["--r" as string]: `${(Math.random() - 0.5) * 20 + (Math.random() - 0.5) * 60 * k}deg`,
               }}
             >
               <div
@@ -237,6 +263,10 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
 
   if (method === "explode") {
     const letters = Array.from(text);
+    const reach = 400 + 1200 * k;     // 520 → 1600
+    const reachY = 300 + 1000 * k;
+    const rot = 360 + 1440 * k;
+    const stagger = 0.04 - 0.03 * k;  // tighter at high intensity
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
         <div className="flex max-w-[90vw] flex-wrap justify-center font-display text-4xl font-extrabold text-chaos md:text-6xl">
@@ -245,10 +275,10 @@ const DestructionOverlay = ({ vented }: { vented: Vented }) => {
               key={i}
               className="inline-block"
               style={{
-                animation: `explode 1.2s cubic-bezier(.5,.5,.2,1) ${i * 0.015}s forwards`,
-                ["--tx" as string]: `${(Math.random() - 0.5) * 1200}px`,
-                ["--ty" as string]: `${(Math.random() - 0.5) * 1000}px`,
-                ["--rot" as string]: `${(Math.random() - 0.5) * 1440}deg`,
+                animation: `explode ${1.6 - 0.5 * k}s cubic-bezier(.5,.5,.2,1) ${i * Math.max(0.005, stagger)}s forwards`,
+                ["--tx" as string]: `${(Math.random() - 0.5) * reach}px`,
+                ["--ty" as string]: `${(Math.random() - 0.5) * reachY}px`,
+                ["--rot" as string]: `${(Math.random() - 0.5) * rot}deg`,
               }}
             >
               {ch === " " ? "\u00A0" : ch}
