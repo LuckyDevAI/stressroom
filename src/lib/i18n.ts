@@ -608,3 +608,51 @@ const T: Record<LangCode, Translation> = {
 };
 
 export const getTranslation = (code: LangCode): Translation => T[code] ?? T.en;
+
+// Intensity label per language (fallback to English)
+const INTENSITY_LABEL: Partial<Record<LangCode, string>> = {
+  en: "Intensity", it: "Intensità", es: "Intensidad", fr: "Intensité", pt: "Intensidade",
+  de: "Intensität", ru: "Интенсивность", uk: "Інтенсивність", pl: "Intensywność",
+  tr: "Yoğunluk", id: "Intensitas", ms: "Keamatan", tl: "Tindi",
+  vi: "Cường độ", ko: "강도", ja: "強度", zh: "强度", yue: "強度",
+  ar: "الشدة", fa: "شدت", ur: "شدت",
+  hi: "तीव्रता", bn: "তীব্রতা", mr: "तीव्रता", te: "తీవ్రత", ta: "தீவிரம்",
+  th: "ความเข้ม", sw: "Ukali",
+};
+
+const INTENSITY_HINTS: Partial<Record<LangCode, [string, string]>> = {
+  en: ["whisper", "obliteration"],
+  it: ["sussurro", "annientamento"],
+  es: ["susurro", "aniquilación"],
+  fr: ["murmure", "anéantissement"],
+  pt: ["sussurro", "aniquilação"],
+  de: ["Flüstern", "Auslöschung"],
+  ru: ["шёпот", "уничтожение"],
+  uk: ["шепіт", "знищення"],
+  pl: ["szept", "unicestwienie"],
+  tr: ["fısıltı", "yok oluş"],
+  id: ["bisikan", "kemusnahan"],
+  ms: ["bisikan", "kemusnahan"],
+  tl: ["bulong", "paglipol"],
+  vi: ["thì thầm", "hủy diệt"],
+  ko: ["속삭임", "소멸"],
+  ja: ["ささやき", "抹消"],
+  zh: ["低语", "毁灭"],
+  yue: ["細聲", "毀滅"],
+  ar: ["همس", "إبادة"],
+  fa: ["زمزمه", "نابودی"],
+  ur: ["سرگوشی", "تباہی"],
+  hi: ["फुसफुसाहट", "विनाश"],
+  bn: ["ফিসফিস", "ধ্বংস"],
+  mr: ["कुजबुज", "विनाश"],
+  te: ["గుసగుస", "నాశనం"],
+  ta: ["கிசுகிசு", "அழிவு"],
+  th: ["กระซิบ", "ทำลายล้าง"],
+  sw: ["nong'ono", "maangamizi"],
+};
+
+export const getIntensityLabel = (code: LangCode) =>
+  INTENSITY_LABEL[code] ?? INTENSITY_LABEL.en!;
+
+export const getIntensityHint = (code: LangCode): [string, string] =>
+  INTENSITY_HINTS[code] ?? INTENSITY_HINTS.en!;
