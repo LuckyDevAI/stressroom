@@ -201,19 +201,6 @@ const Index = () => {
               <span className="font-display text-sm font-bold">{count}</span>
               <span className="text-xs text-muted-foreground">{t.obliterated}</span>
             </div>
-            <button
-              type="button"
-              onClick={() => setTtsEnabled((v) => !v)}
-              aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
-              title={ttsEnabled ? "Voice ON" : "Voice OFF"}
-              className={`grid h-10 w-10 place-items-center rounded-full border transition-all ${
-                ttsEnabled
-                  ? "border-primary bg-primary/15 text-primary shadow-glow"
-                  : "border-border bg-card/60 text-muted-foreground hover:border-primary/50"
-              }`}
-            >
-              {ttsEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-            </button>
             <LanguageSwitcher value={lang} onChange={setLang} label={t.language} />
           </div>
         </header>
@@ -265,6 +252,20 @@ const Index = () => {
                 {stt.isSupported && (
                   <div className="flex items-center gap-2">
                     <MicLevelMeter active={isListening} />
+                    <button
+                      type="button"
+                      onClick={() => setTtsEnabled((v) => !v)}
+                      aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
+                      title={ttsEnabled ? "Voice ON" : "Voice OFF"}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-display text-[11px] font-bold uppercase tracking-widest transition-all ${
+                        ttsEnabled
+                          ? "border-primary bg-primary/20 text-primary shadow-glow"
+                          : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
+                      }`}
+                    >
+                      {ttsEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                      TTS
+                    </button>
                     <button
                       type="button"
                       onClick={stt.toggle}
