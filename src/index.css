@@ -4,46 +4,52 @@
 
 @layer base {
   :root {
-    /* Electric Coral Chaos palette */
-    --background: 340 30% 8%;
-    --foreground: 30 20% 98%;
+    /* Rainbow (no purple/fuchsia) — fire red leading */
+    --background: 20 30% 7%;
+    --foreground: 40 30% 98%;
 
-    --card: 340 25% 12%;
-    --card-foreground: 30 20% 98%;
+    --card: 20 25% 11%;
+    --card-foreground: 40 30% 98%;
 
-    --popover: 340 25% 12%;
-    --popover-foreground: 30 20% 98%;
+    --popover: 20 25% 11%;
+    --popover-foreground: 40 30% 98%;
 
-    --primary: 0 100% 71%;            /* #ff6b6b coral */
-    --primary-foreground: 340 40% 8%;
+    --primary: 0 90% 55%;             /* fire red */
+    --primary-foreground: 40 30% 98%;
 
-    --secondary: 343 80% 64%;         /* #ee5a70 hot pink */
-    --secondary-foreground: 30 20% 98%;
+    --secondary: 28 100% 55%;         /* orange */
+    --secondary-foreground: 20 40% 8%;
 
-    --muted: 340 20% 18%;
-    --muted-foreground: 340 15% 70%;
+    --muted: 20 20% 18%;
+    --muted-foreground: 35 20% 72%;
 
-    --accent: 251 36% 49%;            /* #574b90 violet */
-    --accent-foreground: 30 20% 98%;
+    --accent: 145 70% 45%;            /* green */
+    --accent-foreground: 40 30% 98%;
 
-    --magenta: 338 49% 56%;           /* #c44569 */
-    --electric: 55 100% 60%;          /* shock yellow */
+    --magenta: 50 100% 55%;           /* yellow (kept name for compat) */
+    --electric: 200 100% 55%;         /* sky blue */
 
-    --destructive: 0 100% 65%;
-    --destructive-foreground: 30 20% 98%;
+    --destructive: 0 90% 55%;
+    --destructive-foreground: 40 30% 98%;
 
-    --border: 340 25% 22%;
-    --input: 340 25% 18%;
-    --ring: 0 100% 71%;
+    --border: 20 25% 22%;
+    --input: 20 25% 18%;
+    --ring: 0 90% 55%;
 
     --radius: 1rem;
 
-    --gradient-chaos: linear-gradient(135deg, hsl(0 100% 71%) 0%, hsl(343 80% 64%) 35%, hsl(338 49% 56%) 70%, hsl(251 36% 49%) 100%);
-    --gradient-fire: linear-gradient(180deg, hsl(55 100% 60%), hsl(0 100% 65%), hsl(338 49% 56%));
-    --gradient-bg: radial-gradient(ellipse at top, hsl(343 60% 18%) 0%, hsl(340 30% 8%) 60%);
+    /* Rainbow chaos: red → orange → yellow → green → blue (no purple/fuchsia) */
+    --gradient-chaos: linear-gradient(135deg,
+      hsl(0 90% 55%) 0%,
+      hsl(20 100% 55%) 25%,
+      hsl(45 100% 55%) 50%,
+      hsl(140 70% 48%) 75%,
+      hsl(205 95% 55%) 100%);
+    --gradient-fire: linear-gradient(180deg, hsl(50 100% 60%), hsl(25 100% 55%), hsl(0 95% 50%));
+    --gradient-bg: radial-gradient(ellipse at top, hsl(10 60% 16%) 0%, hsl(20 30% 7%) 60%);
 
-    --shadow-chaos: 0 20px 60px -10px hsl(0 100% 71% / 0.5), 0 10px 30px -10px hsl(251 36% 49% / 0.4);
-    --shadow-glow: 0 0 80px hsl(0 100% 71% / 0.6);
+    --shadow-chaos: 0 20px 60px -10px hsl(0 90% 55% / 0.5), 0 10px 30px -10px hsl(28 100% 55% / 0.4);
+    --shadow-glow: 0 0 80px hsl(0 90% 55% / 0.6);
   }
 }
 
@@ -102,9 +108,9 @@
 }
 
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 hsl(0 100% 71% / 0.7); }
-  70% { box-shadow: 0 0 0 30px hsl(0 100% 71% / 0); }
-  100% { box-shadow: 0 0 0 0 hsl(0 100% 71% / 0); }
+  0% { box-shadow: 0 0 0 0 hsl(0 90% 55% / 0.7); }
+  70% { box-shadow: 0 0 0 30px hsl(0 90% 55% / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(0 90% 55% / 0); }
 }
 .animate-pulse-ring { animation: pulse-ring 2s infinite; }
 
