@@ -14,16 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          paddle_transaction_id: string | null
+          plan_status: Database["public"]["Enums"]["plan_status"]
+          purchased_at: string | null
+          trial_started_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          paddle_transaction_id?: string | null
+          plan_status?: Database["public"]["Enums"]["plan_status"]
+          purchased_at?: string | null
+          trial_started_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          paddle_transaction_id?: string | null
+          plan_status?: Database["public"]["Enums"]["plan_status"]
+          purchased_at?: string | null
+          trial_started_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_effective_plan: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["plan_status"]
+      }
     }
     Enums: {
-      [_ in never]: never
+      plan_status: "trial" | "expired" | "lifetime"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +191,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      plan_status: ["trial", "expired", "lifetime"],
+    },
   },
 } as const
