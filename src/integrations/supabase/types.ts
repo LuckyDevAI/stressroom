@@ -14,6 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_events: {
+        Row: {
+          country: string | null
+          created_at: string
+          event_type: string
+          id: string
+          language: string | null
+          metadata: Json | null
+          user_id: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          event_type: string
+          id?: string
+          language?: string | null
+          metadata?: Json | null
+          user_id?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          event_type?: string
+          id?: string
+          language?: string | null
+          metadata?: Json | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      payment_events: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          currency: string
+          id: string
+          provider: string
+          raw_payload: Json | null
+          status: string
+          transaction_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          currency?: string
+          id?: string
+          provider?: string
+          raw_payload?: Json | null
+          status?: string
+          transaction_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          provider?: string
+          raw_payload?: Json | null
+          status?: string
+          transaction_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -53,17 +119,78 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      admin_get_dashboard_stats: { Args: never; Returns: Json }
+      admin_list_users: {
+        Args: {
+          _limit?: number
+          _offset?: number
+          _plan_filter?: Database["public"]["Enums"]["plan_status"]
+          _search?: string
+        }
+        Returns: {
+          avatar_url: string
+          created_at: string
+          display_name: string
+          effective_plan: Database["public"]["Enums"]["plan_status"]
+          email: string
+          is_admin: boolean
+          last_sign_in_at: string
+          plan_status: Database["public"]["Enums"]["plan_status"]
+          purchased_at: string
+          total_count: number
+          trial_started_at: string
+          user_id: string
+        }[]
+      }
+      admin_set_user_plan: {
+        Args: {
+          _note?: string
+          _plan: Database["public"]["Enums"]["plan_status"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       get_effective_plan: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["plan_status"]
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_admin: { Args: never; Returns: boolean }
     }
     Enums: {
+      app_role: "admin" | "user"
       plan_status: "trial" | "expired" | "lifetime"
     }
     CompositeTypes: {
@@ -192,6 +319,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["admin", "user"],
       plan_status: ["trial", "expired", "lifetime"],
     },
   },
