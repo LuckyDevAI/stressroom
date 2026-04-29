@@ -8,6 +8,13 @@ import NotFound from "./pages/NotFound.tsx";
 import Auth from "./pages/Auth.tsx";
 import { AuthProvider } from "@/hooks/useAuth";
 import PaywallGate from "@/components/PaywallGate";
+import AdminGate from "@/components/admin/AdminGate";
+import AdminLayout from "@/components/admin/AdminLayout";
+import Overview from "./pages/admin/Overview";
+import AdminUsers from "./pages/admin/Users";
+import AdminPayments from "./pages/admin/Payments";
+import AdminEvents from "./pages/admin/Events";
+import AdminSettings from "./pages/admin/Settings";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +27,20 @@ const App = () => (
         <AuthProvider>
           <Routes>
             <Route path="/auth" element={<Auth />} />
+            <Route
+              path="/admin"
+              element={
+                <AdminGate>
+                  <AdminLayout />
+                </AdminGate>
+              }
+            >
+              <Route index element={<Overview />} />
+              <Route path="users" element={<AdminUsers />} />
+              <Route path="payments" element={<AdminPayments />} />
+              <Route path="events" element={<AdminEvents />} />
+              <Route path="settings" element={<AdminSettings />} />
+            </Route>
             <Route
               path="/"
               element={
