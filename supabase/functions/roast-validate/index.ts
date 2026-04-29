@@ -40,6 +40,7 @@ serve(async (req) => {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    console.log("Key length:", OPENROUTER_API_KEY.length, "starts:", OPENROUTER_API_KEY.slice(0, 10), "ends:", OPENROUTER_API_KEY.slice(-4));
 
     const { text, lang } = await req.json();
     if (!text || typeof text !== "string" || text.trim().length === 0) {
