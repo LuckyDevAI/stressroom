@@ -74,7 +74,7 @@ const T: Record<LangCode, Translation> = {
     brandSub: "No filter. No memory. No mercy.",
     obliterated: "obliterated",
     liveBadge: "Live release valve",
-    heroLine1: "Let it", heroAll: "all", heroLine2: "out like", heroLine3: "never before.",
+    heroLine1: "Let out", heroAll: "all", heroLine2: "the rage and vent", heroLine3: "at whoever you want.",
     heroSub: "Type the rage, the rant, the thing you can't say. Pick how to destroy it. Watch it disappear forever.",
     ventLabel: "The Vent",
     prompts: ["What's eating you alive right now?", "Who do you need to tell off?", "What did today try to take from you?", "Spit out the thing you can't say out loud.", "What's the loudest thought in your head?"],
@@ -94,7 +94,7 @@ const T: Record<LangCode, Translation> = {
   },
   zh: {
     tagline: "压力房", brandSub: "无过滤。无记忆。无怜悯。", obliterated: "已粉碎", liveBadge: "实时释放阀",
-    heroLine1: "把它", heroAll: "全部", heroLine2: "发泄出来", heroLine3: "前所未有。",
+    heroLine1: "把", heroAll: "所有", heroLine2: "怒火发泄出来", heroLine3: "对准任何你想骂的人。",
     heroSub: "写下愤怒、抱怨、不能说的话。选择毁灭方式。看着它永远消失。",
     ventLabel: "发泄区",
     prompts: ["现在什么让你抓狂？","你想训斥谁？","今天试图夺走你什么？","说出你不敢说出口的话。","你脑中最响的念头是什么？"],
@@ -113,7 +113,7 @@ const T: Record<LangCode, Translation> = {
   },
   hi: {
     tagline: "स्ट्रेस रूम", brandSub: "कोई फ़िल्टर नहीं। कोई याद नहीं। कोई दया नहीं।", obliterated: "मिटाए गए", liveBadge: "लाइव रिलीज़ वाल्व",
-    heroLine1: "सब", heroAll: "कुछ", heroLine2: "बाहर निकालो", heroLine3: "जैसा पहले कभी नहीं।",
+    heroLine1: "निकालो", heroAll: "सारा", heroLine2: "गुस्सा और भड़ास", heroLine3: "जिस पर चाहो उतारो।",
     heroSub: "गुस्सा, शिकायत, अनकही बात लिखो। नष्ट करने का तरीका चुनो। हमेशा के लिए गायब होते देखो।",
     ventLabel: "वेंट",
     prompts: ["अभी क्या तुम्हें खा रहा है?","किसे डाँटना है?","आज ने क्या छीनना चाहा?","जो ज़ोर से नहीं कह सकते वो लिखो।","सिर में सबसे तेज़ विचार क्या है?"],
@@ -132,7 +132,7 @@ const T: Record<LangCode, Translation> = {
   },
   es: {
     tagline: "STRESS ROOM", brandSub: "Sin filtro. Sin memoria. Sin piedad.", obliterated: "destruidos", liveBadge: "Válvula de escape en vivo",
-    heroLine1: "Suéltalo", heroAll: "todo", heroLine2: "como", heroLine3: "nunca antes.",
+    heroLine1: "Saca", heroAll: "toda", heroLine2: "la rabia y desahógate", heroLine3: "contra quien quieras.",
     heroSub: "Escribe la rabia, el desahogo, lo que no puedes decir. Elige cómo destruirlo. Míralo desaparecer para siempre.",
     ventLabel: "El Desahogo",
     prompts: ["¿Qué te está consumiendo ahora?","¿A quién necesitas mandar a paseo?","¿Qué intentó quitarte hoy?","Escupe lo que no te atreves a decir.","¿Cuál es el pensamiento más fuerte en tu cabeza?"],
@@ -151,7 +151,7 @@ const T: Record<LangCode, Translation> = {
   },
   fr: {
     tagline: "STRESS ROOM", brandSub: "Sans filtre. Sans mémoire. Sans pitié.", obliterated: "anéantis", liveBadge: "Soupape de décharge en direct",
-    heroLine1: "Lâche", heroAll: "tout", heroLine2: "comme", heroLine3: "jamais auparavant.",
+    heroLine1: "Sors", heroAll: "toute", heroLine2: "la rage et défoule-toi", heroLine3: "sur qui tu veux.",
     heroSub: "Tape la rage, le ras-le-bol, ce que tu ne peux pas dire. Choisis comment le détruire. Regarde-le disparaître à jamais.",
     ventLabel: "L'Exutoire",
     prompts: ["Qu'est-ce qui te ronge là ?","À qui veux-tu en mettre une ?","Que t'a pris cette journée ?","Crache ce que tu n'oses pas dire.","Quelle est la pensée la plus forte dans ta tête ?"],
@@ -170,7 +170,7 @@ const T: Record<LangCode, Translation> = {
   },
   ar: {
     tagline: "غرفة التوتر", brandSub: "بلا فلتر. بلا ذاكرة. بلا رحمة.", obliterated: "مُمحاة", liveBadge: "صمام تنفيس مباشر",
-    heroLine1: "أخرج", heroAll: "كل شيء", heroLine2: "كما لم", heroLine3: "تفعل من قبل.",
+    heroLine1: "أخرج", heroAll: "كل", heroLine2: "غضبك وفرّغه", heroLine3: "على من تريد.",
     heroSub: "اكتب الغضب والشكوى وما لا تستطيع قوله. اختر طريقة التدمير. شاهده يختفي للأبد.",
     ventLabel: "منفذ التنفيس",
     prompts: ["ما الذي يقتلك الآن؟","من تريد أن توبخه؟","ماذا حاول هذا اليوم أن يأخذ منك؟","ابصق ما لا تستطيع قوله بصوت عالٍ.","ما أعلى فكرة في رأسك؟"],
@@ -189,7 +189,7 @@ const T: Record<LangCode, Translation> = {
   },
   bn: {
     tagline: "স্ট্রেস রুম", brandSub: "কোনো ফিল্টার না। স্মৃতি না। দয়া না।", obliterated: "ধ্বংস হয়েছে", liveBadge: "লাইভ মুক্তির ভাল্ব",
-    heroLine1: "সব", heroAll: "কিছু", heroLine2: "বের করো", heroLine3: "আগে কখনো হয়নি এমন।",
+    heroLine1: "বের করো", heroAll: "সব", heroLine2: "রাগ আর উগরে দাও", heroLine3: "যার ওপর খুশি।",
     heroSub: "রাগ, ক্ষোভ, যা বলতে পারো না লেখো। ধ্বংসের উপায় বেছে নাও। চিরতরে অদৃশ্য হতে দেখো।",
     ventLabel: "ভেন্ট",
     prompts: ["এখন কী তোমাকে গ্রাস করছে?","কাকে শাসাতে চাও?","আজ কী কেড়ে নিতে চেয়েছিল?","জোরে বলতে না পারা কথা লেখো।","মাথায় সবচেয়ে জোরালো ভাবনা কী?"],
@@ -208,7 +208,7 @@ const T: Record<LangCode, Translation> = {
   },
   ru: {
     tagline: "СТРЕСС-КОМНАТА", brandSub: "Без фильтра. Без памяти. Без пощады.", obliterated: "уничтожено", liveBadge: "Живой клапан сброса",
-    heroLine1: "Выпусти", heroAll: "всё", heroLine2: "наружу как", heroLine3: "никогда раньше.",
+    heroLine1: "Выпусти", heroAll: "всю", heroLine2: "ярость и оторвись", heroLine3: "на ком хочешь.",
     heroSub: "Напиши ярость, жалобу, то что не можешь сказать. Выбери способ уничтожения. Смотри, как это исчезает навсегда.",
     ventLabel: "Выход",
     prompts: ["Что тебя сейчас гложет?","Кому хочешь высказать?","Что сегодня пыталось у тебя отнять?","Выплюни то, что не сказать вслух.","Какая самая громкая мысль в голове?"],
@@ -227,7 +227,7 @@ const T: Record<LangCode, Translation> = {
   },
   pt: {
     tagline: "STRESS ROOM", brandSub: "Sem filtro. Sem memória. Sem piedade.", obliterated: "obliterados", liveBadge: "Válvula de escape ao vivo",
-    heroLine1: "Põe", heroAll: "tudo", heroLine2: "para fora como", heroLine3: "nunca antes.",
+    heroLine1: "Põe cá", heroAll: "toda", heroLine2: "a raiva e desabafa", heroLine3: "contra quem quiseres.",
     heroSub: "Escreve a raiva, o desabafo, o que não podes dizer. Escolhe como destruí-lo. Vê desaparecer para sempre.",
     ventLabel: "O Desabafo",
     prompts: ["O que te está a consumir agora?","A quem precisas de mandar passear?","O que tentou tirar-te o dia de hoje?","Cospe o que não dizes em voz alta.","Qual é o pensamento mais alto na tua cabeça?"],
@@ -246,7 +246,7 @@ const T: Record<LangCode, Translation> = {
   },
   ur: {
     tagline: "اسٹریس روم", brandSub: "کوئی فلٹر نہیں۔ یاد نہیں۔ رحم نہیں۔", obliterated: "ختم", liveBadge: "لائیو ریلیز والو",
-    heroLine1: "سب", heroAll: "کچھ", heroLine2: "نکالو جیسا", heroLine3: "پہلے کبھی نہیں۔",
+    heroLine1: "نکالو", heroAll: "سارا", heroLine2: "غصہ اور بھڑاس", heroLine3: "جس پر چاہو نکالو۔",
     heroSub: "غصہ، شکوہ، جو نہیں کہہ سکتے لکھو۔ تباہی کا طریقہ چنو۔ ہمیشہ کے لیے غائب ہوتے دیکھو۔",
     ventLabel: "وینٹ",
     prompts: ["ابھی کیا تمہیں کھا رہا ہے؟","کسے ڈانٹنا ہے؟","آج نے کیا چھیننا چاہا؟","جو زور سے نہیں کہہ سکتے وہ لکھو۔","سر میں سب سے اونچی سوچ کیا ہے؟"],
@@ -265,7 +265,7 @@ const T: Record<LangCode, Translation> = {
   },
   id: {
     tagline: "STRESS ROOM", brandSub: "Tanpa filter. Tanpa ingatan. Tanpa ampun.", obliterated: "dimusnahkan", liveBadge: "Katup pelepas langsung",
-    heroLine1: "Lepaskan", heroAll: "semua", heroLine2: "seperti", heroLine3: "belum pernah sebelumnya.",
+    heroLine1: "Lepaskan", heroAll: "semua", heroLine2: "amarahmu dan luapkan", heroLine3: "kepada siapa pun yang kau mau.",
     heroSub: "Tulis amarah, keluhan, hal yang tak bisa kau ucap. Pilih cara menghancurkannya. Saksikan lenyap selamanya.",
     ventLabel: "Pelampiasan",
     prompts: ["Apa yang menggerogotimu sekarang?","Siapa yang ingin kau marahi?","Apa yang coba diambil hari ini darimu?","Muntahkan yang tak bisa kau ucap.","Pikiran apa paling keras di kepalamu?"],
@@ -284,7 +284,7 @@ const T: Record<LangCode, Translation> = {
   },
   de: {
     tagline: "STRESS ROOM", brandSub: "Kein Filter. Kein Gedächtnis. Keine Gnade.", obliterated: "vernichtet", liveBadge: "Live-Druckventil",
-    heroLine1: "Lass", heroAll: "alles", heroLine2: "raus wie", heroLine3: "nie zuvor.",
+    heroLine1: "Lass", heroAll: "alle", heroLine2: "Wut raus und entlade dich", heroLine3: "an wem du willst.",
     heroSub: "Tipp die Wut, den Frust, das Unaussprechliche. Wähl die Zerstörung. Schau zu, wie es für immer verschwindet.",
     ventLabel: "Das Ventil",
     prompts: ["Was zerfrisst dich gerade?","Wem willst du die Meinung sagen?","Was wollte dir der Tag nehmen?","Spuck aus, was du nicht laut sagst.","Was ist der lauteste Gedanke?"],
@@ -303,7 +303,7 @@ const T: Record<LangCode, Translation> = {
   },
   ja: {
     tagline: "ストレスルーム", brandSub: "フィルターなし。記憶なし。容赦なし。", obliterated: "消去済み", liveBadge: "ライブ放出弁",
-    heroLine1: "全部", heroAll: "ぶちまけろ", heroLine2: "今までにない", heroLine3: "ほどに。",
+    heroLine1: "怒りを", heroAll: "全部", heroLine2: "吐き出して、ぶつけろ", heroLine3: "誰にでも好きな相手に。",
     heroSub: "怒り、愚痴、言えないことを書け。壊し方を選べ。永遠に消えるのを見ろ。",
     ventLabel: "ベント",
     prompts: ["今、何が君を蝕んでる？","誰に言ってやりたい？","今日は何を奪おうとした？","声に出せないことを吐き出せ。","頭の中で一番大きな声は？"],
@@ -322,7 +322,7 @@ const T: Record<LangCode, Translation> = {
   },
   sw: {
     tagline: "CHUMBA CHA MSONGO", brandSub: "Bila kichujio. Bila kumbukumbu. Bila huruma.", obliterated: "vimeangamizwa", liveBadge: "Kifaa cha kutoa shinikizo",
-    heroLine1: "Toa", heroAll: "yote", heroLine2: "kama", heroLine3: "haijawahi kuwa.",
+    heroLine1: "Toa", heroAll: "yote", heroLine2: "hasira na ufoke", heroLine3: "kwa yeyote unayetaka.",
     heroSub: "Andika hasira, malalamiko, usichoweza kusema. Chagua jinsi ya kukiharibu. Tazama kikitoweka milele.",
     ventLabel: "Mahali pa kufoka",
     prompts: ["Ni nini kinakula sasa hivi?","Ni nani unataka kumkemea?","Leo ilijaribu kukunyang'anya nini?","Tema usichoweza kusema kwa sauti.","Wazo gani lina sauti zaidi kichwani?"],
@@ -341,7 +341,7 @@ const T: Record<LangCode, Translation> = {
   },
   mr: {
     tagline: "स्ट्रेस रूम", brandSub: "फिल्टर नाही. आठवण नाही. दया नाही.", obliterated: "नष्ट झाले", liveBadge: "थेट सोडवणी झडप",
-    heroLine1: "सगळं", heroAll: "बाहेर", heroLine2: "काढ", heroLine3: "कधीही नाही असं.",
+    heroLine1: "काढ", heroAll: "सगळा", heroLine2: "राग आणि भडास", heroLine3: "ज्याच्यावर हवं त्याच्यावर.",
     heroSub: "राग, तक्रार, जे बोलू शकत नाही ते लिही. नष्ट करण्याचा मार्ग निवड. कायमचं अदृश्य होताना बघ.",
     ventLabel: "व्हेंट",
     prompts: ["आत्ता काय तुला खातंय?","कोणाला सुनवायचंय?","आजने काय हिरावायचा प्रयत्न केला?","मोठ्याने न बोलण्याजोगं थुंक.","डोक्यातला सगळ्यात मोठा विचार कोणता?"],
@@ -360,7 +360,7 @@ const T: Record<LangCode, Translation> = {
   },
   te: {
     tagline: "స్ట్రెస్ రూమ్", brandSub: "ఫిల్టర్ లేదు. జ్ఞాపకం లేదు. దయ లేదు.", obliterated: "నాశనమైనవి", liveBadge: "లైవ్ విడుదల వాల్వ్",
-    heroLine1: "అన్నీ", heroAll: "బయటకు", heroLine2: "తీసుకురా", heroLine3: "ఎప్పుడూ లేనట్టు.",
+    heroLine1: "తీసుకురా", heroAll: "మొత్తం", heroLine2: "కోపం, ప్రేలాడు", heroLine3: "ఎవరిమీద కావాలంటే వారిమీద.",
     heroSub: "కోపం, ఫిర్యాదు, చెప్పలేనిది రాయి. నాశన మార్గం ఎంచుకో. ఎప్పటికీ మాయమవ్వడం చూడు.",
     ventLabel: "వెంట్",
     prompts: ["ఇప్పుడు నిన్ను ఏది తింటోంది?","ఎవరిని తిట్టాలి?","ఈరోజు ఏం లాగాలనుకుంది?","గట్టిగా చెప్పలేనిది ఉమ్మెయ్యి.","తలలో అత్యంత గట్టి ఆలోచన ఏది?"],
@@ -379,7 +379,7 @@ const T: Record<LangCode, Translation> = {
   },
   tr: {
     tagline: "STRES ODASI", brandSub: "Filtresiz. Hafızasız. Acımasız.", obliterated: "yok edildi", liveBadge: "Canlı tahliye vanası",
-    heroLine1: "Hepsini", heroAll: "dışarı", heroLine2: "çıkar gibi", heroLine3: "hiç olmadığı.",
+    heroLine1: "Çıkar", heroAll: "tüm", heroLine2: "öfkeni ve boşal", heroLine3: "kime istersen.",
     heroSub: "Öfkeyi, isyanı, söyleyemediğini yaz. Nasıl yok edileceğini seç. Sonsuza dek kaybolmasını izle.",
     ventLabel: "Boşalma",
     prompts: ["Şu an seni ne kemiriyor?","Kime ağzının payını vermek istiyorsun?","Bugün senden ne almaya çalıştı?","Sesli söyleyemediğini tükür.","Kafandaki en yüksek düşünce ne?"],
@@ -398,7 +398,7 @@ const T: Record<LangCode, Translation> = {
   },
   ta: {
     tagline: "ஸ்ட்ரெஸ் ரூம்", brandSub: "வடிகட்டியில்லை. நினைவில்லை. கருணையில்லை.", obliterated: "அழிக்கப்பட்டவை", liveBadge: "நேரடி வெளியேற்ற வால்வு",
-    heroLine1: "எல்லாம்", heroAll: "வெளியே", heroLine2: "கொட்டு", heroLine3: "முன்பெப்போதும் இல்லாமல்.",
+    heroLine1: "வெளியே கொட்டு", heroAll: "முழு", heroLine2: "கோபத்தையும் பறக்கவிடு", heroLine3: "யார்மீதும் நீ விரும்பியவர் மீது.",
     heroSub: "கோபம், புகார், சொல்ல முடியாததை எழுது. அழிக்கும் வழியைத் தேர்வுசெய். என்றென்றும் மறையும் வரை பார்.",
     ventLabel: "வெண்ட்",
     prompts: ["இப்போது உன்னை என்ன தின்கிறது?","யாரிடம் கோபம் காட்ட வேண்டும்?","இன்று என்ன பறிக்க முயன்றது?","சத்தமாக சொல்ல முடியாததை துப்பு.","தலையில் மிக சத்தமான எண்ணம் என்ன?"],
@@ -417,7 +417,7 @@ const T: Record<LangCode, Translation> = {
   },
   yue: {
     tagline: "壓力房", brandSub: "冇濾鏡。冇記憶。冇憐憫。", obliterated: "炸毀咗", liveBadge: "即時釋放閥",
-    heroLine1: "全部", heroAll: "發洩", heroLine2: "出嚟", heroLine3: "前所未有。",
+    heroLine1: "將", heroAll: "所有", heroLine2: "怒火發洩出嚟", heroLine3: "鬧任何你想鬧嘅人。",
     heroSub: "寫低憤怒、發牢騷、講唔出口嘅嘢。揀方式毀滅佢。睇住佢永遠消失。",
     ventLabel: "發洩位",
     prompts: ["而家有咩咬住你？","想鬧邊個？","今日想搶走你啲乜？","講唔出口嘅嘢吐出嚟。","腦入面最大聲嗰個諗法係？"],
@@ -436,7 +436,7 @@ const T: Record<LangCode, Translation> = {
   },
   vi: {
     tagline: "PHÒNG XẢ STRESS", brandSub: "Không lọc. Không nhớ. Không thương xót.", obliterated: "đã hủy diệt", liveBadge: "Van xả trực tiếp",
-    heroLine1: "Trút", heroAll: "tất cả", heroLine2: "ra như", heroLine3: "chưa bao giờ.",
+    heroLine1: "Trút", heroAll: "hết", heroLine2: "cơn giận và xả", heroLine3: "vào bất kỳ ai bạn muốn.",
     heroSub: "Gõ cơn giận, lời than, điều không thể nói. Chọn cách hủy diệt. Nhìn nó biến mất mãi mãi.",
     ventLabel: "Lỗ thông",
     prompts: ["Cái gì đang gặm nhấm bạn?","Muốn mắng ai?","Hôm nay muốn lấy gì của bạn?","Nhổ ra điều không dám nói.","Suy nghĩ to nhất trong đầu là gì?"],
@@ -455,7 +455,7 @@ const T: Record<LangCode, Translation> = {
   },
   ko: {
     tagline: "스트레스 룸", brandSub: "필터 없음. 기억 없음. 자비 없음.", obliterated: "소멸됨", liveBadge: "실시간 방출 밸브",
-    heroLine1: "전부", heroAll: "다", heroLine2: "쏟아내", heroLine3: "그 어느 때보다.",
+    heroLine1: "분노를", heroAll: "전부", heroLine2: "쏟아내고 풀어버려", heroLine3: "원하는 누구에게든.",
     heroSub: "분노, 푸념, 말 못한 것을 써라. 파괴 방식을 골라라. 영원히 사라지는 걸 봐라.",
     ventLabel: "분출구",
     prompts: ["지금 무엇이 너를 갉아먹나?","누구한테 한마디 하고 싶나?","오늘이 무엇을 빼앗으려 했나?","입 밖에 못 낸 말을 뱉어라.","머릿속 가장 큰 목소리는?"],
@@ -493,7 +493,7 @@ const T: Record<LangCode, Translation> = {
   },
   tl: {
     tagline: "STRESS ROOM", brandSub: "Walang filter. Walang alaala. Walang awa.", obliterated: "winasak", liveBadge: "Live release valve",
-    heroLine1: "Ilabas", heroAll: "lahat", heroLine2: "tulad ng", heroLine3: "hindi pa nangyayari.",
+    heroLine1: "Ilabas", heroAll: "lahat", heroLine2: "ng galit at iluwa", heroLine3: "kung kanino mo gusto.",
     heroSub: "Isulat ang galit, ang reklamo, ang hindi mo masabi. Piliin kung paano sirain. Panoorin itong mawala magpakailanman.",
     ventLabel: "Ang Bukasan",
     prompts: ["Ano'ng kumakain sa'yo ngayon?","Sino'ng gusto mong sabihan?","Ano'ng sinubukang kunin sa'yo ngayong araw?","Iluwa ang hindi mo masabi nang malakas.","Ano'ng pinakamalakas na isip sa ulo mo?"],
@@ -512,7 +512,7 @@ const T: Record<LangCode, Translation> = {
   },
   pl: {
     tagline: "STRESS ROOM", brandSub: "Bez filtra. Bez pamięci. Bez litości.", obliterated: "unicestwione", liveBadge: "Zawór bezpieczeństwa na żywo",
-    heroLine1: "Wyrzuć", heroAll: "wszystko", heroLine2: "jak", heroLine3: "nigdy wcześniej.",
+    heroLine1: "Wyrzuć", heroAll: "całą", heroLine2: "wściekłość i wyładuj się", heroLine3: "na kim chcesz.",
     heroSub: "Wpisz wściekłość, narzekanie, to czego nie możesz powiedzieć. Wybierz sposób zniszczenia. Patrz jak znika na zawsze.",
     ventLabel: "Wentyl",
     prompts: ["Co cię teraz zżera?","Komu chcesz nawrzucać?","Co dzisiaj próbowało ci zabrać?","Wypluj to, czego nie powiesz na głos.","Jaka myśl jest najgłośniejsza w głowie?"],
@@ -531,7 +531,7 @@ const T: Record<LangCode, Translation> = {
   },
   uk: {
     tagline: "СТРЕС-КІМНАТА", brandSub: "Без фільтра. Без памʼяті. Без милості.", obliterated: "знищено", liveBadge: "Живий випускний клапан",
-    heroLine1: "Випусти", heroAll: "все", heroLine2: "як", heroLine3: "ніколи раніше.",
+    heroLine1: "Випусти", heroAll: "всю", heroLine2: "лють і відірвися", heroLine3: "на кому захочеш.",
     heroSub: "Напиши лють, скаргу, те, чого не можеш сказати. Обери спосіб знищення. Дивись, як зникає назавжди.",
     ventLabel: "Вихід",
     prompts: ["Що тебе зараз гризе?","Кому хочеш висловити?","Що сьогодні намагалося забрати?","Виплюнь те, чого не скажеш вголос.","Яка думка найгучніша в голові?"],
@@ -550,7 +550,7 @@ const T: Record<LangCode, Translation> = {
   },
   ms: {
     tagline: "BILIK TEKANAN", brandSub: "Tiada penapis. Tiada ingatan. Tiada belas kasihan.", obliterated: "dimusnahkan", liveBadge: "Injap pelepasan langsung",
-    heroLine1: "Lepaskan", heroAll: "semua", heroLine2: "seperti", heroLine3: "tidak pernah sebelum ini.",
+    heroLine1: "Lepaskan", heroAll: "semua", heroLine2: "kemarahan dan luahkan", heroLine3: "kepada sesiapa yang kamu mahu.",
     heroSub: "Taip kemarahan, rungutan, perkara yang tidak boleh dikatakan. Pilih cara memusnahkannya. Saksikan ia hilang selama-lamanya.",
     ventLabel: "Tempat Luah",
     prompts: ["Apa yang menggerogoti kamu sekarang?","Siapa yang kamu mahu marahi?","Apa yang hari ini cuba ambil?","Luahkan apa yang tak boleh disebut.","Fikiran mana paling kuat di kepala?"],
@@ -569,7 +569,7 @@ const T: Record<LangCode, Translation> = {
   },
   fa: {
     tagline: "اتاق استرس", brandSub: "بدون فیلتر. بدون حافظه. بدون رحم.", obliterated: "نابود شد", liveBadge: "شیر تخلیه زنده",
-    heroLine1: "همه چیز را", heroAll: "بیرون", heroLine2: "بریز", heroLine3: "مثل هیچ‌وقت.",
+    heroLine1: "بیرون بریز", heroAll: "تمام", heroLine2: "خشم و خودت را خالی کن", heroLine3: "روی هر کسی که می‌خواهی.",
     heroSub: "خشم، گله، چیزی که نمی‌توانی بگویی را بنویس. نحوه نابودی را انتخاب کن. ببین برای همیشه ناپدید می‌شود.",
     ventLabel: "تخلیه",
     prompts: ["الان چه چیزی تو را می‌خورد؟","به چه کسی می‌خواهی تشر بزنی؟","امروز چه چیزی را خواست بگیرد؟","چیزی که با صدای بلند نمی‌گویی را بیرون بریز.","بلندترین فکر در سرت چیست؟"],
@@ -588,7 +588,7 @@ const T: Record<LangCode, Translation> = {
   },
   th: {
     tagline: "ห้องระบายเครียด", brandSub: "ไม่มีฟิลเตอร์ ไม่มีความทรงจำ ไม่มีความเมตตา", obliterated: "ถูกทำลาย", liveBadge: "วาล์วระบายสด",
-    heroLine1: "ปล่อย", heroAll: "ทุกอย่าง", heroLine2: "ออกมาแบบที่", heroLine3: "ไม่เคยทำมาก่อน",
+    heroLine1: "ปล่อย", heroAll: "ทุกความโกรธ", heroLine2: "ออกมาและระบาย", heroLine3: "ใส่ใครก็ได้ที่คุณต้องการ",
     heroSub: "พิมพ์ความโกรธ คำบ่น สิ่งที่พูดไม่ได้ เลือกวิธีทำลาย ดูมันหายไปตลอดกาล",
     ventLabel: "ที่ระบาย",
     prompts: ["อะไรกำลังกัดกินคุณตอนนี้?","อยากด่าใคร?","วันนี้พยายามเอาอะไรไปจากคุณ?","คายสิ่งที่พูดดังๆไม่ได้ออกมา","ความคิดที่ดังที่สุดในหัวคืออะไร?"],
