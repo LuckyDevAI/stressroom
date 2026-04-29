@@ -257,26 +257,26 @@ const Index = () => {
                       onClick={() => setTtsEnabled((v) => !v)}
                       aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
                       title={ttsEnabled ? "Voice ON" : "Voice OFF"}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-display text-[11px] font-bold uppercase tracking-widest transition-all ${
+                      className={`inline-flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-widest transition-all ${
                         ttsEnabled
                           ? "border-primary bg-primary/20 text-primary shadow-glow"
                           : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
                       }`}
                     >
-                      {ttsEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                      {ttsEnabled ? <Volume2 className="h-6 w-6" /> : <VolumeX className="h-6 w-6" />}
                       TTS
                     </button>
                     <button
                       type="button"
                       onClick={stt.toggle}
                       aria-label={isListening ? "Stop microphone" : "Start microphone"}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-display text-[11px] font-bold uppercase tracking-widest transition-all ${
+                      className={`inline-flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-widest transition-all ${
                         isListening
                           ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
                           : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
                       }`}
                     >
-                      {isListening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                      {isListening ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
                       {isListening ? "REC" : "MIC"}
                     </button>
                   </div>
