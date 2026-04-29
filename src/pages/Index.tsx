@@ -56,7 +56,7 @@ const Index = () => {
     triggerShake(true);
 
     // Confetti chaos
-    const colors = ["#ff6b6b", "#ee5a70", "#c44569", "#574b90", "#ffeb3b"];
+    const colors = ["#ef2b2b", "#ff7a1a", "#ffd11a", "#22c55e", "#1aa3ff"];
     confetti({
       particleCount: 120,
       spread: 100,
