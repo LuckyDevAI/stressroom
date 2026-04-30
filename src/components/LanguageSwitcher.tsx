@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { Globe, Check } from "lucide-react";
 import { LANGUAGES, LangCode } from "@/lib/i18n";
 
@@ -21,6 +21,10 @@ const LanguageSwitcher = ({ value, onChange, label }: Props) => {
   }, []);
 
   const current = LANGUAGES.find((l) => l.code === value) ?? LANGUAGES[0];
+  const sortedLanguages = useMemo(
+    () => [...LANGUAGES].sort((a, b) => a.native.localeCompare(b.native)),
+    [],
+  );
 
   return (
     <div ref={ref} className="relative">
@@ -39,7 +43,7 @@ const LanguageSwitcher = ({ value, onChange, label }: Props) => {
           <p className="px-3 py-2 font-display text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
             {label}
           </p>
-          {LANGUAGES.map((l) => {
+          {sortedLanguages.map((l) => {
             const active = l.code === value;
             return (
               <button

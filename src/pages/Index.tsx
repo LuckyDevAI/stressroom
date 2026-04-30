@@ -36,7 +36,11 @@ const detectLang = (): LangCode => {
 };
 
 const Index = () => {
-  const [lang, setLang] = useState<LangCode>("en");
+  const [lang, setLangState] = useState<LangCode>(() => detectLang());
+  const setLang = (code: LangCode) => {
+    setLangState(code);
+    try { localStorage.setItem("sr_lang", code); } catch {}
+  };
   const [text, setText] = useState("");
   const [method, setMethod] = useState<Method>("burn");
   const [intensity, setIntensity] = useState<number>(7);
