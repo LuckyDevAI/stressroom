@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
-import { Flame, Zap, Scissors, Wind, Skull, Sparkles, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
+import { Flame, Zap, Scissors, Wind, Sparkles, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
+import iconSkull from "@/assets/icon-angry-1.png";
+import iconFist from "@/assets/icon-angry-3.png";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import IntensitySlider from "@/components/IntensitySlider";
 import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint } from "@/lib/i18n";
@@ -173,11 +175,37 @@ const Index = () => {
       <div className="pointer-events-none absolute top-1/3 -right-40 h-[600px] w-[600px] rounded-full bg-secondary/25 blur-3xl animate-blob" style={{ animationDelay: "-6s" }} />
       <div className="pointer-events-none absolute bottom-0 left-1/3 h-[500px] w-[500px] rounded-full bg-accent/30 blur-3xl animate-blob" style={{ animationDelay: "-12s" }} />
 
+      {/* Decorative fist watermarks */}
+      <img
+        src={iconFist}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={320}
+        height={320}
+        className="pointer-events-none absolute -right-16 top-32 hidden h-64 w-64 rotate-12 opacity-10 blur-[1px] md:block"
+      />
+      <img
+        src={iconFist}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={280}
+        height={280}
+        className="pointer-events-none absolute -left-20 bottom-40 hidden h-56 w-56 -rotate-12 opacity-[0.07] blur-[1px] lg:block"
+      />
+
       <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
         <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="relative grid h-11 w-11 place-items-center rounded-2xl bg-chaos shadow-glow">
-              <Skull className="h-6 w-6 text-primary-foreground" />
+            <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-glow">
+              <img
+                src={iconSkull}
+                alt="Stress Room logo"
+                width={44}
+                height={44}
+                className="h-full w-full object-cover"
+              />
               <span className="absolute inset-0 rounded-2xl animate-pulse-ring" />
             </div>
             <div>
@@ -335,13 +363,27 @@ const Index = () => {
         </section>
 
         <section className="mt-16 grid gap-4 md:grid-cols-3 md:mt-24">
-          {t.steps.map((s) => (
-            <div key={s.n} className="rounded-2xl border border-border bg-card/50 p-6 backdrop-blur transition-colors hover:border-primary/50">
-              <span className="font-display text-3xl font-extrabold text-chaos">{s.n}</span>
-              <h3 className="mt-3 font-display text-lg font-bold">{s.t}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{s.d}</p>
-            </div>
-          ))}
+          {t.steps.map((s, i) => {
+            const decor = i === 0 ? iconSkull : i === 2 ? iconFist : null;
+            return (
+              <div key={s.n} className="relative overflow-hidden rounded-2xl border border-border bg-card/50 p-6 backdrop-blur transition-colors hover:border-primary/50">
+                {decor && (
+                  <img
+                    src={decor}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    width={120}
+                    height={120}
+                    className="pointer-events-none absolute -right-4 -bottom-4 h-24 w-24 rotate-6 opacity-20"
+                  />
+                )}
+                <span className="relative font-display text-3xl font-extrabold text-chaos">{s.n}</span>
+                <h3 className="relative mt-3 font-display text-lg font-bold">{s.t}</h3>
+                <p className="relative mt-1 text-sm text-muted-foreground">{s.d}</p>
+              </div>
+            );
+          })}
         </section>
 
         <footer className="mt-auto border-t border-border pt-8 pb-6">
