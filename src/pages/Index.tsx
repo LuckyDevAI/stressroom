@@ -5,8 +5,11 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import IntensitySlider from "@/components/IntensitySlider";
 import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint } from "@/lib/i18n";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
+import { useTTS } from "@/hooks/useTTS";
 import MicLevelMeter from "@/components/MicLevelMeter";
 import { supabase } from "@/integrations/supabase/client";
+import SafeModeBadge from "@/components/SafeModeBadge";
+import ReportButton from "@/components/ReportButton";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -52,7 +55,7 @@ const Index = () => {
   const [roast, setRoast] = useState<string | null>(null);
   const [roastLoading, setRoastLoading] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const tts = useTTS();
 
   const t = useMemo(() => getTranslation(lang), [lang]);
   const langInfo = useMemo(() => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0], [lang]);
@@ -99,24 +102,7 @@ const Index = () => {
     setTimeout(() => setShake(false), base);
   };
 
-  const playTTS = async (roastText: string) => {
-    try {
-      const { data, error } = await supabase.functions.invoke("tts-speak", {
-        body: { text: roastText },
-      });
-      if (error) throw error;
-      // data is a Blob when content-type is audio/mpeg
-      const blob = data instanceof Blob ? data : new Blob([data], { type: "audio/mpeg" });
-      const url = URL.createObjectURL(blob);
-      if (audioRef.current) { audioRef.current.pause(); }
-      const audio = new Audio(url);
-      audioRef.current = audio;
-      audio.onended = () => URL.revokeObjectURL(url);
-      await audio.play();
-    } catch (e) {
-      console.warn("TTS failed:", e);
-    }
-  };
+  const playTTS = (roastText: string) => tts.speak(roastText, lang);
 
   const fetchRoast = async (input: string): Promise<string | null> => {
     setRoastLoading(true);
@@ -199,12 +185,14 @@ const Index = () => {
               <p className="text-xs text-muted-foreground -mt-0.5">{t.brandSub}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <div className="hidden items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 backdrop-blur sm:flex">
               <Sparkles className="h-4 w-4 text-electric" />
               <span className="font-display text-sm font-bold">{count}</span>
               <span className="text-xs text-muted-foreground">{t.obliterated}</span>
             </div>
+            <SafeModeBadge />
+            <ReportButton />
             <LanguageSwitcher value={lang} onChange={setLang} label={t.language} />
           </div>
         </header>
