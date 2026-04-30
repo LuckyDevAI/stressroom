@@ -8,6 +8,8 @@ import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { useTTS } from "@/hooks/useTTS";
 import MicLevelMeter from "@/components/MicLevelMeter";
 import { supabase } from "@/integrations/supabase/client";
+import SafeModeBadge from "@/components/SafeModeBadge";
+import ReportButton from "@/components/ReportButton";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -183,12 +185,14 @@ const Index = () => {
               <p className="text-xs text-muted-foreground -mt-0.5">{t.brandSub}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <div className="hidden items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 backdrop-blur sm:flex">
               <Sparkles className="h-4 w-4 text-electric" />
               <span className="font-display text-sm font-bold">{count}</span>
               <span className="text-xs text-muted-foreground">{t.obliterated}</span>
             </div>
+            <SafeModeBadge />
+            <ReportButton />
             <LanguageSwitcher value={lang} onChange={setLang} label={t.language} />
           </div>
         </header>
