@@ -17,6 +17,9 @@ import AdminUsers from "./pages/admin/Users";
 import AdminPayments from "./pages/admin/Payments";
 import AdminEvents from "./pages/admin/Events";
 import AdminSettings from "./pages/admin/Settings";
+import Terms from "./pages/legal/Terms";
+import Privacy from "./pages/legal/Privacy";
+import Eula from "./pages/legal/Eula";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +33,9 @@ const App = () => (
           <SafeModeProvider>
           <Routes>
             <Route path="/auth" element={<Auth />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/eula" element={<Eula />} />
             <Route
               path="/admin"
               element={
