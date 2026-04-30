@@ -89,8 +89,8 @@ const Legal = () => {
         <footer className="border-t border-border pt-6 text-xs text-muted-foreground">
           <p>
             Stress Room — Per domande scrivi a{" "}
-            <a href="mailto:legal@stressroom.fun" className="underline hover:text-foreground">
-              legal@stressroom.fun
+            <a href="mailto:info@fastiseasy.com" className="underline hover:text-foreground">
+              info@fastiseasy.com
             </a>
             .
           </p>
@@ -204,7 +204,7 @@ const PrivacyContent = () => (
     <h3>1. Titolare del trattamento</h3>
     <p>
       Stress Room — contatto:{" "}
-      <a href="mailto:privacy@stressroom.fun">privacy@stressroom.fun</a>.
+      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
     </p>
 
     <h3>2. Dati raccolti</h3>
@@ -247,7 +247,7 @@ const PrivacyContent = () => (
     <p>
       Hai diritto di accesso, rettifica, cancellazione, limitazione, portabilità e
       opposizione. Scrivi a{" "}
-      <a href="mailto:privacy@stressroom.fun">privacy@stressroom.fun</a>. Puoi inoltre
+      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>. Puoi inoltre
       proporre reclamo al Garante Privacy.
     </p>
 
@@ -326,7 +326,7 @@ const EulaContent = () => (
     <p>
       Le segnalazioni sono prese in carico entro <strong>24 ore</strong>. Per segnalare
       contenuti illeciti scrivi a{" "}
-      <a href="mailto:abuse@stressroom.fun">abuse@stressroom.fun</a>.
+      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
     </p>
 
     <h3>4. Contenuti generati dall'utente</h3>
@@ -382,7 +382,7 @@ const EulaContent = () => (
     <h3>11. Contatti</h3>
     <p>
       Per qualsiasi questione relativa all'EULA scrivi a{" "}
-      <a href="mailto:legal@stressroom.fun">legal@stressroom.fun</a>.
+      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
     </p>
   </>
 );
