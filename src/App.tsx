@@ -9,6 +9,7 @@ import Auth from "./pages/Auth.tsx";
 import { AuthProvider } from "@/hooks/useAuth";
 import PaywallGate from "@/components/PaywallGate";
 import AgeDisclaimerGate from "@/components/AgeDisclaimerGate";
+import { SafeModeProvider } from "@/hooks/useSafeMode";
 import AdminGate from "@/components/admin/AdminGate";
 import AdminLayout from "@/components/admin/AdminLayout";
 import Overview from "./pages/admin/Overview";
@@ -26,6 +27,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
+          <SafeModeProvider>
           <Routes>
             <Route path="/auth" element={<Auth />} />
             <Route
@@ -55,6 +57,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </SafeModeProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
