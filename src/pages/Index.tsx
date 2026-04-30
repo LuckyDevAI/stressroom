@@ -261,7 +261,7 @@ const Index = () => {
                         onClick={() => setTtsEnabled((v) => !v)}
                         aria-label={ttsEnabled ? "Disable voice" : "Enable voice"}
                         title={ttsEnabled ? "Voice ON" : "Voice OFF"}
-                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-glow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        className={`grid h-12 w-20 place-items-center rounded-2xl border-2 transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 hover:shadow-glow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           ttsEnabled
                             ? "border-primary bg-primary/20 text-primary shadow-glow"
                             : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
@@ -276,7 +276,7 @@ const Index = () => {
                         type="button"
                         onClick={stt.toggle}
                         aria-label={isListening ? "Stop microphone" : "Start microphone"}
-                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-glow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        className={`grid h-12 w-20 place-items-center rounded-2xl border-2 transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 hover:shadow-glow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           isListening
                             ? "border-primary bg-primary/20 text-primary shadow-glow animate-pulse"
                             : "border-border bg-background/60 text-muted-foreground hover:border-primary/60 hover:text-primary"
