@@ -17,12 +17,12 @@ const corsHeaders = {
 }
 
 const EMAIL_SUBJECTS: Record<string, string> = {
-  signup: 'Confirm your email',
-  invite: "You've been invited",
-  magiclink: 'Your login link',
-  recovery: 'Reset your password',
-  email_change: 'Confirm your new email',
-  reauthentication: 'Your verification code',
+  signup: 'Conferma la tua email — Stress Room',
+  invite: 'Sei stato invitato in Stress Room',
+  magiclink: 'Il tuo link di accesso a Stress Room',
+  recovery: 'Reimposta la tua password — Stress Room',
+  email_change: 'Conferma la tua nuova email — Stress Room',
+  reauthentication: 'Il tuo codice di verifica',
 }
 
 // Template mapping
@@ -36,10 +36,11 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "stressroom"
+const SITE_NAME = "Stress Room"
 const SENDER_DOMAIN = "notify.stressroom.app"
 const ROOT_DOMAIN = "stressroom.app"
 const FROM_DOMAIN = "notify.stressroom.app" // Domain shown in From address (may be root or sender subdomain)
+const REPLY_TO = "info@fastiseasy.com"
 
 // Sample data for preview mode ONLY (not used in actual email sending).
 // URLs are baked in at scaffold time from the project's real data.
@@ -259,6 +260,7 @@ async function handleWebhook(req: Request): Promise<Response> {
       message_id: messageId,
       to: payload.data.email,
       from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
+      reply_to: REPLY_TO,
       sender_domain: SENDER_DOMAIN,
       subject: EMAIL_SUBJECTS[emailType] || 'Notification',
       html,
