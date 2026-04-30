@@ -136,15 +136,15 @@ const AgeDisclaimerGate = ({ children }: { children: ReactNode }) => {
             />
             <span className="text-sm">
               Accetto la{" "}
-              <a href="/eula" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+              <a href="/legal#eula" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
                 EULA
               </a>
               , i{" "}
-              <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+              <a href="/legal#terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
                 Termini d'uso
               </a>{" "}
               e l'
-              <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+              <a href="/legal#privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
                 Informativa Privacy
               </a>
               . Riconosco la <strong>tolleranza zero</strong> verso contenuti di odio,

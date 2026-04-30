@@ -17,9 +17,8 @@ import AdminUsers from "./pages/admin/Users";
 import AdminPayments from "./pages/admin/Payments";
 import AdminEvents from "./pages/admin/Events";
 import AdminSettings from "./pages/admin/Settings";
-import Terms from "./pages/legal/Terms";
-import Privacy from "./pages/legal/Privacy";
-import Eula from "./pages/legal/Eula";
+import Legal from "./pages/legal/Legal";
+import { Navigate } from "react-router-dom";
 
 const queryClient = new QueryClient();
 
@@ -33,9 +32,10 @@ const App = () => (
           <SafeModeProvider>
           <Routes>
             <Route path="/auth" element={<Auth />} />
-            <Route path="/terms" element={<Terms />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/eula" element={<Eula />} />
+            <Route path="/legal" element={<Legal />} />
+            <Route path="/terms" element={<Navigate to="/legal#terms" replace />} />
+            <Route path="/privacy" element={<Navigate to="/legal#privacy" replace />} />
+            <Route path="/eula" element={<Navigate to="/legal#eula" replace />} />
             <Route
               path="/admin"
               element={
