@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Flame, Zap, Scissors, Wind, Sparkles, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import iconSkull from "@/assets/icon-angry-1.png";
 import iconFist from "@/assets/icon-angry-3.png";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -13,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { logServiceStatus } from "@/lib/serviceStatus";
 import SafeModeBadge from "@/components/SafeModeBadge";
 import ReportButton from "@/components/ReportButton";
+import MobileFooter from "@/components/MobileFooter";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
