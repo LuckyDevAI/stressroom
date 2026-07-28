@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -37,9 +38,10 @@ const planBadge = (plan: string) => {
 };
 
 const Users = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [rows, setRows] = useState<UserRow[]>([]);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<string>("all");
+  const [filter, setFilter] = useState<string>(searchParams.get("plan") ?? "all");
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
@@ -89,7 +91,15 @@ const Users = () => {
             onChange={(e) => { setSearch(e.target.value); setPage(0); }}
           />
         </div>
-        <Select value={filter} onValueChange={(v) => { setFilter(v); setPage(0); }}>
+        <Select
+          value={filter}
+          onValueChange={(v) => {
+            setFilter(v);
+            setPage(0);
+            if (v === "all") setSearchParams({}, { replace: true });
+            else setSearchParams({ plan: v }, { replace: true });
+          }}
+        >
           <SelectTrigger className="w-full sm:w-48"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Tutti i piani</SelectItem>
