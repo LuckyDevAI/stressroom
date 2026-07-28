@@ -3,10 +3,11 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-type SectionId = "terms" | "privacy" | "eula";
+type SectionId = "terms" | "refund" | "privacy" | "eula";
 
 const SECTIONS: { id: SectionId; label: string; title: string }[] = [
   { id: "terms",   label: "Termini",  title: "Termini d'uso" },
+  { id: "refund",  label: "Rimborsi", title: "Politica di rimborso" },
   { id: "privacy", label: "Privacy",  title: "Informativa Privacy" },
   { id: "eula",    label: "EULA",     title: "EULA — Licenza d'uso" },
 ];
@@ -19,7 +20,7 @@ const Legal = () => {
 
   const initial: SectionId = useMemo(() => {
     const hash = location.hash.replace("#", "") as SectionId;
-    if (hash === "terms" || hash === "privacy" || hash === "eula") return hash;
+    if (hash === "terms" || hash === "refund" || hash === "privacy" || hash === "eula") return hash;
     return "terms";
   }, [location.hash]);
 
@@ -82,13 +83,14 @@ const Legal = () => {
           className="prose prose-invert max-w-none space-y-6 text-sm leading-relaxed text-foreground/90 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2]:mt-8 [&_h3]:font-display [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-foreground [&_h3]:mt-6 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_a]:underline [&_a]:hover:text-foreground [&_strong]:text-foreground"
         >
           {active === "terms"   && <TermsContent />}
+          {active === "refund"  && <RefundContent />}
           {active === "privacy" && <PrivacyContent />}
           {active === "eula"    && <EulaContent />}
         </article>
 
         <footer className="border-t border-border pt-6 text-xs text-muted-foreground">
           <p>
-            Stress Room — Per domande scrivi a{" "}
+            Stress Room — Algeri Luca. Per domande scrivi a{" "}
             <a href="mailto:info@fastiseasy.com" className="underline hover:text-foreground">
               info@fastiseasy.com
             </a>
