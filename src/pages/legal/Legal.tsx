@@ -445,4 +445,43 @@ const EulaBody = () => (
   </>
 );
 
+const ContentRatingContent = () => (
+  <>
+    <h2>Valutazione contenuti</h2>
+    <p>
+      <strong>Stress Room</strong> è classificata come app con contenuti destinati a un
+      pubblico di <strong>16 anni o più</strong>.
+    </p>
+
+    <h3>Contenuti previsti</h3>
+    <p>L'app può includere:</p>
+    <ul>
+      <li>Linguaggio esplicito, volgare o fortemente colorito inserito volontariamente dall'utente.</li>
+      <li>Sfoghi emotivi intensi, satira e riferimenti a situazioni stressanti o frustranti.</li>
+      <li>Temi per adulti, riferimenti potenzialmente sensibili o argomenti di natura controversa.</li>
+      <li>Contenuti generati dall'utente (UGC) trasformati in animazioni e risposte vocali.</li>
+    </ul>
+
+    <h3>Restrizioni d'età</h3>
+    <p>
+      Nonostante la classificazione 16+ per i contenuti, l'accesso al servizio è riservato
+      agli utenti che hanno compiuto <strong>18 anni</strong>. L'app richiede la conferma
+      dell'età in fase di primo accesso. Se viene rilevato un account di minorenne, questo
+      verrà chiuso e i dati eliminati.
+    </p>
+
+    <h3>Controllo genitori</h3>
+    <p>
+      Consigliamo alle famiglie di utilizzare i controlli parentali offerti da Apple App Store
+      e Google Play per impedire l'installazione di app non adatte all'età del minore.
+    </p>
+
+    <h3>Proseguimento</h3>
+    <p>
+      Proseguendo con l'uso di Stress Room dichiari di essere consapevole della natura dei
+      contenuti e di soddisfare i requisiti di età indicati nei Termini d'uso.
+    </p>
+  </>
+);
+
 export default Legal;
