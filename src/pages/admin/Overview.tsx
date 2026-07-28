@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Loader2, Users, CreditCard, TrendingUp, Sparkles } from "lucide-react";
@@ -25,16 +26,26 @@ interface Stats {
 const fmtMoney = (cents: number) =>
   new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(cents / 100);
 
-const StatCard = ({ icon: Icon, label, value, sub }: { icon: any; label: string; value: string; sub?: string }) => (
-  <Card className="p-5">
-    <div className="flex items-center justify-between">
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <Icon className="w-5 h-5 text-muted-foreground" />
-    </div>
-    <div className="mt-2 text-3xl font-black">{value}</div>
-    {sub && <div className="text-xs text-muted-foreground mt-1">{sub}</div>}
-  </Card>
-);
+const StatCard = ({ icon: Icon, label, value, sub, to }: { icon: any; label: string; value: string; sub?: string; to?: string }) => {
+  const navigate = useNavigate();
+  const clickable = Boolean(to);
+  return (
+    <Card
+      role={clickable ? "button" : undefined}
+      tabIndex={clickable ? 0 : undefined}
+      onClick={clickable ? () => navigate(to!) : undefined}
+      onKeyDown={clickable ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(to!); } } : undefined}
+      className={`p-5 ${clickable ? "cursor-pointer transition-colors hover:bg-muted/40 hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring" : ""}`}
+    >
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-muted-foreground">{label}</span>
+        <Icon className="w-5 h-5 text-muted-foreground" />
+      </div>
+      <div className="mt-2 text-3xl font-black">{value}</div>
+      {sub && <div className="text-xs text-muted-foreground mt-1">{sub}</div>}
+    </Card>
+  );
+};
 
 const Overview = () => {
   const [stats, setStats] = useState<Stats | null>(null);
@@ -58,20 +69,20 @@ const Overview = () => {
       <h2 className="text-3xl font-black">Panoramica</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={Users} label="Utenti totali" value={stats.total_users.toString()} sub={`+${stats.signups_last_7d} ultimi 7gg`} />
-        <StatCard icon={Sparkles} label="Abbonati attivi" value={stats.lifetime_users.toString()} sub={`Conversione ${stats.conversion_rate}%`} />
-        <StatCard icon={CreditCard} label="Incasso totale" value={fmtMoney(stats.total_revenue_cents)} sub={`${stats.total_payments} pagamenti`} />
-        <StatCard icon={TrendingUp} label="Incasso 30gg" value={fmtMoney(stats.revenue_last_30d_cents)} sub={`+${stats.signups_last_30d} iscritti`} />
+        <StatCard to="/admin/users" icon={Users} label="Utenti totali" value={stats.total_users.toString()} sub={`+${stats.signups_last_7d} ultimi 7gg`} />
+        <StatCard to="/admin/users?plan=lifetime" icon={Sparkles} label="Abbonati attivi" value={stats.lifetime_users.toString()} sub={`Conversione ${stats.conversion_rate}%`} />
+        <StatCard to="/admin/payments" icon={CreditCard} label="Incasso totale" value={fmtMoney(stats.total_revenue_cents)} sub={`${stats.total_payments} pagamenti`} />
+        <StatCard to="/admin/payments" icon={TrendingUp} label="Incasso 30gg" value={fmtMoney(stats.revenue_last_30d_cents)} sub={`+${stats.signups_last_30d} iscritti`} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <StatCard icon={Users} label="In prova" value={stats.trial_active.toString()} />
-        <StatCard icon={Users} label="Prova scaduta" value={stats.trial_expired.toString()} />
-        <StatCard icon={Sparkles} label="Abbonati" value={stats.lifetime_users.toString()} />
+        <StatCard to="/admin/users?plan=trial" icon={Users} label="In prova" value={stats.trial_active.toString()} />
+        <StatCard to="/admin/users?plan=expired" icon={Users} label="Prova scaduta" value={stats.trial_expired.toString()} />
+        <StatCard to="/admin/users?plan=lifetime" icon={Sparkles} label="Abbonati" value={stats.lifetime_users.toString()} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <Card className="p-5">
+        <Card className="p-5 cursor-pointer transition-colors hover:border-primary/50" onClick={() => navigate("/admin/users")}>
           <h3 className="font-bold mb-4">Iscritti ultimi 30 giorni</h3>
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={signupsChart}>
@@ -84,7 +95,7 @@ const Overview = () => {
           </ResponsiveContainer>
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-5 cursor-pointer transition-colors hover:border-primary/50" onClick={() => navigate("/admin/payments")}>
           <h3 className="font-bold mb-4">Incassi ultimi 30 giorni (€)</h3>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={revenueChart}>
