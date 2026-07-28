@@ -7,7 +7,7 @@ import iconSkull from "@/assets/icon-angry-1.png";
 import iconFist from "@/assets/icon-angry-3.png";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import IntensitySlider from "@/components/IntensitySlider";
-import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint } from "@/lib/i18n";
+import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint, resolveInitialLang } from "@/lib/i18n";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { useTTS } from "@/hooks/useTTS";
 import MicLevelMeter from "@/components/MicLevelMeter";
@@ -28,24 +28,8 @@ const METHOD_META: { id: Method; icon: typeof Flame }[] = [
 
 interface Vented { id: number; text: string; method: Method; intensity: number; }
 
-const detectLang = (): LangCode => {
-  const stored = typeof window !== "undefined" ? (localStorage.getItem("sr_lang") as LangCode | null) : null;
-  if (stored && LANGUAGES.some((l) => l.code === stored)) return stored;
-  if (typeof navigator === "undefined") return "en";
-  const navLangs = navigator.languages ?? [navigator.language];
-  for (const raw of navLangs) {
-    const lower = raw.toLowerCase();
-    const base = lower.split("-")[0];
-    // special case Cantonese
-    if (lower.startsWith("zh-hk") || lower.startsWith("zh-yue") || lower.startsWith("yue")) return "yue";
-    const match = LANGUAGES.find((l) => l.code === base);
-    if (match) return match.code;
-  }
-  return "en";
-};
-
 const Index = () => {
-  const [lang, setLangState] = useState<LangCode>(() => detectLang());
+  const [lang, setLangState] = useState<LangCode>(() => resolveInitialLang());
   const setLang = (code: LangCode) => {
     setLangState(code);
     try { localStorage.setItem("sr_lang", code); } catch {}
