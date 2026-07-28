@@ -3,6 +3,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import type { LangCode } from "@/lib/i18n";
+import { logServiceStatus } from "@/lib/serviceStatus";
 
 export type RecognitionStatus = "idle" | "listening" | "processing" | "error";
 
@@ -60,6 +61,7 @@ export function useSpeechRecognition({ language, onFinalText }: UseSTTOptions) {
       setInterim(interimText.toUpperCase());
     };
     rec.onstart = () => { setStatus("listening"); setError(null); };
+    rec.onspeechend = () => { logServiceStatus("stt", true); };
     rec.onaudioend = () => setStatus("processing");
     rec.onend = () => {
       if (!manualStopRef.current) {
@@ -77,6 +79,7 @@ export function useSpeechRecognition({ language, onFinalText }: UseSTTOptions) {
         `Errore: ${event.error}`;
       setError(msg);
       setStatus("error");
+      if (event.error !== "no-speech") logServiceStatus("stt", false, msg);
       if (["not-allowed", "service-not-allowed", "audio-capture"].includes(event.error)) {
         manualStopRef.current = true;
       }
