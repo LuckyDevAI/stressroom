@@ -396,6 +396,8 @@ const Index = () => {
             <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               <a href="/legal#terms" className="hover:text-foreground hover:underline">Termini</a>
               <span aria-hidden>·</span>
+              <a href="/legal#refund" className="hover:text-foreground hover:underline">Rimborsi</a>
+              <span aria-hidden>·</span>
               <a href="/legal#privacy" className="hover:text-foreground hover:underline">Privacy</a>
               <span aria-hidden>·</span>
               <a href="/legal#eula" className="hover:text-foreground hover:underline">EULA</a>
