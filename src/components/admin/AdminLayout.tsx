@@ -4,7 +4,7 @@ import {
   SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
   SidebarProvider, SidebarTrigger, useSidebar,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, CreditCard, Activity, Settings, LogOut, Shield } from "lucide-react";
+import { LayoutDashboard, Users, CreditCard, Activity, Settings, LogOut, Shield, Cpu } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 
@@ -13,6 +13,7 @@ const items = [
   { title: "Utenti", url: "/admin/users", icon: Users },
   { title: "Pagamenti", url: "/admin/payments", icon: CreditCard },
   { title: "Eventi", url: "/admin/events", icon: Activity },
+  { title: "Stato AI", url: "/admin/status", icon: Cpu },
   { title: "Sistema", url: "/admin/settings", icon: Settings },
 ];
 
