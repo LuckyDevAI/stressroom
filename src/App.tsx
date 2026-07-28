@@ -20,8 +20,33 @@ import AdminSettings from "./pages/admin/Settings";
 import AdminStatus from "./pages/admin/Status";
 import Legal from "./pages/legal/Legal";
 import { Navigate } from "react-router-dom";
+import Landing from "./pages/Landing";
+import { useAuth } from "@/hooks/useAuth";
+import { Loader2 } from "lucide-react";
 
 const queryClient = new QueryClient();
+
+const HomeRoute = () => {
+  const { session, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (!session) return <Landing />;
+
+  return (
+    <PaywallGate>
+      <AgeDisclaimerGate>
+        <Index />
+      </AgeDisclaimerGate>
+    </PaywallGate>
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -38,6 +63,7 @@ const App = () => (
             <Route path="/privacy" element={<Navigate to="/legal#privacy" replace />} />
             <Route path="/eula" element={<Navigate to="/legal#eula" replace />} />
             <Route path="/refund" element={<Navigate to="/legal#refund" replace />} />
+            <Route path="/pricing" element={<Landing />} />
             <Route
               path="/admin"
               element={
@@ -53,16 +79,7 @@ const App = () => (
               <Route path="status" element={<AdminStatus />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
-            <Route
-              path="/"
-              element={
-                <PaywallGate>
-                  <AgeDisclaimerGate>
-                    <Index />
-                  </AgeDisclaimerGate>
-                </PaywallGate>
-              }
-            />
+            <Route path="/" element={<HomeRoute />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
