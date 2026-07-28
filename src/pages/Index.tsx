@@ -229,9 +229,9 @@ const Index = () => {
         </header>
 
         <section className="mt-10 px-2 text-center sm:mt-12 sm:px-0 md:mt-20">
-          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-[clamp(10px,3.4vw,16px)] font-semibold uppercase tracking-wide sm:gap-4 sm:px-6 sm:py-2 sm:text-sm sm:tracking-widest md:text-base">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-primary/40 bg-white px-3 py-1.5 text-[clamp(10px,3.4vw,16px)] font-semibold uppercase tracking-wide sm:gap-4 sm:px-6 sm:py-2 sm:text-sm sm:tracking-widest md:text-base">
             <span className="h-2 w-2 rounded-full bg-primary animate-pulse sm:h-3 sm:w-3" />
-            <span style={{ color: "rgb(255, 5, 3)", WebkitTextStroke: "2px yellow", paintOrder: "stroke fill" }}>{t.liveBadge}</span>
+            <span style={{ color: "rgb(255, 5, 3)" }}>{t.liveBadge}</span>
           </span>
           <h1
             className="mx-auto mt-6 max-w-[18ch] break-words font-display font-extrabold leading-[1.08] tracking-tight [overflow-wrap:anywhere] sm:max-w-none"
