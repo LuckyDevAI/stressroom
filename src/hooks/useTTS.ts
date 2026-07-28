@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import { TextToSpeech } from "@capacitor-community/text-to-speech";
 import { supabase } from "@/integrations/supabase/client";
 import { isNativeApp } from "@/lib/platform";
+import { logServiceStatus } from "@/lib/serviceStatus";
 import type { LangCode } from "@/lib/i18n";
 
 /**
@@ -72,9 +73,11 @@ export const useTTS = () => {
             volume: 1.0,
             category: "playback",
           });
+          logServiceStatus("tts_mobile", true);
           return;
         } catch (e) {
           console.warn("[TTS] native failed, falling back:", e);
+          logServiceStatus("tts_mobile", false, e);
         }
       }
 
@@ -90,9 +93,11 @@ export const useTTS = () => {
         audioRef.current = audio;
         audio.onended = () => URL.revokeObjectURL(url);
         if (speakingRef.current) await audio.play();
+        logServiceStatus("tts_web", true);
         return;
       } catch (e) {
         console.warn("[TTS] cloud failed, falling back to Web Speech:", e);
+        logServiceStatus("tts_web", false, e);
       }
 
       // 3) Web Speech API fallback

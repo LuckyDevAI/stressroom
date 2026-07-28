@@ -10,6 +10,7 @@ import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { useTTS } from "@/hooks/useTTS";
 import MicLevelMeter from "@/components/MicLevelMeter";
 import { supabase } from "@/integrations/supabase/client";
+import { logServiceStatus } from "@/lib/serviceStatus";
 import SafeModeBadge from "@/components/SafeModeBadge";
 import ReportButton from "@/components/ReportButton";
 
@@ -114,9 +115,11 @@ const Index = () => {
       });
       if (error) throw error;
       const r = (data as any)?.roast as string | undefined;
+      logServiceStatus("roast", true);
       return r && r.length > 0 ? r : null;
     } catch (e) {
       console.warn("roast failed:", e);
+      logServiceStatus("roast", false, e);
       return null;
     } finally {
       setRoastLoading(false);
