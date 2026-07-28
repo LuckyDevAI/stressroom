@@ -298,12 +298,54 @@ const EulaContent = () => (
     <h2>EULA — Licenza d'uso</h2>
     <p>
       Il presente <strong>Contratto di Licenza con l'Utente Finale</strong> ("EULA") è
-      stipulato tra te e <strong>Stress Room</strong> e regola l'uso dell'applicazione
-      mobile e web. È conforme allo Standard EULA di Apple e ai requisiti UGC di Google
-      Play. Installando o utilizzando l'app accetti questo EULA. Se non accetti, non
-      utilizzare l'app.
+      stipulato tra te e <strong>Algeri Luca</strong> (Stress Room) e regola l'uso
+      dell'applicazione mobile e web. È conforme allo Standard EULA di Apple e ai
+      requisiti UGC di Google Play. Installando o utilizzando l'app accetti questo EULA.
+      Se non accetti, non utilizzare l'app.
+    </p>
+    <EulaBody />
+  </>
+);
+
+const RefundContent = () => (
+  <>
+    <h2>Politica di rimborso</h2>
+    <p>
+      Offriamo una <strong>garanzia soddisfatti o rimborsati di 30 giorni</strong>. Se non
+      sei soddisfatto del tuo acquisto puoi richiedere il rimborso completo entro
+      <strong> 30 giorni</strong> dalla data dell'ordine.
     </p>
 
+    <h3>Come richiedere un rimborso</h3>
+    <p>
+      I rimborsi sono elaborati dal nostro rivenditore e Merchant of Record{" "}
+      <strong>Paddle.com</strong>. Per richiedere un rimborso visita{" "}
+      <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a>{" "}
+      indicando l'email usata per l'acquisto, oppure scrivi al nostro supporto a{" "}
+      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a> e ti assisteremo.
+    </p>
+
+    <h3>Abbonamenti</h3>
+    <p>
+      Puoi annullare l'abbonamento in qualsiasi momento: l'accesso resta attivo fino alla
+      fine del periodo già pagato e non verranno addebitati rinnovi successivi. Per le
+      condizioni complete consulta la{" "}
+      <a href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noopener noreferrer">
+        Paddle Refund Policy
+      </a>
+      .
+    </p>
+
+    <h3>Acquisti tramite store</h3>
+    <p>
+      Gli acquisti effettuati tramite Apple App Store o Google Play seguono le procedure
+      di rimborso delle rispettive piattaforme.
+    </p>
+  </>
+);
+
+const EulaBody = () => (
+  <>
     <h3>1. Concessione di licenza</h3>
     <p>
       Ti concediamo una licenza personale, non trasferibile, non esclusiva e revocabile
