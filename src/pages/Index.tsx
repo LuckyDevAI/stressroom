@@ -62,7 +62,6 @@ const Index = () => {
   const isListening = stt.status === "listening" || stt.status === "processing";
 
   useEffect(() => {
-    setLang(detectLang());
     setPromptIdx(Math.floor(Math.random() * 5));
     const storedIntensity = Number(localStorage.getItem("sr_intensity"));
     if (storedIntensity >= 1 && storedIntensity <= 10) setIntensity(storedIntensity);
