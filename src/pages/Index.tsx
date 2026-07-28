@@ -392,7 +392,7 @@ const Index = () => {
 
         <footer className="mt-auto border-t border-border pt-8 pb-6">
           <div className="flex flex-col items-center gap-3 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-            <p>© 2026 Stress Room — All rights reserved.</p>
+            <p>© 2026 Stress Room — Algeri Luca. All rights reserved.</p>
             <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               <a href="/legal#terms" className="hover:text-foreground hover:underline">Termini</a>
               <span aria-hidden>·</span>
