@@ -31,10 +31,10 @@ const Settings = () => {
       </Card>
 
       <Card className="p-6">
-        <h3 className="font-bold mb-2">Prezzo licenza</h3>
-        <div className="text-3xl font-black">€11,90 <span className="text-sm font-normal text-muted-foreground">una tantum · Lifetime</span></div>
+        <h3 className="font-bold mb-2">Prezzo abbonamento</h3>
+        <div className="text-3xl font-black">€9,91 <span className="text-sm font-normal text-muted-foreground">/ anno · rinnovo automatico</span></div>
         <p className="text-sm text-muted-foreground mt-2">
-          Per cambiare il prezzo, modifica il piano configurato in Paddle dopo l'attivazione.
+          Prodotto: <code>stressroom_pro</code> · Prezzo: <code>stressroom_pro_yearly</code>. Per cambiare l'importo, chiedi in chat.
         </p>
       </Card>
 
