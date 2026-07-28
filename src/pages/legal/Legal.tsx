@@ -208,14 +208,17 @@ const PrivacyContent = () => (
   <>
     <h2>Informativa Privacy</h2>
     <p>
-      La presente informativa descrive come <strong>Stress Room</strong> tratta i dati
+      La presente informativa descrive come <strong>Algeri Luca</strong> (che opera con il
+      nome commerciale <strong>Stress Room</strong>) tratta i dati
       personali degli utenti, in conformità al GDPR (Reg. UE 2016/679) e alle linee guida
       di Apple App Store e Google Play.
     </p>
 
     <h3>1. Titolare del trattamento</h3>
     <p>
-      Stress Room — contatto:{" "}
+      <strong>Algeri Luca</strong> (Stress Room) agisce in qualità di{" "}
+      <strong>titolare del trattamento</strong> per i dati descritti in questa informativa.
+      Contatto:{" "}
       <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
     </p>
 
@@ -229,7 +232,7 @@ const PrivacyContent = () => (
         file audio viene archiviato sui nostri server.
       </li>
       <li><strong>Dati tecnici</strong>: lingua del dispositivo, sistema operativo, log di errore anonimi.</li>
-      <li><strong>Pagamenti</strong>: gestiti dai provider (Apple, Google, Stripe); non riceviamo dati di carta.</li>
+      <li><strong>Pagamenti</strong>: gestiti da Paddle.com (Merchant of Record), Apple o Google; non riceviamo né conserviamo dati di carta.</li>
     </ul>
 
     <h3>3. Finalità e basi giuridiche</h3>
@@ -252,7 +255,13 @@ const PrivacyContent = () => (
     <ul>
       <li>Backend e database (Lovable Cloud / Supabase — UE).</li>
       <li>Provider TTS / AI per generare risposte vocali (extra-UE con clausole standard SCC).</li>
-      <li>Provider di pagamento (Apple, Google, Stripe).</li>
+      <li>
+        <strong>Merchant of Record</strong>: Paddle.com Market Limited, per la vendita del
+        prodotto, la gestione degli abbonamenti, i pagamenti, la conformità fiscale e la
+        fatturazione.
+      </li>
+      <li>Store di distribuzione (Apple, Google) per gli acquisti in-app.</li>
+      <li>Consulenti professionali (legali, contabili) e autorità, ove richiesto dalla legge.</li>
     </ul>
 
     <h3>6. I tuoi diritti</h3>
