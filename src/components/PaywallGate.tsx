@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { usePlan } from "@/hooks/usePlan";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { Button } from "@/components/ui/button";
 import { Loader2, Lock } from "lucide-react";
 import { toast } from "sonner";
@@ -16,8 +17,9 @@ const PaywallGate = ({ children }: Props) => {
   const navigate = useNavigate();
   const { session, loading: authLoading, signOut } = useAuth();
   const { status, daysLeft, loading: planLoading } = usePlan();
+  const { isAdmin, loading: adminLoading } = useIsAdmin();
 
-  if (authLoading || (session && planLoading)) {
+  if (authLoading || (session && (planLoading || adminLoading))) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
@@ -43,7 +45,7 @@ const PaywallGate = ({ children }: Props) => {
     );
   }
 
-  if (status === "expired") {
+  if (status === "expired" && !isAdmin) {
     return (
       <main className="min-h-screen flex items-center justify-center px-4 bg-background">
         <div className="max-w-lg w-full text-center space-y-6 p-8 rounded-2xl border border-border bg-card">
@@ -91,7 +93,7 @@ const PaywallGate = ({ children }: Props) => {
   // status === "trial" or "lifetime" → render app with banner
   return (
     <>
-      {status === "trial" && (
+      {status === "trial" && !isAdmin && (
         <div className="bg-primary/10 border-b border-primary/20 px-4 py-2 text-center text-sm">
           <span className="font-medium">
             ⏳ Prova gratuita · {daysLeft} {daysLeft === 1 ? "giorno" : "giorni"} rimanenti
