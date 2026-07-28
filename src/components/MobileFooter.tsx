@@ -28,15 +28,15 @@ const MobileFooter = ({
 
   const tabClass = (tab: FooterTab) =>
     cn(
-      "flex flex-col items-center justify-center gap-1 min-w-[56px] py-2 rounded-2xl transition-all duration-200",
+      "flex flex-col items-center justify-center gap-0.5 min-w-[44px] py-1.5 rounded-xl transition-all duration-200",
       active === tab
         ? "text-primary bg-primary/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
         : "text-muted-foreground hover:text-foreground hover:bg-white/5"
     );
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 px-4 pb-5 pt-3 sm:px-6 lg:hidden">
-      <nav className="relative flex items-center justify-between rounded-[2rem] border border-border/60 bg-card/85 backdrop-blur-xl px-3 py-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.04)]">
+    <div className="fixed bottom-0 left-0 right-0 z-40 px-3 pb-2 pt-1.5 sm:px-5 lg:hidden">
+      <nav className="relative flex items-center justify-between rounded-3xl border border-border/60 bg-card/85 backdrop-blur-xl px-2 py-1.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.04)]">
         <div className="flex flex-1 items-center justify-around">
           <button
             type="button"
@@ -44,8 +44,8 @@ const MobileFooter = ({
             className={tabClass("home")}
             aria-label="Home"
           >
-            <Home className="h-5 w-5" strokeWidth={2.2} />
-            <span className="font-display text-[10px] font-bold tracking-wide uppercase">Home</span>
+            <Home className="h-4 w-4" strokeWidth={2.2} />
+            <span className="font-display text-[9px] font-bold tracking-wide uppercase">Home</span>
           </button>
 
           <button
@@ -54,8 +54,8 @@ const MobileFooter = ({
             className={tabClass("chat")}
             aria-label="Chat"
           >
-            <MessageCircle className="h-5 w-5" strokeWidth={2.2} />
-            <span className="font-display text-[10px] font-bold tracking-wide uppercase">Chat</span>
+            <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
+            <span className="font-display text-[9px] font-bold tracking-wide uppercase">Chat</span>
           </button>
         </div>
 
@@ -66,8 +66,8 @@ const MobileFooter = ({
             className={tabClass("profile")}
             aria-label="Profilo"
           >
-            <User className="h-5 w-5" strokeWidth={2.2} />
-            <span className="font-display text-[10px] font-bold tracking-wide uppercase">Profilo</span>
+            <User className="h-4 w-4" strokeWidth={2.2} />
+            <span className="font-display text-[9px] font-bold tracking-wide uppercase">Profilo</span>
           </button>
 
           <button
@@ -76,8 +76,8 @@ const MobileFooter = ({
             className={tabClass("share")}
             aria-label="Condividi"
           >
-            <Share2 className="h-5 w-5" strokeWidth={2.2} />
-            <span className="font-display text-[10px] font-bold tracking-wide uppercase">Condividi</span>
+            <Share2 className="h-4 w-4" strokeWidth={2.2} />
+            <span className="font-display text-[9px] font-bold tracking-wide uppercase">Condividi</span>
           </button>
         </div>
       </nav>
