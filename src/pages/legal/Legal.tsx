@@ -11,7 +11,7 @@ const SECTIONS: { id: SectionId; label: string; title: string }[] = [
   { id: "refund",         label: "Rimborsi",         title: "Politica di rimborso" },
   { id: "privacy",        label: "Privacy",          title: "Informativa Privacy" },
   { id: "eula",           label: "EULA",             title: "EULA — Licenza d'uso" },
-  { id: "content-rating", label: "16+",              title: "Valutazione contenuti" },
+  { id: "content-rating", label: "18+",              title: "Valutazione contenuti" },
 ];
 
 const UPDATED = "30 aprile 2026";
@@ -449,8 +449,8 @@ const ContentRatingContent = () => (
   <>
     <h2>Valutazione contenuti</h2>
     <p>
-      <strong>Stress Room</strong> è classificata come app con contenuti destinati a un
-      pubblico di <strong>16 anni o più</strong>.
+      <strong>Stress Room</strong> è classificata come app con contenuti destinati esclusivamente a un
+      pubblico di <strong>18 anni o più</strong>.
     </p>
 
     <h3>Contenuti previsti</h3>
@@ -464,10 +464,9 @@ const ContentRatingContent = () => (
 
     <h3>Restrizioni d'età</h3>
     <p>
-      Nonostante la classificazione 16+ per i contenuti, l'accesso al servizio è riservato
-      agli utenti che hanno compiuto <strong>18 anni</strong>. L'app richiede la conferma
-      dell'età in fase di primo accesso. Se viene rilevato un account di minorenne, questo
-      verrà chiuso e i dati eliminati.
+      L'accesso al servizio è riservato agli utenti che hanno compiuto <strong>18 anni</strong>.
+      L'app richiede la conferma dell'età in fase di primo accesso. Se viene rilevato un account di minorenne,
+      questo verrà chiuso e i dati eliminati.
     </p>
 
     <h3>Controllo genitori</h3>
