@@ -59,7 +59,7 @@ const Overview = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard icon={Users} label="Utenti totali" value={stats.total_users.toString()} sub={`+${stats.signups_last_7d} ultimi 7gg`} />
-        <StatCard icon={Sparkles} label="Lifetime attivi" value={stats.lifetime_users.toString()} sub={`Conversione ${stats.conversion_rate}%`} />
+        <StatCard icon={Sparkles} label="Abbonati attivi" value={stats.lifetime_users.toString()} sub={`Conversione ${stats.conversion_rate}%`} />
         <StatCard icon={CreditCard} label="Incasso totale" value={fmtMoney(stats.total_revenue_cents)} sub={`${stats.total_payments} pagamenti`} />
         <StatCard icon={TrendingUp} label="Incasso 30gg" value={fmtMoney(stats.revenue_last_30d_cents)} sub={`+${stats.signups_last_30d} iscritti`} />
       </div>
@@ -67,7 +67,7 @@ const Overview = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard icon={Users} label="In prova" value={stats.trial_active.toString()} />
         <StatCard icon={Users} label="Prova scaduta" value={stats.trial_expired.toString()} />
-        <StatCard icon={Sparkles} label="Lifetime" value={stats.lifetime_users.toString()} />
+        <StatCard icon={Sparkles} label="Abbonati" value={stats.lifetime_users.toString()} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
