@@ -424,17 +424,20 @@ const Index = () => {
         </footer>
       </main>
 
-      <MobileFooter
-        activeTab="home"
+      <QuickActionPill
         ttsEnabled={ttsEnabled}
         isListening={isListening}
+        onTtsToggle={() => setTtsEnabled((v) => !v)}
+        onMicToggle={stt.toggle}
+        onDestroy={obliterate}
+      />
+
+      <MobileFooter
+        activeTab="home"
         onHome={handleHome}
         onChat={handleChat}
         onProfile={handleProfile}
         onShare={handleShare}
-        onTtsToggle={() => setTtsEnabled((v) => !v)}
-        onMicToggle={stt.toggle}
-        onDestroy={obliterate}
       />
 
       {destroying && <DestructionOverlay vented={destroying} />}
