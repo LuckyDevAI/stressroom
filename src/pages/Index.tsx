@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Flame, Zap, Scissors, Wind, Sparkles, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import iconSkull from "@/assets/icon-angry-1.png";
 import iconFist from "@/assets/icon-angry-3.png";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -13,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { logServiceStatus } from "@/lib/serviceStatus";
 import SafeModeBadge from "@/components/SafeModeBadge";
 import ReportButton from "@/components/ReportButton";
+import MobileFooter from "@/components/MobileFooter";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -59,6 +62,8 @@ const Index = () => {
   const [roastLoading, setRoastLoading] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const tts = useTTS();
+  const navigate = useNavigate();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const t = useMemo(() => getTranslation(lang), [lang]);
   const langInfo = useMemo(() => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0], [lang]);
@@ -106,6 +111,31 @@ const Index = () => {
   };
 
   const playTTS = (roastText: string) => tts.speak(roastText, lang);
+
+  const handleHome = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const handleChat = () => {
+    textareaRef.current?.focus();
+    textareaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast.info(t.heroLine3, { position: "top-center" });
+  };
+  const handleProfile = () => navigate("/admin");
+  const handleShare = async () => {
+    const shareData = {
+      title: t.tagline,
+      text: `${t.heroLine1} ${t.heroAll} ${t.heroLine2}`,
+      url: window.location.origin,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.origin);
+        toast.success("Link copiato!", { position: "top-center" });
+      }
+    } catch {
+      // user cancelled or share failed
+    }
+  };
 
   const fetchRoast = async (input: string): Promise<string | null> => {
     setRoastLoading(true);
@@ -198,7 +228,7 @@ const Index = () => {
         className="pointer-events-none absolute -left-20 bottom-40 hidden h-56 w-56 -rotate-12 opacity-[0.07] blur-[1px] lg:block"
       />
 
-      <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
+      <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10 pb-28 lg:pb-10">
         <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-glow">
@@ -265,6 +295,7 @@ const Index = () => {
             </label>
             <textarea
               id="vent"
+              ref={textareaRef}
               value={text}
               onChange={(e) => setText(e.target.value.toUpperCase())}
               placeholder={t.placeholder}
@@ -390,7 +421,7 @@ const Index = () => {
           })}
         </section>
 
-        <footer className="mt-auto border-t border-border pt-8 pb-6">
+        <footer className="mt-auto hidden border-t border-border pt-8 pb-6 lg:block">
           <div className="flex flex-col items-center gap-3 text-xs text-muted-foreground sm:flex-row sm:justify-between">
             <p>© 2026 Stress Room — Algeri Luca. All rights reserved.</p>
             <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
@@ -408,6 +439,19 @@ const Index = () => {
           <p className="mt-4 text-center text-[11px] text-muted-foreground/70">{t.footer}</p>
         </footer>
       </main>
+
+      <MobileFooter
+        activeTab="home"
+        ttsEnabled={ttsEnabled}
+        isListening={isListening}
+        onHome={handleHome}
+        onChat={handleChat}
+        onProfile={handleProfile}
+        onShare={handleShare}
+        onTtsToggle={() => setTtsEnabled((v) => !v)}
+        onMicToggle={stt.toggle}
+        onDestroy={obliterate}
+      />
 
       {destroying && <DestructionOverlay vented={destroying} />}
       {roast && <RoastOverlay text={roast} ttsOn={ttsEnabled} />}
