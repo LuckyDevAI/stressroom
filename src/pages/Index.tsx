@@ -16,6 +16,7 @@ import { logServiceStatus } from "@/lib/serviceStatus";
 import SafeModeBadge from "@/components/SafeModeBadge";
 import ReportButton from "@/components/ReportButton";
 import MobileFooter from "@/components/MobileFooter";
+import QuickActionPill from "@/components/QuickActionPill";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
