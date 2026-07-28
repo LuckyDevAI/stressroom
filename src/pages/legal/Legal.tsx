@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import SiteFooter from "@/components/SiteFooter";
 
 type SectionId = "terms" | "refund" | "privacy" | "eula";
 
@@ -98,6 +99,7 @@ const Legal = () => {
           </p>
         </footer>
       </div>
+      <SiteFooter />
     </main>
   );
 };
