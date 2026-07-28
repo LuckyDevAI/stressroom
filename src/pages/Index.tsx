@@ -112,6 +112,31 @@ const Index = () => {
 
   const playTTS = (roastText: string) => tts.speak(roastText, lang);
 
+  const handleHome = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const handleChat = () => {
+    textareaRef.current?.focus();
+    textareaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast.info(t.heroLine3, { position: "top-center" });
+  };
+  const handleProfile = () => navigate("/admin");
+  const handleShare = async () => {
+    const shareData = {
+      title: t.tagline,
+      text: `${t.heroLine1} ${t.heroAll} ${t.heroLine2}`,
+      url: window.location.origin,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.origin);
+        toast.success("Link copiato!", { position: "top-center" });
+      }
+    } catch {
+      // user cancelled or share failed
+    }
+  };
+
   const fetchRoast = async (input: string): Promise<string | null> => {
     setRoastLoading(true);
     try {
