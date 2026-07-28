@@ -1,33 +1,23 @@
 import { useState } from "react";
-import { Home, MessageCircle, User, Share2, Volume2, VolumeX, Mic, MicOff, Flame } from "lucide-react";
+import { Home, MessageCircle, User, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type FooterTab = "home" | "chat" | "profile" | "share";
 
 interface MobileFooterProps {
   activeTab?: FooterTab;
-  ttsEnabled?: boolean;
-  isListening?: boolean;
   onHome?: () => void;
   onChat?: () => void;
   onProfile?: () => void;
   onShare?: () => void;
-  onTtsToggle?: () => void;
-  onMicToggle?: () => void;
-  onDestroy?: () => void;
 }
 
 const MobileFooter = ({
   activeTab = "home",
-  ttsEnabled = false,
-  isListening = false,
   onHome,
   onChat,
   onProfile,
   onShare,
-  onTtsToggle,
-  onMicToggle,
-  onDestroy,
 }: MobileFooterProps) => {
   const [active, setActive] = useState<FooterTab>(activeTab);
 
@@ -45,9 +35,8 @@ const MobileFooter = ({
     );
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-5 pt-14 sm:px-6 lg:hidden">
+    <div className="fixed bottom-0 left-0 right-0 z-40 px-4 pb-5 pt-3 sm:px-6 lg:hidden">
       <nav className="relative flex items-center justify-between rounded-[2rem] border border-border/60 bg-card/85 backdrop-blur-xl px-3 py-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.04)]">
-        {/* Left tabs */}
         <div className="flex flex-1 items-center justify-around">
           <button
             type="button"
@@ -70,50 +59,6 @@ const MobileFooter = ({
           </button>
         </div>
 
-        {/* Central floating pill — quick actions */}
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[70%]">
-          <div className="flex items-center gap-1 rounded-full border border-border/60 bg-card/95 p-1 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)] backdrop-blur-xl">
-            <button
-              type="button"
-              onClick={onTtsToggle}
-              aria-label={ttsEnabled ? "Disattiva voce" : "Attiva voce"}
-              title={ttsEnabled ? "TTS ON" : "TTS OFF"}
-              className={cn(
-                "grid h-10 w-10 place-items-center rounded-full transition-all duration-200 hover:scale-105 active:scale-95",
-                ttsEnabled
-                  ? "bg-primary/20 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
-                  : "bg-muted/40 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-              )}
-            >
-              {ttsEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={onMicToggle}
-              aria-label={isListening ? "Ferma microfono" : "Avvia microfono"}
-              className={cn(
-                "grid h-10 w-10 place-items-center rounded-full transition-all duration-200 hover:scale-105 active:scale-95",
-                isListening
-                  ? "bg-primary/20 text-primary animate-pulse shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
-                  : "bg-muted/40 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-              )}
-            >
-              {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={onDestroy}
-              aria-label="Distruggi"
-              className="grid h-10 w-10 place-items-center rounded-full bg-chaos text-primary-foreground shadow-chaos transition-all duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
-            >
-              <Flame className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Right tabs */}
         <div className="flex flex-1 items-center justify-around">
           <button
             type="button"

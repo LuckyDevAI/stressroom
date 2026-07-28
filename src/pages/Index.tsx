@@ -16,6 +16,7 @@ import { logServiceStatus } from "@/lib/serviceStatus";
 import SafeModeBadge from "@/components/SafeModeBadge";
 import ReportButton from "@/components/ReportButton";
 import MobileFooter from "@/components/MobileFooter";
+import QuickActionPill from "@/components/QuickActionPill";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -211,7 +212,7 @@ const Index = () => {
         className="pointer-events-none absolute -left-20 bottom-40 hidden h-56 w-56 -rotate-12 opacity-[0.07] blur-[1px] lg:block"
       />
 
-      <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10 pb-40 lg:pb-10">
+      <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10 pb-48 lg:pb-10">
         <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-glow">
@@ -406,15 +407,15 @@ const Index = () => {
 
         <footer className="mt-auto hidden border-t border-border pt-8 pb-6 lg:block">
           <div className="flex flex-col items-center gap-3 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-            <p>© 2026 Stress Room — Algeri Luca. All rights reserved.</p>
+            <p>© 2026 Stress Room. All rights reserved.</p>
             <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               <a href="/legal#terms" className="hover:text-foreground hover:underline">Termini</a>
-              <span aria-hidden>·</span>
-              <a href="/legal#refund" className="hover:text-foreground hover:underline">Rimborsi</a>
               <span aria-hidden>·</span>
               <a href="/legal#privacy" className="hover:text-foreground hover:underline">Privacy</a>
               <span aria-hidden>·</span>
               <a href="/legal#eula" className="hover:text-foreground hover:underline">EULA</a>
+              <span aria-hidden>·</span>
+              <a href="/legal#content-rating" className="hover:text-foreground hover:underline">18+</a>
               <span aria-hidden>·</span>
               <a href="mailto:info@fastiseasy.com" className="hover:text-foreground hover:underline">Contatti</a>
             </nav>
@@ -423,17 +424,20 @@ const Index = () => {
         </footer>
       </main>
 
-      <MobileFooter
-        activeTab="home"
+      <QuickActionPill
         ttsEnabled={ttsEnabled}
         isListening={isListening}
+        onTtsToggle={() => setTtsEnabled((v) => !v)}
+        onMicToggle={stt.toggle}
+        onDestroy={obliterate}
+      />
+
+      <MobileFooter
+        activeTab="home"
         onHome={handleHome}
         onChat={handleChat}
         onProfile={handleProfile}
         onShare={handleShare}
-        onTtsToggle={() => setTtsEnabled((v) => !v)}
-        onMicToggle={stt.toggle}
-        onDestroy={obliterate}
       />
 
       {destroying && <DestructionOverlay vented={destroying} />}
