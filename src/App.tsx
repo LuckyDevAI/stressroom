@@ -17,6 +17,7 @@ import AdminUsers from "./pages/admin/Users";
 import AdminPayments from "./pages/admin/Payments";
 import AdminEvents from "./pages/admin/Events";
 import AdminSettings from "./pages/admin/Settings";
+import AdminStatus from "./pages/admin/Status";
 import Legal from "./pages/legal/Legal";
 import { Navigate } from "react-router-dom";
 
@@ -48,6 +49,7 @@ const App = () => (
               <Route path="users" element={<AdminUsers />} />
               <Route path="payments" element={<AdminPayments />} />
               <Route path="events" element={<AdminEvents />} />
+              <Route path="status" element={<AdminStatus />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
             <Route
