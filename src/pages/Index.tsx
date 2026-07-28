@@ -421,7 +421,7 @@ const Index = () => {
           })}
         </section>
 
-        <footer className="mt-auto border-t border-border pt-8 pb-6">
+        <footer className="mt-auto hidden border-t border-border pt-8 pb-6 lg:block">
           <div className="flex flex-col items-center gap-3 text-xs text-muted-foreground sm:flex-row sm:justify-between">
             <p>© 2026 Stress Room — Algeri Luca. All rights reserved.</p>
             <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
@@ -439,6 +439,19 @@ const Index = () => {
           <p className="mt-4 text-center text-[11px] text-muted-foreground/70">{t.footer}</p>
         </footer>
       </main>
+
+      <MobileFooter
+        activeTab="home"
+        ttsEnabled={ttsEnabled}
+        isListening={isListening}
+        onHome={handleHome}
+        onChat={handleChat}
+        onProfile={handleProfile}
+        onShare={handleShare}
+        onTtsToggle={() => setTtsEnabled((v) => !v)}
+        onMicToggle={stt.toggle}
+        onDestroy={obliterate}
+      />
 
       {destroying && <DestructionOverlay vented={destroying} />}
       {roast && <RoastOverlay text={roast} ttsOn={ttsEnabled} />}
