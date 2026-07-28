@@ -11,7 +11,7 @@ const SiteFooter = () => (
         <span aria-hidden>·</span>
         <Link to="/legal#eula" className="hover:text-foreground hover:underline">EULA</Link>
         <span aria-hidden>·</span>
-        <Link to="/legal#content-rating" className="hover:text-foreground hover:underline">16+</Link>
+        <Link to="/legal#content-rating" className="hover:text-foreground hover:underline">18+</Link>
         <span aria-hidden>·</span>
         <Link to="/pricing" className="hover:text-foreground hover:underline">Prezzi</Link>
         <span aria-hidden>·</span>
