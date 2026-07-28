@@ -4,13 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteFooter from "@/components/SiteFooter";
 
-type SectionId = "terms" | "refund" | "privacy" | "eula";
+type SectionId = "terms" | "refund" | "privacy" | "eula" | "content-rating";
 
 const SECTIONS: { id: SectionId; label: string; title: string }[] = [
-  { id: "terms",   label: "Termini",  title: "Termini d'uso" },
-  { id: "refund",  label: "Rimborsi", title: "Politica di rimborso" },
-  { id: "privacy", label: "Privacy",  title: "Informativa Privacy" },
-  { id: "eula",    label: "EULA",     title: "EULA — Licenza d'uso" },
+  { id: "terms",          label: "Termini",          title: "Termini d'uso" },
+  { id: "refund",         label: "Rimborsi",         title: "Politica di rimborso" },
+  { id: "privacy",        label: "Privacy",          title: "Informativa Privacy" },
+  { id: "eula",           label: "EULA",             title: "EULA — Licenza d'uso" },
+  { id: "content-rating", label: "16+",              title: "Valutazione contenuti" },
 ];
 
 const UPDATED = "30 aprile 2026";
