@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Flame, Zap, Scissors, Wind, Mic, Volume2, Check, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteFooter from "@/components/SiteFooter";
@@ -20,6 +20,14 @@ const FEATURES = [
 ];
 
 const Landing = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === "/pricing") {
+      document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [location.pathname]);
+
   useEffect(() => {
     document.title = "Stress Room — Sfogati e distruggi la tua rabbia";
     const meta = document.querySelector('meta[name="description"]');
