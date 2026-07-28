@@ -206,6 +206,36 @@ export type Database = {
         }
         Relationships: []
       }
+      service_status_events: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          id: string
+          model: string | null
+          ok: boolean
+          provider: string
+          service: string
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          model?: string | null
+          ok?: boolean
+          provider: string
+          service: string
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          model?: string | null
+          ok?: boolean
+          provider?: string
+          service?: string
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string
