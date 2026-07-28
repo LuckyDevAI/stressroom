@@ -2,8 +2,8 @@ import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
- * Play Store style content-rating disclaimer (16+).
- * Mirrors the "Avviso contenuti 16+" block used on toptickets.store.
+ * Play Store style content-rating disclaimer (18+).
+ * Mirrors the "Avviso contenuti 18+" block used on toptickets.store.
  */
 const PlayStoreDisclaimer = () => {
   const continueToApp = () => {
@@ -18,18 +18,18 @@ const PlayStoreDisclaimer = () => {
             <AlertTriangle className="h-6 w-6 text-amber-400" aria-hidden />
           </div>
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/15 ring-1 ring-amber-500/30 font-display text-lg font-black text-amber-400">
-            16+
+            18+
           </div>
         </div>
         <div className="space-y-2">
           <h2 className="font-display text-lg font-black uppercase tracking-tight text-foreground">
-            Avviso contenuti 16+
+            Avviso contenuti 18+
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Stress Room può contenere <strong className="text-foreground">linguaggio esplicito</strong>,
             sfoghi intensi, satira, temi per adulti o riferimenti potenzialmente sensibili,
-            destinati a un pubblico di <strong className="text-foreground">16 anni o più</strong>.
-            L&apos;accesso e l&apos;uso del servizio sono comunque riservati ai maggiori di 18 anni.
+            destinati a un pubblico di <strong className="text-foreground">18 anni o più</strong>.
+            L&apos;accesso e l&apos;uso del servizio sono riservati esclusivamente ai maggiori di 18 anni.
           </p>
         </div>
       </div>
