@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Flame, Zap, Scissors, Wind, Mic, Volume2, Check, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteFooter from "@/components/SiteFooter";
+import PlayStoreDisclaimer from "@/components/PlayStoreDisclaimer";
 import iconSkull from "@/assets/icon-angry-1.png";
 import iconFist from "@/assets/icon-angry-3.png";
 
