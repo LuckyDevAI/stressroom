@@ -106,9 +106,10 @@ const TermsContent = () => (
   <>
     <h2>Termini d'uso</h2>
     <p>
-      Benvenuto in <strong>Stress Room</strong> ("noi", "il Servizio"). Utilizzando l'app
+      Benvenuto in <strong>Stress Room</strong>, servizio fornito da{" "}
+      <strong>Algeri Luca</strong> ("noi", "il Venditore", "il Servizio"). Utilizzando l'app
       o il sito accetti integralmente questi Termini d'uso. Se non accetti, non utilizzare
-      il Servizio.
+      il Servizio. Il contratto è stipulato tra te e Algeri Luca.
     </p>
 
     <h3>1. Idoneità (18+)</h3>
@@ -159,9 +160,18 @@ const TermsContent = () => (
 
     <h3>5. Acquisti e abbonamenti</h3>
     <p>
-      Eventuali acquisti in-app o abbonamenti sono gestiti tramite App Store, Google Play
-      o il provider di pagamento integrato (es. Stripe). Le condizioni di rimborso
-      seguono le policy della rispettiva piattaforma di distribuzione.
+      Il nostro processo d'ordine è gestito dal nostro rivenditore online Paddle.com.
+      Paddle.com è il <strong>Merchant of Record</strong> per tutti i nostri ordini.
+      Paddle gestisce tutte le richieste di assistenza clienti e i resi.
+    </p>
+    <p>
+      Le condizioni di pagamento, fatturazione, imposte, rinnovo, cancellazione e rimborso
+      sono disciplinate dai{" "}
+      <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">
+        Paddle Buyer Terms
+      </a>
+      . Gli acquisti effettuati tramite App Store o Google Play seguono invece le policy
+      della rispettiva piattaforma di distribuzione.
     </p>
 
     <h3>6. Disponibilità del Servizio</h3>
