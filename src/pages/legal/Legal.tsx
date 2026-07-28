@@ -162,18 +162,15 @@ const TermsContent = () => (
 
     <h3>5. Acquisti e abbonamenti</h3>
     <p>
-      Il nostro processo d'ordine è gestito dal nostro rivenditore online Paddle.com.
-      Paddle.com è il <strong>Merchant of Record</strong> per tutti i nostri ordini.
-      Paddle gestisce tutte le richieste di assistenza clienti e i resi.
+      Il venditore del Servizio è <strong>Algeri Luca (Stress Room)</strong>. I pagamenti
+      sono elaborati in modo sicuro da <strong>Stripe</strong>, che gestisce transazioni,
+      calcolo e riscossione delle imposte, ricevute e prevenzione frodi per nostro conto.
     </p>
     <p>
-      Le condizioni di pagamento, fatturazione, imposte, rinnovo, cancellazione e rimborso
-      sono disciplinate dai{" "}
-      <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">
-        Paddle Buyer Terms
-      </a>
-      . Gli acquisti effettuati tramite App Store o Google Play seguono invece le policy
-      della rispettiva piattaforma di distribuzione.
+      L'abbonamento costa <strong>€9,91 all'anno</strong> e si rinnova automaticamente salvo
+      disdetta prima della scadenza. Puoi annullarlo in qualsiasi momento dal portale di
+      fatturazione o scrivendo al supporto. Gli acquisti effettuati tramite App Store o
+      Google Play seguono invece le policy della rispettiva piattaforma di distribuzione.
     </p>
 
     <h3>6. Disponibilità del Servizio</h3>
@@ -234,7 +231,7 @@ const PrivacyContent = () => (
         file audio viene archiviato sui nostri server.
       </li>
       <li><strong>Dati tecnici</strong>: lingua del dispositivo, sistema operativo, log di errore anonimi.</li>
-      <li><strong>Pagamenti</strong>: gestiti da Paddle.com (Merchant of Record), Apple o Google; non riceviamo né conserviamo dati di carta.</li>
+      <li><strong>Pagamenti</strong>: elaborati da Stripe, Apple o Google; non riceviamo né conserviamo dati di carta.</li>
     </ul>
 
     <h3>3. Finalità e basi giuridiche</h3>
@@ -258,9 +255,8 @@ const PrivacyContent = () => (
       <li>Backend e database (Lovable Cloud / Supabase — UE).</li>
       <li>Provider TTS / AI per generare risposte vocali (extra-UE con clausole standard SCC).</li>
       <li>
-        <strong>Merchant of Record</strong>: Paddle.com Market Limited, per la vendita del
-        prodotto, la gestione degli abbonamenti, i pagamenti, la conformità fiscale e la
-        fatturazione.
+        <strong>Pagamenti</strong>: Stripe, per l'elaborazione delle transazioni, la gestione
+        degli abbonamenti, la conformità fiscale e la fatturazione.
       </li>
       <li>Store di distribuzione (Apple, Google) per gli acquisti in-app.</li>
       <li>Consulenti professionali (legali, contabili) e autorità, ove richiesto dalla legge.</li>
@@ -320,22 +316,17 @@ const RefundContent = () => (
 
     <h3>Come richiedere un rimborso</h3>
     <p>
-      I rimborsi sono elaborati dal nostro rivenditore e Merchant of Record{" "}
-      <strong>Paddle.com</strong>. Per richiedere un rimborso visita{" "}
-      <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a>{" "}
-      indicando l'email usata per l'acquisto, oppure scrivi al nostro supporto a{" "}
-      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a> e ti assisteremo.
+      Scrivi al nostro supporto a{" "}
+      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a> indicando l'email usata
+      per l'acquisto. Elaboriamo il rimborso tramite Stripe entro pochi giorni lavorativi;
+      l'accredito sul metodo di pagamento originale può richiedere fino a 10 giorni.
     </p>
 
     <h3>Abbonamenti</h3>
     <p>
       Puoi annullare l'abbonamento in qualsiasi momento: l'accesso resta attivo fino alla
       fine del periodo già pagato e non verranno addebitati rinnovi successivi. Per le
-      condizioni complete consulta la{" "}
-      <a href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noopener noreferrer">
-        Paddle Refund Policy
-      </a>
-      .
+      condizioni complete consulta i nostri Termini di Servizio.
     </p>
 
     <h3>Acquisti tramite store</h3>
