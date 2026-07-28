@@ -31,7 +31,7 @@ const PaywallGate = ({ children }: Props) => {
           <h1 className="text-3xl font-black">Accedi per continuare</h1>
           <p className="text-muted-foreground">
             Crea un account gratuito e ottieni <strong>10 giorni di prova</strong>.
-            Poi sblocca tutto per sempre con un solo pagamento di <strong>€11,90</strong>.
+            Poi continua con l'abbonamento annuale a <strong>€9,91</strong>.
           </p>
           <Button size="lg" className="w-full h-12" onClick={() => navigate("/auth")}>
             Inizia gratis
@@ -48,24 +48,24 @@ const PaywallGate = ({ children }: Props) => {
           <Sparkles className="w-12 h-12 mx-auto text-primary" />
           <h1 className="text-4xl font-black">La tua prova è finita</h1>
           <p className="text-muted-foreground text-lg">
-            Hai bisogno di sfogarti? Sblocca <strong>STRESS ROOM</strong> per sempre.
+            Hai bisogno di sfogarti? Attiva <strong>STRESS ROOM</strong> per un anno intero.
           </p>
           <div className="py-6 border-y border-border">
-            <div className="text-5xl font-black">€11,90</div>
-            <div className="text-sm text-muted-foreground mt-1">una tantum · accesso a vita</div>
+            <div className="text-5xl font-black">€9,91<span className="text-xl font-bold">/anno</span></div>
+            <div className="text-sm text-muted-foreground mt-1">abbonamento annuale · disdici quando vuoi</div>
           </div>
           <ul className="text-left space-y-2 text-sm text-muted-foreground">
             <li>✓ Distruzione illimitata dei tuoi sfoghi</li>
             <li>✓ Tutte le animazioni e modalità</li>
             <li>✓ Funziona su Windows, macOS e web</li>
-            <li>✓ Nessun abbonamento, paghi una volta sola</li>
+            <li>✓ Meno di 1€ al mese, rinnovo annuale</li>
           </ul>
           <Button
             size="lg"
             className="w-full h-14 text-lg font-bold"
             onClick={() => toast.info("Pagamenti in arrivo. Attiva Paddle per completare il setup.")}
           >
-            Sblocca per sempre · €11,90
+            Abbonati · €9,91/anno
           </Button>
           <button onClick={signOut} className="text-xs text-muted-foreground underline">
             Esci
@@ -87,7 +87,7 @@ const PaywallGate = ({ children }: Props) => {
             onClick={() => toast.info("Pagamenti in arrivo. Attiva Paddle per completare il setup.")}
             className="ml-3 underline hover:no-underline font-semibold"
           >
-            Sblocca per sempre €11,90
+            Abbonati €9,91/anno
           </button>
         </div>
       )}
