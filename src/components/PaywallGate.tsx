@@ -55,7 +55,7 @@ const PaywallGate = ({ children }: Props) => {
             className="w-28 h-28 mx-auto rounded-2xl"
             loading="lazy"
           />
-          <h1 className="text-4xl font-black">La tua prova è finita</h1>
+          <h1 className="text-4xl font-black" style={{ color: "rgb(255, 5, 3)" }}>La tua prova è finita</h1>
           <p className="text-muted-foreground text-lg">
             Hai bisogno di sfogarti? Attiva <strong>STRESS ROOM</strong> per un anno intero.
           </p>
