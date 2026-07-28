@@ -62,6 +62,8 @@ const Index = () => {
   const [roastLoading, setRoastLoading] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const tts = useTTS();
+  const navigate = useNavigate();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const t = useMemo(() => getTranslation(lang), [lang]);
   const langInfo = useMemo(() => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0], [lang]);
