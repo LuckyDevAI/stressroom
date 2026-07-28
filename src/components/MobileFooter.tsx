@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Home, MessageCircle, User, Share2, Volume2, VolumeX, Mic, MicOff, Flame, Type } from "lucide-react";
+import { Home, MessageCircle, User, Share2, Volume2, VolumeX, Mic, MicOff, Flame } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type FooterTab = "home" | "chat" | "profile" | "share";
