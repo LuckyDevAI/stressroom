@@ -270,11 +270,11 @@ const Index = () => {
 
         <section className="relative mt-12 md:mt-16">
           <div className="relative rounded-3xl border-2 border-border bg-card/70 p-6 shadow-chaos backdrop-blur md:p-8">
-            <div className={`absolute -top-3 ${isRTL ? "right-6" : "left-6"} rounded-full bg-chaos px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground`}>
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-chaos px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground">
               {t.ventLabel}
             </div>
 
-            <label htmlFor="vent" className="mb-3 block text-sm font-medium text-muted-foreground">
+            <label htmlFor="vent" className="mb-3 block text-center text-sm font-medium text-muted-foreground">
               {prompt}
             </label>
             <textarea
@@ -296,11 +296,11 @@ const Index = () => {
               <p className="mt-2 text-xs uppercase text-destructive">{stt.error}</p>
             )}
 
-            <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-              <span>{t.charCount(text.length)}</span>
-              <div className="flex items-center gap-3">
+            <div className="mt-2 grid grid-cols-3 items-center gap-3 text-xs text-muted-foreground">
+              <span className="text-center">{t.charCount(text.length)}</span>
+              <div className="flex items-center justify-center gap-3">
                 {stt.isSupported && (
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-center gap-3">
                     <MicLevelMeter active={isListening} />
                     <div className="flex flex-col items-center gap-1">
                       <button
@@ -337,8 +337,8 @@ const Index = () => {
                     </div>
                   </div>
                 )}
-                <span className="uppercase">{t.noSave}</span>
               </div>
+              <span className="text-center uppercase">{t.noSave}</span>
             </div>
 
             <div className="mt-6">
