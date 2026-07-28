@@ -270,11 +270,11 @@ const Index = () => {
 
         <section className="relative mt-12 md:mt-16">
           <div className="relative rounded-3xl border-2 border-border bg-card/70 p-6 shadow-chaos backdrop-blur md:p-8">
-            <div className={`absolute -top-3 ${isRTL ? "right-6" : "left-6"} rounded-full bg-chaos px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground`}>
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-chaos px-4 py-1 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground">
               {t.ventLabel}
             </div>
 
-            <label htmlFor="vent" className="mb-3 block text-sm font-medium text-muted-foreground">
+            <label htmlFor="vent" className="mb-3 block text-center text-sm font-medium text-muted-foreground">
               {prompt}
             </label>
             <textarea
