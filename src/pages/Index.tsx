@@ -270,6 +270,7 @@ const Index = () => {
             </label>
             <textarea
               id="vent"
+              ref={textareaRef}
               value={text}
               onChange={(e) => setText(e.target.value.toUpperCase())}
               placeholder={t.placeholder}
