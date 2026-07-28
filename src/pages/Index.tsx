@@ -114,9 +114,11 @@ const Index = () => {
       });
       if (error) throw error;
       const r = (data as any)?.roast as string | undefined;
+      logServiceStatus("roast", true);
       return r && r.length > 0 ? r : null;
     } catch (e) {
       console.warn("roast failed:", e);
+      logServiceStatus("roast", false, e);
       return null;
     } finally {
       setRoastLoading(false);
