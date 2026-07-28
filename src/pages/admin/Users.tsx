@@ -95,7 +95,7 @@ const Users = () => {
             <SelectItem value="all">Tutti i piani</SelectItem>
             <SelectItem value="trial">In prova</SelectItem>
             <SelectItem value="expired">Scaduti</SelectItem>
-            <SelectItem value="lifetime">Lifetime</SelectItem>
+            <SelectItem value="lifetime">Abbonato</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -145,7 +145,7 @@ const Users = () => {
                     </td>
                     <td className="p-3 text-right">
                       <div className="flex justify-end gap-1">
-                        <Button size="sm" variant="ghost" title="Concedi Lifetime" onClick={() => setPlan(r.user_id, "lifetime")}>
+                        <Button size="sm" variant="ghost" title="Concedi abbonamento" onClick={() => setPlan(r.user_id, "lifetime")}>
                           <Crown className="w-4 h-4" />
                         </Button>
                         <Button size="sm" variant="ghost" title="Riavvia trial" onClick={() => setPlan(r.user_id, "trial")}>
