@@ -3,10 +3,11 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-type SectionId = "terms" | "privacy" | "eula";
+type SectionId = "terms" | "refund" | "privacy" | "eula";
 
 const SECTIONS: { id: SectionId; label: string; title: string }[] = [
   { id: "terms",   label: "Termini",  title: "Termini d'uso" },
+  { id: "refund",  label: "Rimborsi", title: "Politica di rimborso" },
   { id: "privacy", label: "Privacy",  title: "Informativa Privacy" },
   { id: "eula",    label: "EULA",     title: "EULA — Licenza d'uso" },
 ];
@@ -19,7 +20,7 @@ const Legal = () => {
 
   const initial: SectionId = useMemo(() => {
     const hash = location.hash.replace("#", "") as SectionId;
-    if (hash === "terms" || hash === "privacy" || hash === "eula") return hash;
+    if (hash === "terms" || hash === "refund" || hash === "privacy" || hash === "eula") return hash;
     return "terms";
   }, [location.hash]);
 
@@ -82,13 +83,14 @@ const Legal = () => {
           className="prose prose-invert max-w-none space-y-6 text-sm leading-relaxed text-foreground/90 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2]:mt-8 [&_h3]:font-display [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-foreground [&_h3]:mt-6 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_a]:underline [&_a]:hover:text-foreground [&_strong]:text-foreground"
         >
           {active === "terms"   && <TermsContent />}
+          {active === "refund"  && <RefundContent />}
           {active === "privacy" && <PrivacyContent />}
           {active === "eula"    && <EulaContent />}
         </article>
 
         <footer className="border-t border-border pt-6 text-xs text-muted-foreground">
           <p>
-            Stress Room — Per domande scrivi a{" "}
+            Stress Room — Algeri Luca. Per domande scrivi a{" "}
             <a href="mailto:info@fastiseasy.com" className="underline hover:text-foreground">
               info@fastiseasy.com
             </a>
@@ -104,9 +106,10 @@ const TermsContent = () => (
   <>
     <h2>Termini d'uso</h2>
     <p>
-      Benvenuto in <strong>Stress Room</strong> ("noi", "il Servizio"). Utilizzando l'app
+      Benvenuto in <strong>Stress Room</strong>, servizio fornito da{" "}
+      <strong>Algeri Luca</strong> ("noi", "il Venditore", "il Servizio"). Utilizzando l'app
       o il sito accetti integralmente questi Termini d'uso. Se non accetti, non utilizzare
-      il Servizio.
+      il Servizio. Il contratto è stipulato tra te e Algeri Luca.
     </p>
 
     <h3>1. Idoneità (18+)</h3>
@@ -157,9 +160,18 @@ const TermsContent = () => (
 
     <h3>5. Acquisti e abbonamenti</h3>
     <p>
-      Eventuali acquisti in-app o abbonamenti sono gestiti tramite App Store, Google Play
-      o il provider di pagamento integrato (es. Stripe). Le condizioni di rimborso
-      seguono le policy della rispettiva piattaforma di distribuzione.
+      Il nostro processo d'ordine è gestito dal nostro rivenditore online Paddle.com.
+      Paddle.com è il <strong>Merchant of Record</strong> per tutti i nostri ordini.
+      Paddle gestisce tutte le richieste di assistenza clienti e i resi.
+    </p>
+    <p>
+      Le condizioni di pagamento, fatturazione, imposte, rinnovo, cancellazione e rimborso
+      sono disciplinate dai{" "}
+      <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">
+        Paddle Buyer Terms
+      </a>
+      . Gli acquisti effettuati tramite App Store o Google Play seguono invece le policy
+      della rispettiva piattaforma di distribuzione.
     </p>
 
     <h3>6. Disponibilità del Servizio</h3>
@@ -196,14 +208,17 @@ const PrivacyContent = () => (
   <>
     <h2>Informativa Privacy</h2>
     <p>
-      La presente informativa descrive come <strong>Stress Room</strong> tratta i dati
+      La presente informativa descrive come <strong>Algeri Luca</strong> (che opera con il
+      nome commerciale <strong>Stress Room</strong>) tratta i dati
       personali degli utenti, in conformità al GDPR (Reg. UE 2016/679) e alle linee guida
       di Apple App Store e Google Play.
     </p>
 
     <h3>1. Titolare del trattamento</h3>
     <p>
-      Stress Room — contatto:{" "}
+      <strong>Algeri Luca</strong> (Stress Room) agisce in qualità di{" "}
+      <strong>titolare del trattamento</strong> per i dati descritti in questa informativa.
+      Contatto:{" "}
       <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
     </p>
 
@@ -217,7 +232,7 @@ const PrivacyContent = () => (
         file audio viene archiviato sui nostri server.
       </li>
       <li><strong>Dati tecnici</strong>: lingua del dispositivo, sistema operativo, log di errore anonimi.</li>
-      <li><strong>Pagamenti</strong>: gestiti dai provider (Apple, Google, Stripe); non riceviamo dati di carta.</li>
+      <li><strong>Pagamenti</strong>: gestiti da Paddle.com (Merchant of Record), Apple o Google; non riceviamo né conserviamo dati di carta.</li>
     </ul>
 
     <h3>3. Finalità e basi giuridiche</h3>
@@ -240,7 +255,13 @@ const PrivacyContent = () => (
     <ul>
       <li>Backend e database (Lovable Cloud / Supabase — UE).</li>
       <li>Provider TTS / AI per generare risposte vocali (extra-UE con clausole standard SCC).</li>
-      <li>Provider di pagamento (Apple, Google, Stripe).</li>
+      <li>
+        <strong>Merchant of Record</strong>: Paddle.com Market Limited, per la vendita del
+        prodotto, la gestione degli abbonamenti, i pagamenti, la conformità fiscale e la
+        fatturazione.
+      </li>
+      <li>Store di distribuzione (Apple, Google) per gli acquisti in-app.</li>
+      <li>Consulenti professionali (legali, contabili) e autorità, ove richiesto dalla legge.</li>
     </ul>
 
     <h3>6. I tuoi diritti</h3>
@@ -277,12 +298,54 @@ const EulaContent = () => (
     <h2>EULA — Licenza d'uso</h2>
     <p>
       Il presente <strong>Contratto di Licenza con l'Utente Finale</strong> ("EULA") è
-      stipulato tra te e <strong>Stress Room</strong> e regola l'uso dell'applicazione
-      mobile e web. È conforme allo Standard EULA di Apple e ai requisiti UGC di Google
-      Play. Installando o utilizzando l'app accetti questo EULA. Se non accetti, non
-      utilizzare l'app.
+      stipulato tra te e <strong>Algeri Luca</strong> (Stress Room) e regola l'uso
+      dell'applicazione mobile e web. È conforme allo Standard EULA di Apple e ai
+      requisiti UGC di Google Play. Installando o utilizzando l'app accetti questo EULA.
+      Se non accetti, non utilizzare l'app.
+    </p>
+    <EulaBody />
+  </>
+);
+
+const RefundContent = () => (
+  <>
+    <h2>Politica di rimborso</h2>
+    <p>
+      Offriamo una <strong>garanzia soddisfatti o rimborsati di 30 giorni</strong>. Se non
+      sei soddisfatto del tuo acquisto puoi richiedere il rimborso completo entro
+      <strong> 30 giorni</strong> dalla data dell'ordine.
     </p>
 
+    <h3>Come richiedere un rimborso</h3>
+    <p>
+      I rimborsi sono elaborati dal nostro rivenditore e Merchant of Record{" "}
+      <strong>Paddle.com</strong>. Per richiedere un rimborso visita{" "}
+      <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a>{" "}
+      indicando l'email usata per l'acquisto, oppure scrivi al nostro supporto a{" "}
+      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a> e ti assisteremo.
+    </p>
+
+    <h3>Abbonamenti</h3>
+    <p>
+      Puoi annullare l'abbonamento in qualsiasi momento: l'accesso resta attivo fino alla
+      fine del periodo già pagato e non verranno addebitati rinnovi successivi. Per le
+      condizioni complete consulta la{" "}
+      <a href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noopener noreferrer">
+        Paddle Refund Policy
+      </a>
+      .
+    </p>
+
+    <h3>Acquisti tramite store</h3>
+    <p>
+      Gli acquisti effettuati tramite Apple App Store o Google Play seguono le procedure
+      di rimborso delle rispettive piattaforme.
+    </p>
+  </>
+);
+
+const EulaBody = () => (
+  <>
     <h3>1. Concessione di licenza</h3>
     <p>
       Ti concediamo una licenza personale, non trasferibile, non esclusiva e revocabile
