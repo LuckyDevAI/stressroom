@@ -37,6 +37,7 @@ const App = () => (
             <Route path="/terms" element={<Navigate to="/legal#terms" replace />} />
             <Route path="/privacy" element={<Navigate to="/legal#privacy" replace />} />
             <Route path="/eula" element={<Navigate to="/legal#eula" replace />} />
+            <Route path="/refund" element={<Navigate to="/legal#refund" replace />} />
             <Route
               path="/admin"
               element={
