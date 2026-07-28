@@ -48,7 +48,7 @@ const Landing = () => {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-24">
         {/* Hero */}
         <section className="py-12 text-center sm:py-20">
           <p className="mb-4 inline-block rounded-full bg-white px-3 py-1 font-display text-xs font-extrabold uppercase tracking-widest" style={{ color: "rgb(255, 5, 3)" }}>
