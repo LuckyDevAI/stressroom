@@ -297,10 +297,10 @@ const Index = () => {
             )}
 
             <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-              <span>{t.charCount(text.length)}</span>
+              <span className="text-center">{t.charCount(text.length)}</span>
               <div className="flex items-center gap-3">
                 {stt.isSupported && (
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-center gap-3">
                     <MicLevelMeter active={isListening} />
                     <div className="flex flex-col items-center gap-1">
                       <button
@@ -337,7 +337,7 @@ const Index = () => {
                     </div>
                   </div>
                 )}
-                <span className="uppercase">{t.noSave}</span>
+                <span className="text-center uppercase">{t.noSave}</span>
               </div>
             </div>
 
