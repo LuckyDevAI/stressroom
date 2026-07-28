@@ -231,7 +231,7 @@ const Index = () => {
         <section className="mt-10 px-2 text-center sm:mt-12 sm:px-0 md:mt-20">
           <span className="inline-flex items-center gap-6 rounded-full border border-primary/40 bg-primary/10 px-12 py-[1.125rem] text-2xl font-semibold uppercase tracking-widest">
             <span className="h-6 w-6 rounded-full bg-primary animate-pulse" />
-            <span style={{ color: "rgb(255, 5, 3)", WebkitTextStroke: "3px yellow", paintOrder: "stroke fill" }}>{t.liveBadge}</span>
+            <span style={{ color: "rgb(255, 5, 3)", WebkitTextStroke: "2px yellow", paintOrder: "stroke fill" }}>{t.liveBadge}</span>
           </span>
           <h1
             className="mx-auto mt-6 max-w-[18ch] break-words font-display font-extrabold leading-[1.08] tracking-tight [overflow-wrap:anywhere] sm:max-w-none"
