@@ -296,9 +296,9 @@ const Index = () => {
               <p className="mt-2 text-xs uppercase text-destructive">{stt.error}</p>
             )}
 
-            <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
+            <div className="mt-2 grid grid-cols-3 items-center gap-3 text-xs text-muted-foreground">
               <span className="text-center">{t.charCount(text.length)}</span>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center gap-3">
                 {stt.isSupported && (
                   <div className="flex items-center gap-3">
                     <MicLevelMeter active={isListening} />
@@ -337,8 +337,8 @@ const Index = () => {
                     </div>
                   </div>
                 )}
-                <span className="text-center uppercase">{t.noSave}</span>
               </div>
+              <span className="text-center uppercase">{t.noSave}</span>
             </div>
 
             <div className="mt-6">
