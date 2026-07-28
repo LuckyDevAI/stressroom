@@ -228,7 +228,7 @@ const Index = () => {
         className="pointer-events-none absolute -left-20 bottom-40 hidden h-56 w-56 -rotate-12 opacity-[0.07] blur-[1px] lg:block"
       />
 
-      <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
+      <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10 pb-28 lg:pb-10">
         <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-glow">
