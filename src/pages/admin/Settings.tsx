@@ -26,7 +26,7 @@ const Settings = () => {
           <Row ok label="Protezione password (HIBP)" value="Blocca password trapelate in data breach pubblici" />
           <Row ok label="Sistema ruoli" value="Ruoli admin/user separati su tabella dedicata · server-side check" />
           <Row ok label="Trial 10 giorni" value="Calcolato server-side da trial_started_at, non manipolabile" />
-          <Row ok={false} label="Pagamenti Paddle" value="Non ancora attivati. Chiedi in chat: 'attiva Paddle' per completare." />
+          <Row ok={true} label="Pagamenti Stripe" value="Attivi in modalità test. Completa il go-live per incassare pagamenti reali." />
         </div>
       </Card>
 

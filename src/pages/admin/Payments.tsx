@@ -76,7 +76,7 @@ const Payments = () => {
           <div className="flex items-center justify-center h-64"><Loader2 className="w-8 h-8 animate-spin" /></div>
         ) : rows.length === 0 ? (
           <div className="p-12 text-center text-muted-foreground">
-            Nessun pagamento registrato. Attiva Paddle per iniziare a incassare.
+            Nessun pagamento registrato. I pagamenti Stripe compariranno qui automaticamente.
           </div>
         ) : (
           <div className="overflow-x-auto">

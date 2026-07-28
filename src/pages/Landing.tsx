@@ -158,8 +158,8 @@ const Landing = () => {
               </ul>
               <Button asChild className="mt-6 h-12 w-full text-base font-bold"><Link to="/auth">Inizia · poi €9,91/anno</Link></Button>
               <p className="mt-3 text-xs text-muted-foreground">
-                Prezzi in euro, tasse incluse dove applicabile. Il pagamento è gestito da Paddle.com, nostro
-                rivenditore e Merchant of Record. Garanzia di rimborso di 30 giorni — vedi la{" "}
+                Prezzi in euro, tasse incluse dove applicabile. I pagamenti sono elaborati in modo sicuro
+                da Stripe. Garanzia di rimborso di 30 giorni — vedi la{" "}
                 <Link to="/legal#refund" className="underline hover:text-foreground">politica di rimborso</Link>.
               </p>
             </article>
@@ -173,7 +173,7 @@ const Landing = () => {
             {[
               ["Cosa succede a quello che scrivo?", "Viene distrutto: non pubblichiamo né condividiamo i tuoi sfoghi. I dettagli sono nell'informativa privacy."],
               ["Posso disdire?", "Sì, in qualsiasi momento. L'accesso resta attivo fino alla fine del periodo pagato."],
-              ["Come chiedo un rimborso?", "Entro 30 giorni dall'acquisto tramite Paddle su paddle.net oppure scrivendo al nostro supporto."],
+              ["Come chiedo un rimborso?", "Entro 30 giorni dall'acquisto: scrivi al nostro supporto e rimborsiamo tramite Stripe."],
               ["È un servizio terapeutico?", "No. Stress Room è uno strumento di intrattenimento e sfogo, non sostituisce un professionista della salute mentale."],
             ].map(([q, a]) => (
               <div key={q} className="rounded-2xl border border-border bg-card p-5">
