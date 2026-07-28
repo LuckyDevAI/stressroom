@@ -4,13 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteFooter from "@/components/SiteFooter";
 
-type SectionId = "terms" | "refund" | "privacy" | "eula";
+type SectionId = "terms" | "refund" | "privacy" | "eula" | "content-rating";
 
 const SECTIONS: { id: SectionId; label: string; title: string }[] = [
-  { id: "terms",   label: "Termini",  title: "Termini d'uso" },
-  { id: "refund",  label: "Rimborsi", title: "Politica di rimborso" },
-  { id: "privacy", label: "Privacy",  title: "Informativa Privacy" },
-  { id: "eula",    label: "EULA",     title: "EULA — Licenza d'uso" },
+  { id: "terms",          label: "Termini",          title: "Termini d'uso" },
+  { id: "refund",         label: "Rimborsi",         title: "Politica di rimborso" },
+  { id: "privacy",        label: "Privacy",          title: "Informativa Privacy" },
+  { id: "eula",           label: "EULA",             title: "EULA — Licenza d'uso" },
+  { id: "content-rating", label: "16+",              title: "Valutazione contenuti" },
 ];
 
 const UPDATED = "30 aprile 2026";
@@ -83,10 +84,11 @@ const Legal = () => {
           key={active}
           className="prose prose-invert max-w-none space-y-6 text-sm leading-relaxed text-foreground/90 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2]:mt-8 [&_h3]:font-display [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-foreground [&_h3]:mt-6 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_a]:underline [&_a]:hover:text-foreground [&_strong]:text-foreground"
         >
-          {active === "terms"   && <TermsContent />}
-          {active === "refund"  && <RefundContent />}
-          {active === "privacy" && <PrivacyContent />}
-          {active === "eula"    && <EulaContent />}
+          {active === "terms"          && <TermsContent />}
+          {active === "refund"         && <RefundContent />}
+          {active === "privacy"        && <PrivacyContent />}
+          {active === "eula"           && <EulaContent />}
+          {active === "content-rating" && <ContentRatingContent />}
         </article>
 
         <footer className="border-t border-border pt-6 text-xs text-muted-foreground">
@@ -439,6 +441,45 @@ const EulaBody = () => (
     <p>
       Per qualsiasi questione relativa all'EULA scrivi a{" "}
       <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
+    </p>
+  </>
+);
+
+const ContentRatingContent = () => (
+  <>
+    <h2>Valutazione contenuti</h2>
+    <p>
+      <strong>Stress Room</strong> è classificata come app con contenuti destinati a un
+      pubblico di <strong>16 anni o più</strong>.
+    </p>
+
+    <h3>Contenuti previsti</h3>
+    <p>L'app può includere:</p>
+    <ul>
+      <li>Linguaggio esplicito, volgare o fortemente colorito inserito volontariamente dall'utente.</li>
+      <li>Sfoghi emotivi intensi, satira e riferimenti a situazioni stressanti o frustranti.</li>
+      <li>Temi per adulti, riferimenti potenzialmente sensibili o argomenti di natura controversa.</li>
+      <li>Contenuti generati dall'utente (UGC) trasformati in animazioni e risposte vocali.</li>
+    </ul>
+
+    <h3>Restrizioni d'età</h3>
+    <p>
+      Nonostante la classificazione 16+ per i contenuti, l'accesso al servizio è riservato
+      agli utenti che hanno compiuto <strong>18 anni</strong>. L'app richiede la conferma
+      dell'età in fase di primo accesso. Se viene rilevato un account di minorenne, questo
+      verrà chiuso e i dati eliminati.
+    </p>
+
+    <h3>Controllo genitori</h3>
+    <p>
+      Consigliamo alle famiglie di utilizzare i controlli parentali offerti da Apple App Store
+      e Google Play per impedire l'installazione di app non adatte all'età del minore.
+    </p>
+
+    <h3>Proseguimento</h3>
+    <p>
+      Proseguendo con l'uso di Stress Room dichiari di essere consapevole della natura dei
+      contenuti e di soddisfare i requisiti di età indicati nei Termini d'uso.
     </p>
   </>
 );
