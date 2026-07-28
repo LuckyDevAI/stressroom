@@ -121,6 +121,17 @@ const Auth = () => {
           </button>
         </p>
       </div>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <a href="/" className="hover:text-foreground hover:underline">Home</a>
+        <span aria-hidden>·</span>
+        <a href="/pricing" className="hover:text-foreground hover:underline">Prezzi</a>
+        <span aria-hidden>·</span>
+        <a href="/legal#terms" className="hover:text-foreground hover:underline">Termini</a>
+        <span aria-hidden>·</span>
+        <a href="/legal#refund" className="hover:text-foreground hover:underline">Rimborsi</a>
+        <span aria-hidden>·</span>
+        <a href="/legal#privacy" className="hover:text-foreground hover:underline">Privacy</a>
+      </div>
     </main>
   );
 };
