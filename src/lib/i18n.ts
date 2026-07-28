@@ -656,3 +656,43 @@ export const getIntensityLabel = (code: LangCode) =>
 
 export const getIntensityHint = (code: LangCode): [string, string] =>
   INTENSITY_HINTS[code] ?? INTENSITY_HINTS.en!;
+
+const LANG_ALIASES: Record<string, LangCode> = {
+  yue: "yue", "zh-hk": "yue", "zh-mo": "yue", "zh-yue": "yue",
+  "zh-tw": "zh", "zh-hant": "zh", "zh-cn": "zh", "zh-hans": "zh", "zh-sg": "zh",
+  "pt-br": "pt", "pt-pt": "pt",
+  fil: "tl", "fil-ph": "tl", tgl: "tl",
+  in: "id", iw: "en", ji: "en",
+  fas: "fa", per: "fa", prs: "fa", dar: "fa",
+  nb: "en", nn: "en",
+  "es-419": "es", "es-mx": "es", "es-us": "es",
+};
+
+/** Detect the best matching app language from the device/browser locale. */
+export const detectDeviceLang = (): LangCode => {
+  if (typeof navigator === "undefined") return "en";
+  const raw = (navigator.languages && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language]) as string[];
+  for (const l of raw) {
+    if (!l) continue;
+    const lower = l.toLowerCase();
+    if (LANG_ALIASES[lower]) return LANG_ALIASES[lower];
+    const base = lower.split("-")[0];
+    if (LANG_ALIASES[base]) return LANG_ALIASES[base];
+    const match = LANGUAGES.find((x) => x.code === base);
+    if (match) return match.code;
+  }
+  return "en";
+};
+
+export const STORED_LANG_KEY = "sr_lang";
+
+/** Stored language if the user already picked one, otherwise device language (first install). */
+export const resolveInitialLang = (): LangCode => {
+  try {
+    const stored = localStorage.getItem(STORED_LANG_KEY) as LangCode | null;
+    if (stored && LANGUAGES.some((l) => l.code === stored)) return stored;
+  } catch {}
+  return detectDeviceLang();
+};
