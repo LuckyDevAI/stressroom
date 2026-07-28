@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { usePlan } from "@/hooks/usePlan";
 import { Button } from "@/components/ui/button";
-import { Loader2, Lock, Sparkles } from "lucide-react";
+import { Loader2, Lock } from "lucide-react";
 import { toast } from "sonner";
+import logoFist from "@/assets/icon-angry-3.png";
+import logoSkull from "@/assets/icon-angry-1.png";
 
 interface Props {
   children: ReactNode;
@@ -45,7 +47,12 @@ const PaywallGate = ({ children }: Props) => {
     return (
       <main className="min-h-screen flex items-center justify-center px-4 bg-background">
         <div className="max-w-lg w-full text-center space-y-6 p-8 rounded-2xl border border-border bg-card">
-          <Sparkles className="w-12 h-12 mx-auto text-primary" />
+          <img
+            src={logoFist}
+            alt="Stress Room - pugno che sfonda il vetro"
+            className="w-28 h-28 mx-auto rounded-2xl"
+            loading="lazy"
+          />
           <h1 className="text-4xl font-black">La tua prova è finita</h1>
           <p className="text-muted-foreground text-lg">
             Hai bisogno di sfogarti? Attiva <strong>STRESS ROOM</strong> per un anno intero.
@@ -67,6 +74,12 @@ const PaywallGate = ({ children }: Props) => {
           >
             Abbonati · €9,91/anno
           </Button>
+          <img
+            src={logoSkull}
+            alt="Stress Room - teschio in fiamme"
+            className="w-24 h-24 mx-auto rounded-2xl"
+            loading="lazy"
+          />
           <button onClick={signOut} className="text-xs text-muted-foreground underline">
             Esci
           </button>
