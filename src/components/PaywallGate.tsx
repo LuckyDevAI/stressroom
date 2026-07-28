@@ -4,8 +4,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { usePlan } from "@/hooks/usePlan";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { Button } from "@/components/ui/button";
-import { Loader2, Lock } from "lucide-react";
+import { Loader2, Lock, X } from "lucide-react";
 import { toast } from "sonner";
+import { useStripeCheckout } from "@/hooks/useStripeCheckout";
+import { ANNUAL_PRICE_ID, isPaymentsConfigured } from "@/lib/stripe";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import logoFist from "@/assets/icon-angry-3.png";
 import logoSkull from "@/assets/icon-angry-1.png";
 
@@ -15,9 +18,40 @@ interface Props {
 
 const PaywallGate = ({ children }: Props) => {
   const navigate = useNavigate();
-  const { session, loading: authLoading, signOut } = useAuth();
+  const { session, user, loading: authLoading, signOut } = useAuth();
   const { status, daysLeft, loading: planLoading } = usePlan();
   const { isAdmin, loading: adminLoading } = useIsAdmin();
+  const { openCheckout, closeCheckout, isOpen, checkoutElement } = useStripeCheckout();
+
+  const startCheckout = () => {
+    if (!isPaymentsConfigured()) {
+      toast.error("I pagamenti non sono ancora attivi su questa versione.");
+      return;
+    }
+    openCheckout({
+      priceId: ANNUAL_PRICE_ID,
+      quantity: 1,
+      customerEmail: user?.email ?? undefined,
+      userId: user?.id,
+      returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
+    });
+  };
+
+  const checkoutOverlay = isOpen
+    ? (
+      <div className="fixed inset-0 z-50 overflow-y-auto bg-background/95 backdrop-blur p-4">
+        <div className="max-w-2xl mx-auto py-6">
+          <div className="flex justify-end mb-2">
+            <Button variant="ghost" size="sm" onClick={closeCheckout}>
+              <X className="w-4 h-4 mr-1" /> Chiudi
+            </Button>
+          </div>
+          <PaymentTestModeBanner />
+          {checkoutElement}
+        </div>
+      </div>
+    )
+    : null;
 
   if (authLoading || (session && (planLoading || adminLoading))) {
     return (
@@ -47,6 +81,7 @@ const PaywallGate = ({ children }: Props) => {
 
   if (status === "expired" && !isAdmin) {
     return (
+      <>
       <main className="min-h-screen flex items-center justify-center px-4 bg-background">
         <div className="max-w-lg w-full text-center space-y-6 p-8 rounded-2xl border border-border bg-card">
           <img
@@ -72,7 +107,7 @@ const PaywallGate = ({ children }: Props) => {
           <Button
             size="lg"
             className="w-full h-14 text-lg font-bold"
-            onClick={() => toast.info("Pagamenti in arrivo. Attiva Paddle per completare il setup.")}
+            onClick={startCheckout}
           >
             Abbonati · €9,91/anno
           </Button>
@@ -87,6 +122,8 @@ const PaywallGate = ({ children }: Props) => {
           </button>
         </div>
       </main>
+      {checkoutOverlay}
+      </>
     );
   }
 
@@ -99,7 +136,7 @@ const PaywallGate = ({ children }: Props) => {
             ⏳ Prova gratuita · {daysLeft} {daysLeft === 1 ? "giorno" : "giorni"} rimanenti
           </span>
           <button
-            onClick={() => toast.info("Pagamenti in arrivo. Attiva Paddle per completare il setup.")}
+            onClick={startCheckout}
             className="ml-3 underline hover:no-underline font-semibold"
           >
             Abbonati €9,91/anno
@@ -107,6 +144,7 @@ const PaywallGate = ({ children }: Props) => {
         </div>
       )}
       {children}
+      {checkoutOverlay}
     </>
   );
 };

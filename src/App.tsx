@@ -21,6 +21,7 @@ import AdminStatus from "./pages/admin/Status";
 import Legal from "./pages/legal/Legal";
 import { Navigate } from "react-router-dom";
 import Landing from "./pages/Landing";
+import CheckoutReturn from "./pages/CheckoutReturn";
 import { useAuth } from "@/hooks/useAuth";
 import { Loader2 } from "lucide-react";
 
@@ -64,6 +65,7 @@ const App = () => (
             <Route path="/eula" element={<Navigate to="/legal#eula" replace />} />
             <Route path="/refund" element={<Navigate to="/legal#refund" replace />} />
             <Route path="/pricing" element={<Landing />} />
+            <Route path="/checkout/return" element={<CheckoutReturn />} />
             <Route
               path="/admin"
               element={
