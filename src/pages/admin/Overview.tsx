@@ -50,6 +50,7 @@ const StatCard = ({ icon: Icon, label, value, sub, to }: { icon: any; label: str
 const Overview = () => {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     supabase.rpc("admin_get_dashboard_stats").then(({ data, error }) => {
