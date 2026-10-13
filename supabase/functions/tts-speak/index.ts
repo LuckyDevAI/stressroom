@@ -13,17 +13,33 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const ELEVENLABS_API_KEY = Deno.env.get("ELEVENLABS_API_KEY");
-    if (!ELEVENLABS_API_KEY) {
-      return new Response(JSON.stringify({ error: "ELEVENLABS_API_KEY not configured" }), {
-        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
     const { text, voiceId } = await req.json();
     if (!text || typeof text !== "string") {
       return new Response(JSON.stringify({ error: "text required" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const FISH = Deno.env.get("FISH_AUDIO_API_KEY");
+    if (FISH) {
+      const body: Record<string, unknown> = { text: text.slice(0, 600), format: "mp3", mp3_bitrate: 128, latency: "balanced" };
+      const ref = Deno.env.get("FISH_AUDIO_VOICE_ID");
+      if (ref) body.reference_id = ref;
+      const fr = await fetch("https://api.fish.audio/v1/tts", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${FISH}`, "Content-Type": "application/json", model: "s2-pro" },
+        body: JSON.stringify(body),
+      });
+      if (fr.ok) {
+        return new Response(await fr.arrayBuffer(), { headers: { ...corsHeaders, "Content-Type": "audio/mpeg" } });
+      }
+      console.error("Fish Audio error:", fr.status, await fr.text());
+    }
+
+    const ELEVENLABS_API_KEY = Deno.env.get("ELEVENLABS_API_KEY");
+    if (!ELEVENLABS_API_KEY) {
+      return new Response(JSON.stringify({ error: "No TTS provider available" }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
