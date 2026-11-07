@@ -1,4 +1,4 @@
-const packager = require('@electron/packager');
+const { packager } = require('@electron/packager');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
