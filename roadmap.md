@@ -1,5 +1,6 @@
 # Download Stress Room
-- [ ] Pagina pubblica /download e collegamento nel footer.
-- [ ] PWA installabile senza modalità offline.
-- [ ] Electron online Windows, macOS Intel/Apple Silicon e Linux.
-- [ ] Verifica pagina, manifest e archivi scaricabili.
+- [x] Pagina pubblica /download e collegamento nel footer.
+- [x] PWA installabile senza modalità offline.
+- [x] Electron online Windows, macOS Intel/Apple Silicon e Linux.
+- [x] Verifica pagina desktop/mobile, manifest, sicurezza navigazione e file pubblici ZIP/GZIP.
+- [ ] Verifica avvio desktop su Windows/macOS/Linux: richiede i sistemi di destinazione; versioni non firmate.
