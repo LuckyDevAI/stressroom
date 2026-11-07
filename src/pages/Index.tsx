@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Flame, Zap, Scissors, Wind, Sparkles, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import iconSkull from "@/assets/icon-angry-1.png";
 import iconFist from "@/assets/icon-angry-3.png";
@@ -17,6 +16,7 @@ import SafeModeBadge from "@/components/SafeModeBadge";
 import ReportButton from "@/components/ReportButton";
 import MobileFooter from "@/components/MobileFooter";
 import QuickActionPill from "@/components/QuickActionPill";
+import ProfileSheet from "@/components/ProfileSheet";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -45,9 +45,9 @@ const Index = () => {
   const [ttsEnabled, setTtsEnabled] = useState(true);
   const [roast, setRoast] = useState<string | null>(null);
   const [roastLoading, setRoastLoading] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const tts = useTTS();
-  const navigate = useNavigate();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const t = useMemo(() => getTranslation(lang), [lang]);
@@ -102,7 +102,7 @@ const Index = () => {
     textareaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     toast.info(t.heroLine3, { position: "top-center" });
   };
-  const handleProfile = () => navigate("/admin");
+  const handleProfile = () => setProfileOpen(true);
   const handleShare = async () => {
     const shareData = {
       title: t.tagline,
@@ -438,6 +438,12 @@ const Index = () => {
         onChat={handleChat}
         onProfile={handleProfile}
         onShare={handleShare}
+      />
+
+      <ProfileSheet
+        open={profileOpen}
+        onClose={() => setProfileOpen(false)}
+        lang={lang}
       />
 
       {destroying && <DestructionOverlay vented={destroying} />}
