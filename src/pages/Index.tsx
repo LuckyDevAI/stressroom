@@ -417,7 +417,7 @@ const Index = () => {
               <span aria-hidden>·</span>
               <a href="/legal#content-rating" className="hover:text-foreground hover:underline">18+</a>
               <span aria-hidden>·</span>
-              <a href="mailto:info@fastiseasy.com" className="hover:text-foreground hover:underline">Contatti</a>
+              <a href="mailto:stressroom@mailcripty.com" className="hover:text-foreground hover:underline">Contatti</a>
             </nav>
           </div>
           <p className="mt-4 text-center text-[11px] text-muted-foreground/70">{t.footer}</p>

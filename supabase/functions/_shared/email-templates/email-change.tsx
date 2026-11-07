@@ -34,7 +34,7 @@ export const EmailChangeEmail = ({
         <Button style={button} href={confirmationUrl}>Conferma cambio email</Button>
         <Text style={footer}>
           Non hai richiesto tu questa modifica? Metti subito in sicurezza il tuo account
-          e contattaci a info@fastiseasy.com
+          e contattaci a stressroom@mailcripty.com
         </Text>
       </Container>
     </Body>

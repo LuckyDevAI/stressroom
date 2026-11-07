@@ -30,7 +30,7 @@ export const SignupEmail = ({ siteName, siteUrl, recipient, confirmationUrl }: S
         <Button style={button} href={confirmationUrl}>Conferma email</Button>
         <Text style={footer}>
           Non sei stato tu a registrarti? Ignora pure questa email — non succederà nulla.
-          <br />Per qualsiasi domanda scrivici a info@fastiseasy.com
+          <br />Per qualsiasi domanda scrivici a stressroom@mailcripty.com
         </Text>
       </Container>
     </Body>

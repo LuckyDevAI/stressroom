@@ -192,7 +192,7 @@ const Landing = () => {
         <section className="border-t border-border py-12 text-center">
           <h2 className="font-display text-2xl font-black uppercase tracking-tight sm:text-3xl">Pronto a sfogarti?</h2>
           <Button asChild size="lg" className="mt-6 h-12 px-8 text-base font-bold"><Link to="/auth">Inizia gratis</Link></Button>
-          <p className="mt-4 text-xs text-muted-foreground">Venditore: Algeri Luca (Stress Room) · info@fastiseasy.com</p>
+          <p className="mt-4 text-xs text-muted-foreground">Venditore: Apprentice.Technology · stressroom@mailcripty.com</p>
         </section>
       </main>
 

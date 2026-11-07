@@ -93,9 +93,9 @@ const Legal = () => {
 
         <footer className="border-t border-border pt-6 text-xs text-muted-foreground">
           <p>
-            Stress Room — Algeri Luca. Per domande scrivi a{" "}
-            <a href="mailto:info@fastiseasy.com" className="underline hover:text-foreground">
-              info@fastiseasy.com
+            Stress Room — Apprentice.Technology. Per domande scrivi a{" "}
+            <a href="mailto:stressroom@mailcripty.com" className="underline hover:text-foreground">
+              stressroom@mailcripty.com
             </a>
             .
           </p>
@@ -111,9 +111,9 @@ const TermsContent = () => (
     <h2>Termini d'uso</h2>
     <p>
       Benvenuto in <strong>Stress Room</strong>, servizio fornito da{" "}
-      <strong>Algeri Luca</strong> ("noi", "il Venditore", "il Servizio"). Utilizzando l'app
+      <strong>Apprentice.Technology</strong> ("noi", "il Venditore", "il Servizio"). Utilizzando l'app
       o il sito accetti integralmente questi Termini d'uso. Se non accetti, non utilizzare
-      il Servizio. Il contratto è stipulato tra te e Algeri Luca.
+      il Servizio. Il contratto è stipulato tra te e Apprentice.Technology.
     </p>
 
     <h3>1. Idoneità (18+)</h3>
@@ -164,7 +164,7 @@ const TermsContent = () => (
 
     <h3>5. Acquisti e abbonamenti</h3>
     <p>
-      Il venditore del Servizio è <strong>Algeri Luca (Stress Room)</strong>. I pagamenti
+      Il venditore del Servizio è <strong>Apprentice.Technology</strong>. I pagamenti
       sono elaborati in modo sicuro da <strong>Stripe</strong>, che gestisce transazioni,
       calcolo e riscossione delle imposte, ricevute e prevenzione frodi per nostro conto.
     </p>
@@ -209,7 +209,7 @@ const PrivacyContent = () => (
   <>
     <h2>Informativa Privacy</h2>
     <p>
-      La presente informativa descrive come <strong>Algeri Luca</strong> (che opera con il
+      La presente informativa descrive come <strong>Apprentice.Technology</strong> (che opera con il
       nome commerciale <strong>Stress Room</strong>) tratta i dati
       personali degli utenti, in conformità al GDPR (Reg. UE 2016/679) e alle linee guida
       di Apple App Store e Google Play.
@@ -217,10 +217,10 @@ const PrivacyContent = () => (
 
     <h3>1. Titolare del trattamento</h3>
     <p>
-      <strong>Algeri Luca</strong> (Stress Room) agisce in qualità di{" "}
+      <strong>Apprentice.Technology</strong> (Stress Room) agisce in qualità di{" "}
       <strong>titolare del trattamento</strong> per i dati descritti in questa informativa.
       Contatto:{" "}
-      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
+      <a href="mailto:stressroom@mailcripty.com">stressroom@mailcripty.com</a>.
     </p>
 
     <h3>2. Dati raccolti</h3>
@@ -268,7 +268,7 @@ const PrivacyContent = () => (
     <p>
       Hai diritto di accesso, rettifica, cancellazione, limitazione, portabilità e
       opposizione. Scrivi a{" "}
-      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>. Puoi inoltre
+      <a href="mailto:stressroom@mailcripty.com">stressroom@mailcripty.com</a>. Puoi inoltre
       proporre reclamo al Garante Privacy.
     </p>
 
@@ -298,7 +298,7 @@ const EulaContent = () => (
     <h2>EULA — Licenza d'uso</h2>
     <p>
       Il presente <strong>Contratto di Licenza con l'Utente Finale</strong> ("EULA") è
-      stipulato tra te e <strong>Algeri Luca</strong> (Stress Room) e regola l'uso
+      stipulato tra te e <strong>Apprentice.Technology</strong> (Stress Room) e regola l'uso
       dell'applicazione mobile e web. È conforme allo Standard EULA di Apple e ai
       requisiti UGC di Google Play. Installando o utilizzando l'app accetti questo EULA.
       Se non accetti, non utilizzare l'app.
@@ -319,7 +319,7 @@ const RefundContent = () => (
     <h3>Come richiedere un rimborso</h3>
     <p>
       Scrivi al nostro supporto a{" "}
-      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a> indicando l'email usata
+      <a href="mailto:stressroom@mailcripty.com">stressroom@mailcripty.com</a> indicando l'email usata
       per l'acquisto. Elaboriamo il rimborso tramite Stripe entro pochi giorni lavorativi;
       l'accredito sul metodo di pagamento originale può richiedere fino a 10 giorni.
     </p>
@@ -384,7 +384,7 @@ const EulaBody = () => (
     <p>
       Le segnalazioni sono prese in carico entro <strong>24 ore</strong>. Per segnalare
       contenuti illeciti scrivi a{" "}
-      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
+      <a href="mailto:stressroom@mailcripty.com">stressroom@mailcripty.com</a>.
     </p>
 
     <h3>4. Contenuti generati dall'utente</h3>
@@ -440,7 +440,7 @@ const EulaBody = () => (
     <h3>11. Contatti</h3>
     <p>
       Per qualsiasi questione relativa all'EULA scrivi a{" "}
-      <a href="mailto:info@fastiseasy.com">info@fastiseasy.com</a>.
+      <a href="mailto:stressroom@mailcripty.com">stressroom@mailcripty.com</a>.
     </p>
   </>
 );
