@@ -657,6 +657,55 @@ export const getIntensityLabel = (code: LangCode) =>
 export const getIntensityHint = (code: LangCode): [string, string] =>
   INTENSITY_HINTS[code] ?? INTENSITY_HINTS.en!;
 
+export interface ProfileText {
+  title: string;
+  trial: string;
+  active: string;
+  expired: string;
+  days: string;
+  manage: string;
+  subscribe: string;
+  signOut: string;
+  admin: string;
+  close: string;
+  portalError: string;
+}
+
+// Profile panel labels per language (fallback to English)
+const PROFILE_TEXT: Partial<Record<LangCode, ProfileText>> = {
+  en: { title: "Profile", trial: "Free trial", active: "Subscription active", expired: "Trial ended", days: "days left", manage: "Manage subscription", subscribe: "Subscribe · €9.91/yr", signOut: "Sign out", admin: "Admin area", close: "Close", portalError: "Cannot open the billing portal" },
+  it: { title: "Profilo", trial: "Prova gratuita", active: "Abbonamento attivo", expired: "Prova scaduta", days: "giorni rimanenti", manage: "Gestisci abbonamento", subscribe: "Abbonati · €9,91/anno", signOut: "Esci", admin: "Area admin", close: "Chiudi", portalError: "Impossibile aprire il portale" },
+  es: { title: "Perfil", trial: "Prueba gratuita", active: "Suscripción activa", expired: "Prueba terminada", days: "días restantes", manage: "Gestionar suscripción", subscribe: "Suscribirse · 9,91 €/año", signOut: "Salir", admin: "Área admin", close: "Cerrar", portalError: "No se puede abrir el portal" },
+  fr: { title: "Profil", trial: "Essai gratuit", active: "Abonnement actif", expired: "Essai terminé", days: "jours restants", manage: "Gérer l'abonnement", subscribe: "S'abonner · 9,91 €/an", signOut: "Déconnexion", admin: "Espace admin", close: "Fermer", portalError: "Impossible d'ouvrir le portail" },
+  pt: { title: "Perfil", trial: "Teste gratuito", active: "Assinatura ativa", expired: "Teste encerrado", days: "dias restantes", manage: "Gerir assinatura", subscribe: "Subscrever · 9,91 €/ano", signOut: "Sair", admin: "Área admin", close: "Fechar", portalError: "Não foi possível abrir o portal" },
+  de: { title: "Profil", trial: "Gratis-Test", active: "Abo aktiv", expired: "Test beendet", days: "Tage übrig", manage: "Abo verwalten", subscribe: "Abonnieren · 9,91 €/Jahr", signOut: "Abmelden", admin: "Admin-Bereich", close: "Schließen", portalError: "Portal kann nicht geöffnet werden" },
+  ru: { title: "Профиль", trial: "Бесплатный период", active: "Подписка активна", expired: "Пробный период закончился", days: "дн. осталось", manage: "Управление подпиской", subscribe: "Подписаться · 9,91 €/год", signOut: "Выйти", admin: "Админ-панель", close: "Закрыть", portalError: "Не удалось открыть портал" },
+  uk: { title: "Профіль", trial: "Безкоштовний період", active: "Підписка активна", expired: "Пробний період завершено", days: "дн. залишилось", manage: "Керування підпискою", subscribe: "Підписатися · 9,91 €/рік", signOut: "Вийти", admin: "Адмін-панель", close: "Закрити", portalError: "Не вдалося відкрити портал" },
+  pl: { title: "Profil", trial: "Okres próbny", active: "Subskrypcja aktywna", expired: "Okres próbny minął", days: "dni pozostało", manage: "Zarządzaj subskrypcją", subscribe: "Zasubskrybuj · 9,91 €/rok", signOut: "Wyloguj", admin: "Panel admina", close: "Zamknij", portalError: "Nie udało się otworzyć portalu" },
+  tr: { title: "Profil", trial: "Ücretsiz deneme", active: "Abonelik aktif", expired: "Deneme bitti", days: "gün kaldı", manage: "Aboneliği yönet", subscribe: "Abone ol · 9,91 €/yıl", signOut: "Çıkış", admin: "Yönetim alanı", close: "Kapat", portalError: "Portal açılamadı" },
+  id: { title: "Profil", trial: "Uji coba gratis", active: "Langganan aktif", expired: "Masa uji coba selesai", days: "hari tersisa", manage: "Kelola langganan", subscribe: "Berlangganan · 9,91 €/th", signOut: "Keluar", admin: "Area admin", close: "Tutup", portalError: "Portal tidak dapat dibuka" },
+  ms: { title: "Profil", trial: "Percubaan percuma", active: "Langganan aktif", expired: "Percubaan tamat", days: "hari lagi", manage: "Urus langganan", subscribe: "Langgan · 9,91 €/thn", signOut: "Log keluar", admin: "Kawasan admin", close: "Tutup", portalError: "Portal tidak dapat dibuka" },
+  tl: { title: "Profile", trial: "Libreng subok", active: "Aktibo ang subscription", expired: "Tapos na ang subok", days: "araw ang natitira", manage: "Pamahalaan ang subscription", subscribe: "Mag-subscribe · €9.91/taon", signOut: "Mag-sign out", admin: "Admin area", close: "Isara", portalError: "Hindi mabuksan ang portal" },
+  vi: { title: "Hồ sơ", trial: "Dùng thử miễn phí", active: "Đang hoạt động", expired: "Hết hạn dùng thử", days: "ngày còn lại", manage: "Quản lý gói", subscribe: "Đăng ký · 9,91 €/năm", signOut: "Đăng xuất", admin: "Khu quản trị", close: "Đóng", portalError: "Không mở được cổng" },
+  ko: { title: "프로필", trial: "무료 체험", active: "구독 중", expired: "체험 종료", days: "일 남음", manage: "구독 관리", subscribe: "구독 · €9.91/년", signOut: "로그아웃", admin: "관리자 영역", close: "닫기", portalError: "포털을 열 수 없습니다" },
+  ja: { title: "プロフィール", trial: "無料トライアル", active: "契約中", expired: "トライアル終了", days: "日残り", manage: "契約を管理", subscribe: "登録 · €9.91/年", signOut: "ログアウト", admin: "管理画面", close: "閉じる", portalError: "ポータルを開けません" },
+  zh: { title: "个人资料", trial: "免费试用", active: "订阅有效", expired: "试用已结束", days: "天剩余", manage: "管理订阅", subscribe: "订阅 · €9.91/年", signOut: "退出", admin: "管理区", close: "关闭", portalError: "无法打开门户" },
+  yue: { title: "個人檔案", trial: "免費試用", active: "訂閱中", expired: "試用已結束", days: "日剩餘", manage: "管理訂閱", subscribe: "訂閱 · €9.91/年", signOut: "退出", admin: "管理區", close: "關閉", portalError: "無法開啟門戶" },
+  ar: { title: "الملف الشخصي", trial: "تجربة مجانية", active: "الاشتراك نشط", expired: "انتهت التجربة", days: "يوم متبقٍ", manage: "إدارة الاشتراك", subscribe: "اشترك · 9.91 €/سنة", signOut: "تسجيل الخروج", admin: "لوحة الإدارة", close: "إغلاق", portalError: "تعذّر فتح البوابة" },
+  fa: { title: "پروفایل", trial: "آزمایش رایگان", active: "اشتراک فعال", expired: "آزمایش تمام شد", days: "روز باقی‌مانده", manage: "مدیریت اشتراک", subscribe: "اشتراک · 9.91 €/سال", signOut: "خروج", admin: "بخش مدیریت", close: "بستن", portalError: "درگاه باز نشد" },
+  ur: { title: "پروفائل", trial: "مفت آزمائش", active: "رکنیت فعال", expired: "آزمائش ختم", days: "دن باقی", manage: "رکنیت کا انتظام", subscribe: "رکنیت · €9.91/سال", signOut: "لاگ آؤٹ", admin: "ایڈمن علاقہ", close: "بند کریں", portalError: "پورٹل نہیں کھل سکا" },
+  hi: { title: "प्रोफ़ाइल", trial: "मुफ़्त परीक्षण", active: "सदस्यता सक्रिय", expired: "परीक्षण समाप्त", days: "दिन शेष", manage: "सदस्यता प्रबंधन", subscribe: "सदस्यता लें · €9.91/वर्ष", signOut: "साइन आउट", admin: "एडमिन क्षेत्र", close: "बन्द करेन", portalError: "पोर्टल नहीं खुल सका" },
+  bn: { title: "প্রোফাইল", trial: "বিনামূল্যে পরীক্ষা", active: "সদস্যতা সক্রিয়", expired: "পরীক্ষা শেষ", days: "দিন বাকি", manage: "সদস্যতা পরিচালনা", subscribe: "সদস্য নিন · €9.91/বছর", signOut: "লগ আউট", admin: "অ্যাডমিন এলাকা", close: "বন্ধ করুন", portalError: "পোর্টাল খোলয় যায়নি" },
+  mr: { title: "प्रोफाइल", trial: "मोफत चाचणी", active: "सदस्यता सक्रिय", expired: "चाचणी संपली", days: "दिवस शिल्लक", manage: "सदस्यता व्यवस्थापन", subscribe: "सदस्य व्हा · €9.91/वर्ष", signOut: "साइन आउट", admin: "प्रशासन क्षेत्र", close: "बन्द करा", portalError: "पोर्टल उघडता आले नाही" },
+  te: { title: "ప్రొఫైల్", trial: "ఉచిత పరీక్ష", active: "సభ్యత్వం నడకలో", expired: "పరీక్ష ముగిసిన్ది", days: "రోజులు మిగిలాయ్", manage: "సభ్యత్వం నర్యవహణ", subscribe: "సభ్యత్వం · €9.91/సంవత్సరం", signOut: "సైన్ అవుట్", admin: "అడ్మిన్ ప్రాంతం", close: "మూసేయి", portalError: "పోర్ర্টు తరవలెపోయడల్ల" },
+  ta: { title: "சுயவரவரம்", trial: "இலவச சோதனை", active: "சந்தா செயலில்", expired: "சோதனை முகிந்தது", days: "னாட்கள் மீதம்", manage: "சந்தாவை நிர்வகி", subscribe: "சந்தா · €9.91/ஆண்டு", signOut: "வெளியேறு", admin: "நிர்வாக பகுதி", close: "மூடு", portalError: "போர்டல் திரக்க முடியவில்லை" },
+  th: { title: "โปรไฟล์", trial: "ทดลองใช้ฟรี", active: "สมาชิกอยู่", expired: "หมดช่วงทดลอง", days: "วันเหลือ", manage: "จัดการสมาชิก", subscribe: "สมัคร · €9.91/ปี", signOut: "ออกจากระบบ", admin: "พื้ททีผู้ดู้แล", close: "ปิด", portalError: "เปิดพอร์ทัลไมได" },
+  sw: { title: "Wasifu", trial: "Jaribio la bure", active: "Usajili hai", expired: "Jaribio limeisha", days: "siku zimebaki", manage: "Simamia usajili", subscribe: "Jisajili · €9.91/mwaka", signOut: "Toka", admin: "Eneo la msimamizi", close: "Funga", portalError: "Haikuweza kufungua lango" },
+};
+
+export const getProfileText = (code: LangCode): ProfileText =>
+  PROFILE_TEXT[code] ?? PROFILE_TEXT.en!;
+
 const LANG_ALIASES: Record<string, LangCode> = {
   yue: "yue", "zh-hk": "yue", "zh-mo": "yue", "zh-yue": "yue",
   "zh-tw": "zh", "zh-hant": "zh", "zh-cn": "zh", "zh-hans": "zh", "zh-sg": "zh",
