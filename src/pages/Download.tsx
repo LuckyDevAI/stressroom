@@ -6,11 +6,15 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import SiteFooter from "@/components/SiteFooter";
 import { useInstallApp } from "@/hooks/useInstallApp";
 import iconSkull from "@/assets/icon-angry-1.png";
+import windows from "@/assets/downloads/StressRoom-windows-x64.zip.asset.json";
+import macArm from "@/assets/downloads/StressRoom-macos-arm64.zip.asset.json";
+import macIntel from "@/assets/downloads/StressRoom-macos-x64.zip.asset.json";
+import linux from "@/assets/downloads/StressRoom-linux-x64.tar.gz.asset.json";
 
 const releases = [
-  { name: "Windows", detail: "Windows 10 / 11 · x64", icon: Monitor, files: [{ label: "Scarica ZIP", file: "StressRoom-windows-x64.zip" }] },
-  { name: "macOS", detail: "Apple Silicon e Intel", icon: Apple, files: [{ label: "Apple Silicon", file: "StressRoom-macos-arm64.zip" }, { label: "Intel", file: "StressRoom-macos-x64.zip" }] },
-  { name: "Linux", detail: "Linux · x64", icon: Monitor, files: [{ label: "Scarica TAR.GZ", file: "StressRoom-linux-x64.tar.gz" }] },
+  { name: "Windows", detail: "Windows 10 / 11 · x64", icon: Monitor, files: [{ label: "Scarica ZIP", asset: windows }] },
+  { name: "macOS", detail: "Apple Silicon e Intel", icon: Apple, files: [{ label: "Apple Silicon", asset: macArm }, { label: "Intel", asset: macIntel }] },
+  { name: "Linux", detail: "Linux · x64", icon: Monitor, files: [{ label: "Scarica TAR.GZ", asset: linux }] },
 ];
 
 export default function Download() {
@@ -38,7 +42,7 @@ export default function Download() {
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {releases.map(({ name, detail, icon: Icon, files }) => <article key={name} className="flex flex-col rounded-lg border border-border bg-card p-6">
               <Icon className="mb-5 h-8 w-8 text-primary" /><h3 className="font-display text-xl">{name}</h3><p className="mt-2 text-sm text-muted-foreground">{detail}</p>
-              <div className="mt-6 flex flex-1 flex-col justify-end gap-2">{files.map(({ label, file }) => <Button asChild variant="outline" key={file} className="h-11"><a href={`/downloads/${file}`} download={file}><ArrowDownToLine className="mr-2 h-4 w-4" />{label}</a></Button>)}</div>
+              <div className="mt-6 flex flex-1 flex-col justify-end gap-2">{files.map(({ label, asset }) => <Button asChild variant="outline" key={asset.asset_id} className="h-11"><a href={asset.url} download={asset.original_filename}><ArrowDownToLine className="mr-2 h-4 w-4" />{label}</a></Button>)}</div>
             </article>)}
           </div>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">Estrai l’archivio e apri Stress Room. Su macOS sposta l’app in Applicazioni. Queste versioni non sono firmate: il sistema potrebbe bloccarne l’apertura. In alternativa usa la PWA.</p>

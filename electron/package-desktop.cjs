@@ -16,7 +16,7 @@ async function main() {
     ['win32', 'x64', 'windows-x64'], ['darwin', 'arm64', 'macos-arm64'],
     ['darwin', 'x64', 'macos-x64'], ['linux', 'x64', 'linux-x64'],
   ];
-  const output = path.resolve(source, '../public/downloads');
+  const output = path.resolve(source, '../src/assets/downloads');
   await fs.mkdir(output, { recursive: true });
   for (const [platform, arch, label] of destinations) {
     const [folder] = await packager({ dir: input, name: 'StressRoom', platform, arch,
@@ -44,7 +44,8 @@ names=zipfile.ZipFile(p).namelist() if p.endswith('.zip') else tarfile.open(p).g
 assert names
 assert not any('.git' in n.split('/') or '.env' in n.split('/') for n in names)
 print('Verified archive:',len(names),'entries')`, archive], { stdio: 'inherit' });
-    await fs.copyFile(archive, path.join(output, path.basename(archive)));
+    const pointer = execFileSync('lovable-assets', ['create', '--file', archive, '--filename', path.basename(archive)]);
+    await fs.writeFile(path.join(output, `${path.basename(archive)}.asset.json`), pointer);
     console.log(`Ready: ${path.basename(archive)}`);
   }
   await fs.rm(stage, { recursive: true, force: true });
