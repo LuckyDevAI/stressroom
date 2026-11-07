@@ -26,7 +26,7 @@ export const MagicLinkEmail = ({ siteName, confirmationUrl }: MagicLinkEmailProp
         <Button style={button} href={confirmationUrl}>Accedi</Button>
         <Text style={footer}>
           Non hai richiesto tu questo link? Puoi ignorare l'email tranquillamente.
-          <br />Per assistenza: info@fastiseasy.com
+          <br />Per assistenza: stressroom@mailcripty.com
         </Text>
       </Container>
     </Body>

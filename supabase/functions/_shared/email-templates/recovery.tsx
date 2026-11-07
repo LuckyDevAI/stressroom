@@ -27,7 +27,7 @@ export const RecoveryEmail = ({ siteName, confirmationUrl }: RecoveryEmailProps)
         <Button style={button} href={confirmationUrl}>Reimposta password</Button>
         <Text style={footer}>
           Non hai richiesto tu il reset? Puoi ignorare questa email, la tua password resterà invariata.
-          <br />Hai bisogno di aiuto? Scrivici a info@fastiseasy.com
+          <br />Hai bisogno di aiuto? Scrivici a stressroom@mailcripty.com
         </Text>
       </Container>
     </Body>

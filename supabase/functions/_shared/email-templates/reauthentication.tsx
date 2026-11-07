@@ -23,7 +23,7 @@ export const ReauthenticationEmail = ({ token }: ReauthenticationEmailProps) => 
         <Text style={codeStyle}>{token}</Text>
         <Text style={footer}>
           Il codice scade a breve. Se non hai richiesto tu questa verifica, ignora pure l'email.
-          <br />Per assistenza: info@fastiseasy.com
+          <br />Per assistenza: stressroom@mailcripty.com
         </Text>
       </Container>
     </Body>

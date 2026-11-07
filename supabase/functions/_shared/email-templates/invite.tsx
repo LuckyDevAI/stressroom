@@ -29,7 +29,7 @@ export const InviteEmail = ({ siteName, siteUrl, confirmationUrl }: InviteEmailP
         <Button style={button} href={confirmationUrl}>Accetta invito</Button>
         <Text style={footer}>
           Non aspettavi questo invito? Ignora pure questa email.
-          <br />Per qualsiasi dubbio: info@fastiseasy.com
+          <br />Per qualsiasi dubbio: stressroom@mailcripty.com
         </Text>
       </Container>
     </Body>

@@ -40,7 +40,7 @@ const SITE_NAME = "Stress Room"
 const SENDER_DOMAIN = "notify.stressroom.app"
 const ROOT_DOMAIN = "stressroom.app"
 const FROM_DOMAIN = "notify.stressroom.app" // Domain shown in From address (may be root or sender subdomain)
-const REPLY_TO = "info@fastiseasy.com"
+const REPLY_TO = "stressroom@mailcripty.com"
 
 // Sample data for preview mode ONLY (not used in actual email sending).
 // URLs are baked in at scaffold time from the project's real data.
