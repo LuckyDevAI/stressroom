@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Flame, Zap, Scissors, Wind, Mic, Volume2, Check, ShieldCheck } from "lucide-react";
+import { Flame, Zap, Scissors, Wind, Mic, Volume2, Check, ShieldCheck, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteFooter from "@/components/SiteFooter";
 import PlayStoreDisclaimer from "@/components/PlayStoreDisclaimer";
@@ -37,12 +37,13 @@ const Landing = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-5">
+      <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-5">
         <div className="flex items-center gap-3">
           <img src={iconSkull} alt="Logo Stress Room" className="h-10 w-10 rounded-xl" />
           <span className="font-display text-lg font-black uppercase tracking-tight">Stress Room</span>
         </div>
         <div className="flex items-center gap-2">
+          <Button asChild variant="ghost" size="sm"><Link to="/download"><Download className="mr-2 h-4 w-4" />Download</Link></Button>
           <Button asChild variant="ghost" size="sm"><a href="#pricing">Prezzi</a></Button>
           <Button asChild size="sm"><Link to="/auth">Accedi</Link></Button>
         </div>
