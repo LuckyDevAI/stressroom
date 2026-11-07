@@ -42,6 +42,7 @@ export default function Download() {
             </article>)}
           </div>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">Estrai l’archivio e apri Stress Room. Su macOS sposta l’app in Applicazioni. Queste versioni non sono firmate: il sistema potrebbe bloccarne l’apertura. In alternativa usa la PWA.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Nel desktop usa email e password. Per l’accesso Google o Apple e la dettatura vocale usa il sito web o la PWA.</p>
         </section>
         <section className="flex flex-wrap items-center justify-between gap-4 border-t border-border py-7">
           <div className="flex items-center gap-3"><Globe className="h-5 w-5 text-primary" /><h2 className="font-display text-xl">Preferisci il sito web?</h2></div>

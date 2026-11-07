@@ -1,0 +1,9 @@
+{
+  "name": "stressroom-desktop",
+  "productName": "Stress Room",
+  "version": "1.0.0",
+  "description": "Stress Room desktop online client",
+  "author": "Apprentice.Technology",
+  "main": "main.cjs",
+  "license": "UNLICENSED"
+}
