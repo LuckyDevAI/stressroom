@@ -24,6 +24,7 @@ import Landing from "./pages/Landing";
 import CheckoutReturn from "./pages/CheckoutReturn";
 import { useAuth } from "@/hooks/useAuth";
 import { Loader2 } from "lucide-react";
+import Download from "./pages/Download";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,7 @@ const App = () => (
           <SafeModeProvider>
           <Routes>
             <Route path="/auth" element={<Auth />} />
+            <Route path="/download" element={<Download />} />
             <Route path="/legal" element={<Legal />} />
             <Route path="/terms" element={<Navigate to="/legal#terms" replace />} />
             <Route path="/privacy" element={<Navigate to="/legal#privacy" replace />} />
