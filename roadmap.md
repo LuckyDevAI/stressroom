@@ -3,8 +3,9 @@
 - [x] Preparare GitHub Actions per APK Android e app iPhone, con IPA firmato quando disponibili credenziali Apple.
 - [ ] Eseguire GitHub Actions e ottenere APK/app iOS: richiede repository GitHub collegato e configurazione pubblica.
 - [ ] Ottenere IPA per iPhone reale: richiede certificato, profilo e account Apple Developer.
-- [ ] Preparare archivio sorgenti per deposito con inventario e avvertenze sulle licenze.
-- [ ] Verificare layout compatto, workflow e archivio.
+- [x] Preparare archivio sorgenti per deposito con inventario e avvertenze sulle licenze.
+- [x] Verificare layout compatto su 320/390/593/1280px e regole di esclusione/checksum dell'archivio.
+- [ ] Convalidare compilazioni native: richiede esecuzione dei workflow su GitHub e prova sui dispositivi.
 - [x] Pagina pubblica /download e collegamento nel footer.
 - [x] PWA installabile senza modalità offline.
 - [x] Electron online Windows, macOS Intel/Apple Silicon e Linux.
