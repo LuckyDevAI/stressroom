@@ -1,0 +1,112 @@
+name: Stress Room - Android e iPhone
+
+on:
+  workflow_dispatch:
+    inputs:
+      signed_ios:
+        description: 'Genera anche IPA firmato (richiede certificato e profilo Apple)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  # Public frontend configuration only. Private AI/payment keys stay in Cloud.
+  VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+  VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Verifica configurazione pubblica
+        run: |
+          test -n "$VITE_SUPABASE_URL" || { echo 'Configura la variabile pubblica VITE_SUPABASE_URL nel repository'; exit 1; }
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Configura la variabile pubblica VITE_SUPABASE_PUBLISHABLE_KEY nel repository'; exit 1; }
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - run: npm run build
+      - run: npx cap add android && npx cap sync android
+      - run: node scripts/prepare-native.mjs android
+      - name: Genera APK di prova e deposito
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StressRoom-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  iphone:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seleziona Xcode 26
+        run: sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verifica configurazione pubblica
+        run: |
+          test -n "$VITE_SUPABASE_URL" || { echo 'Configura la variabile pubblica VITE_SUPABASE_URL nel repository'; exit 1; }
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Configura la variabile pubblica VITE_SUPABASE_PUBLISHABLE_KEY nel repository'; exit 1; }
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - run: npm run build
+      - run: npx cap add ios --packagemanager SPM && npx cap sync ios
+      - run: node scripts/prepare-native.mjs ios
+      - name: Genera app per simulatore iPhone
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/ios-simulator" CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/ios-simulator/Build/Products/Release-iphonesimulator/App.app" "$RUNNER_TEMP/StressRoom-iOS-Simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StressRoom-iOS-Simulator
+          path: ${{ runner.temp }}/StressRoom-iOS-Simulator.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Importa firma Apple
+        if: ${{ inputs.signed_ios }}
+        env:
+          APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_PROVISION_PROFILE_BASE64: ${{ secrets.APPLE_PROVISION_PROFILE_BASE64 }}
+          APPLE_KEYCHAIN_PASSWORD: ${{ secrets.APPLE_KEYCHAIN_PASSWORD }}
+        run: bash scripts/import-apple-signing.sh
+      - name: Genera IPA firmato
+        if: ${{ inputs.signed_ios }}
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          APPLE_EXPORT_METHOD: ${{ vars.APPLE_EXPORT_METHOD || 'development' }}
+        run: bash scripts/build-signed-ios.sh
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.signed_ios }}
+        with:
+          name: StressRoom-iPhone-IPA
+          path: ${{ runner.temp }}/ios-export/*.ipa
+          if-no-files-found: error
+          retention-days: 30
+      - name: Elimina firma temporanea
+        if: ${{ always() && inputs.signed_ios }}
+        run: |
+          security delete-keychain "$RUNNER_TEMP/stressroom-signing.keychain-db" 2>/dev/null || true
+          if test -f "$RUNNER_TEMP/stressroom-profile-uuid"; then
+            PROFILE_UUID=$(cat "$RUNNER_TEMP/stressroom-profile-uuid")
+            rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+          fi
+          rm -f "$RUNNER_TEMP/apple-certificate.p12" "$RUNNER_TEMP/apple-profile.mobileprovision" "$RUNNER_TEMP/apple-profile.plist" "$RUNNER_TEMP/stressroom-profile-uuid" "$RUNNER_TEMP/apple-export.plist"
