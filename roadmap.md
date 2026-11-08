@@ -1,6 +1,8 @@
 # Download Stress Room
 - [x] Compattare ogni download desktop su una sola riga.
-- [ ] Preparare GitHub Actions per APK Android e app iPhone, con IPA firmato quando disponibili credenziali Apple.
+- [x] Preparare GitHub Actions per APK Android e app iPhone, con IPA firmato quando disponibili credenziali Apple.
+- [ ] Eseguire GitHub Actions e ottenere APK/app iOS: richiede repository GitHub collegato e configurazione pubblica.
+- [ ] Ottenere IPA per iPhone reale: richiede certificato, profilo e account Apple Developer.
 - [ ] Preparare archivio sorgenti per deposito con inventario e avvertenze sulle licenze.
 - [ ] Verificare layout compatto, workflow e archivio.
 - [x] Pagina pubblica /download e collegamento nel footer.

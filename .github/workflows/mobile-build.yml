@@ -34,7 +34,7 @@ jobs:
         run: |
           test -n "$VITE_SUPABASE_URL" || { echo 'Configura la variabile pubblica VITE_SUPABASE_URL nel repository'; exit 1; }
           test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Configura la variabile pubblica VITE_SUPABASE_PUBLISHABLE_KEY nel repository'; exit 1; }
-      - run: npm ci
+      - run: npm ci --legacy-peer-deps
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - run: npm run build
@@ -55,7 +55,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Seleziona Xcode 26
-        run: sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
+        run: |
+          XCODE_PATH=$(ls -d /Applications/Xcode_26*.app/Contents/Developer | sort -V | tail -1)
+          test -n "$XCODE_PATH" || { echo 'Il runner deve avere Xcode 26 o successivo'; exit 1; }
+          sudo xcode-select -s "$XCODE_PATH"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -64,7 +67,7 @@ jobs:
         run: |
           test -n "$VITE_SUPABASE_URL" || { echo 'Configura la variabile pubblica VITE_SUPABASE_URL nel repository'; exit 1; }
           test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Configura la variabile pubblica VITE_SUPABASE_PUBLISHABLE_KEY nel repository'; exit 1; }
-      - run: npm ci
+      - run: npm ci --legacy-peer-deps
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - run: npm run build
