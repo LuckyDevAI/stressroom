@@ -40,7 +40,7 @@ export default function Download() {
         <section className="py-10">
           <h2 className="font-display text-2xl">App desktop <span className="text-sm font-normal text-muted-foreground">Electron</span></h2>
           <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
-            {releases.map(({ name, detail, icon: Icon, files }) => <article key={name} className="flex aspect-square min-h-44 min-w-0 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-card p-2 text-center sm:min-h-48 sm:gap-3 sm:p-4">
+            {releases.map(({ name, detail, icon: Icon, files }) => <article key={name} className="flex aspect-square min-h-44 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-card p-2 text-center sm:min-h-48 sm:gap-3 sm:p-4">
               <Icon className="h-6 w-6 shrink-0 text-primary sm:h-8 sm:w-8" /><h3 className="font-display text-sm sm:text-xl">{name}</h3><p className="hidden text-sm text-muted-foreground md:block">{detail}</p>
               <div className="flex w-full flex-col items-center gap-2">{files.map(({ label, asset }) => <Button asChild variant="outline" size="sm" key={asset.asset_id} className="h-9 w-full max-w-36 gap-1 px-1 text-xs sm:gap-2 sm:px-3 sm:text-sm"><a href={asset.url} download={asset.original_filename} aria-label={`${name}: ${label}`} title={`${detail} · ${label}`}><ArrowDownToLine className="h-3 w-3 shrink-0 sm:h-4 sm:w-4" /><span className="whitespace-nowrap">{label === "Scarica ZIP" ? "ZIP" : label === "Scarica TAR.GZ" ? "TAR.GZ" : label === "Apple Silicon" ? "Silicon" : label}</span></a></Button>)}</div>
             </article>)}
