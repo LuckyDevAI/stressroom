@@ -133,12 +133,14 @@ serve(async (req) => {
         "X-Title": "ScreamRoom",
       },
       body: JSON.stringify({
-        model: "qwen/qwen3.6-35b-a3b",
+        model: "cognitivecomputations/dolphin-mistral-24b-venice-edition",
         messages: [
           { role: "system", content: SYSTEM_PROMPT(langName) },
           { role: "user", content: truncated },
         ],
-        max_tokens: 120,
+        // R1 models spend tokens on <think> reasoning before the answer,
+        // so we need a higher budget than a plain chat model.
+        max_tokens: 600,
         temperature: 1.0,
       }),
     });
@@ -162,8 +164,15 @@ serve(async (req) => {
     }
 
     const data = await response.json();
-    const roast: string =
-      data?.choices?.[0]?.message?.content?.toString().trim() ?? "";
+    const raw: string =
+      data?.choices?.[0]?.message?.content?.toString() ?? "";
+
+    // Dolphin R1 wraps its reasoning in <think>...</think> — strip it
+    // (plus any stray closing tag) so only the roast reaches the user.
+    const roast = raw
+      .replace(/<think>[\s\S]*?<\/think>/gi, "")
+      .replace(/<\/?think>/gi, "")
+      .trim();
 
     return new Response(JSON.stringify({ roast: roast.toUpperCase() }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
