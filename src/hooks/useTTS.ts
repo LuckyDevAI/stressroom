@@ -49,8 +49,11 @@ export const useTTS = () => {
       u.lang = BCP47[lang] ?? "en-US";
       u.rate = 1.05;
       u.pitch = 1;
-      window.speechSynthesis.speak(u);
-      return true;
+      return new Promise<boolean>((resolve) => {
+        u.onend = () => resolve(true);
+        u.onerror = () => resolve(true);
+        window.speechSynthesis.speak(u);
+      });
     } catch {
       return false;
     }
@@ -91,9 +94,12 @@ export const useTTS = () => {
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
         audioRef.current = audio;
-        audio.onended = () => URL.revokeObjectURL(url);
-        if (speakingRef.current) await audio.play();
-        logServiceStatus("tts_web", true);
+        const done = new Promise<void>((resolve) => {
+          audio.onended = () => { URL.revokeObjectURL(url); resolve(); };
+          audio.onerror = () => resolve();
+          audio.onpause = () => resolve();
+        });
+        if (speakingRef.current) { await audio.play(); logServiceStatus("tts_web", true); await done; }
         return;
       } catch (e) {
         console.warn("[TTS] cloud failed, falling back to Web Speech:", e);
@@ -101,7 +107,7 @@ export const useTTS = () => {
       }
 
       // 3) Web Speech API fallback
-      speakWithBrowser(text, lang);
+      await speakWithBrowser(text, lang);
     },
     [stop, speakWithBrowser],
   );

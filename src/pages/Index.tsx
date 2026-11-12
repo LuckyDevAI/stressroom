@@ -185,8 +185,12 @@ const Index = () => {
     // 2) Show roast on screen for 5s, fire TTS in parallel
     if (roastText) {
       setRoast(roastText);
-      if (ttsEnabled) playTTS(roastText);
-      await new Promise((r) => setTimeout(r, 5000));
+      // Wait for the 5s display AND for the voice to finish (max 30s safety cap)
+      const voice = ttsEnabled ? playTTS(roastText).catch(() => {}) : Promise.resolve();
+      await Promise.all([
+        new Promise((r) => setTimeout(r, 5000)),
+        Promise.race([voice, new Promise((r) => setTimeout(r, 30000))]),
+      ]);
       setRoast(null);
     }
 
