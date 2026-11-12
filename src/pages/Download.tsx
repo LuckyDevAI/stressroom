@@ -1,3 +1,4 @@
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowDownToLine, Apple, Monitor, Smartphone, Globe, Check } from "lucide-react";
@@ -24,7 +25,11 @@ export default function Download() {
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-5">
         <Link to="/" className="flex items-center gap-3 font-display text-lg font-bold"><img src={iconSkull} alt="" className="h-10 w-10" />Stress Room</Link>
-        <Button asChild variant="ghost" size="sm"><Link to="/"><ArrowLeft className="mr-2 h-4 w-4" />Torna all’app</Link></Button>
+        <div className="flex items-center gap-2">
+        <Button asChild variant="ghost" size="sm"><Link to="/download"><Download className="mr-2 h-4 w-4" />Download</Link></Button>
+        <LanguageSwitcher />
+        <Button asChild variant="ghost" size="icon" aria-label="Torna all’app"><Link to="/"><ArrowLeft className="h-4 w-4" /></Link></Button>
+        </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 pb-32">
         <section className="py-10 text-center sm:py-14">

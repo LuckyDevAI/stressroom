@@ -1,15 +1,23 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Globe, Check } from "lucide-react";
-import { LANGUAGES, LangCode } from "@/lib/i18n";
+import { LANGUAGES, LangCode, STORED_LANG_KEY, resolveInitialLang, getTranslation } from "@/lib/i18n";
 
 interface Props {
-  value: LangCode;
-  onChange: (code: LangCode) => void;
-  label: string;
+  value?: LangCode;
+  onChange?: (code: LangCode) => void;
+  label?: string;
 }
 
-const LanguageSwitcher = ({ value, onChange, label }: Props) => {
+const LanguageSwitcher = ({ value: valueProp, onChange: onChangeProp, label: labelProp }: Props) => {
   const [open, setOpen] = useState(false);
+  const [own, setOwn] = useState<LangCode>(() => resolveInitialLang());
+  const value = valueProp ?? own;
+  const label = labelProp ?? getTranslation(value).language;
+  const onChange = (code: LangCode) => {
+    if (onChangeProp) return onChangeProp(code);
+    setOwn(code);
+    try { localStorage.setItem(STORED_LANG_KEY, code); } catch {}
+  };
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
