@@ -234,6 +234,7 @@ const Index = () => {
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Button asChild variant="ghost" size="sm"><Link to="/download"><Download className="mr-2 h-4 w-4" />Download</Link></Button>
+            <LanguageSwitcher value={lang} onChange={setLang} label={t.language} />
             <div className="hidden items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 backdrop-blur sm:flex">
               <Sparkles className="h-4 w-4 text-electric" />
               <span className="font-display text-sm font-bold">{count}</span>
@@ -241,7 +242,6 @@ const Index = () => {
             </div>
             <SafeModeBadge />
             <ReportButton />
-            <LanguageSwitcher value={lang} onChange={setLang} label={t.language} />
           </div>
         </header>
 

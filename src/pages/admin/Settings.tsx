@@ -42,7 +42,7 @@ const Settings = () => {
         <h3 className="font-bold mb-2">Lingue supportate</h3>
         <p className="text-sm text-muted-foreground mb-3">L'app è tradotta in 28 lingue.</p>
         <div className="flex flex-wrap gap-1">
-          {["en", "it", "es", "fr", "de", "pt", "zh", "hi", "ar", "ja", "ko", "ru", "tr", "vi", "id", "th", "pl", "uk", "fa", "bn", "ur", "ta", "te", "mr", "tl", "ms", "sw", "yue"].map((l) => (
+          {["en", "it", "es", "fr", "de", "pt", "zh", "hi", "ar", "ja", "ko", "ru", "tr", "vi", "id", "th", "pl", "uk", "fa", "bn", "ur", "ta", "te", "mr", "tl", "ms", "sw", "yue", "nl", "ro"].map((l) => (
             <Badge key={l} variant="outline" className="font-mono text-xs">{l}</Badge>
           ))}
         </div>
