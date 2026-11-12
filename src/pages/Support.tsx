@@ -113,12 +113,8 @@ function ContactForm() {
     const parsed = contactSchema.safeParse(form);
     if (!parsed.success) return toast.error(parsed.error.issues[0].message);
     setSending(true);
-    const id = crypto.randomUUID();
-    const { error } = await supabase.from("support_messages").insert({ id, ...parsed.data } as any);
-    if (error) { setSending(false); return toast.error("Invio non riuscito, riprova."); }
-    await supabase.functions.invoke("send-transactional-email", {
-      body: { templateName: "support-contact", idempotencyKey: `support-${id}`, templateData: parsed.data },
-    });
+    const { data, error } = await supabase.functions.invoke("support-contact", { body: parsed.data });
+    if (error || !data?.ok) { setSending(false); return toast.error("Invio non riuscito, riprova."); }
     setSending(false);
     setSent(true);
   };

@@ -26,7 +26,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { Loader2 } from "lucide-react";
 import Download from "./pages/Download";
 import Support from "./pages/Support";
-import Unsubscribe from "./pages/Unsubscribe";
 
 const queryClient = new QueryClient();
 
@@ -64,7 +63,6 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/download" element={<Download />} />
             <Route path="/support" element={<Support />} />
-            <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/legal" element={<Legal />} />
             <Route path="/terms" element={<Navigate to="/legal#terms" replace />} />
             <Route path="/privacy" element={<Navigate to="/legal#privacy" replace />} />
