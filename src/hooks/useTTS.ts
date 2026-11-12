@@ -21,7 +21,7 @@ const BCP47: Record<LangCode, string> = {
 /**
  * Speak text. Strategy:
  *   1. Native app  → on-device TTS (free, offline, store-compliant)
- *   2. Web         → ElevenLabs edge function (premium quality)
+ *   2. Web + premium on → cloud voice (paid, subscribers only)
  *   3. Fallback    → Web Speech API in the browser
  */
 export const useTTS = () => {
@@ -57,7 +57,7 @@ export const useTTS = () => {
   }, []);
 
   const speak = useCallback(
-    async (text: string, lang: LangCode) => {
+    async (text: string, lang: LangCode, premium = false) => {
       if (!text?.trim()) return;
       await stop();
       speakingRef.current = true;
@@ -81,8 +81,8 @@ export const useTTS = () => {
         }
       }
 
-      // 2) Web → ElevenLabs (premium)
-      try {
+      // 2) Premium cloud voice — only when explicitly enabled (costs money)
+      if (premium) try {
         const { data, error } = await supabase.functions.invoke("tts-speak", {
           body: { text },
         });

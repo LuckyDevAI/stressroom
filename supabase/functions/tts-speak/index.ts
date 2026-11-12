@@ -1,4 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const DAILY_TTS_LIMIT = 30;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -22,6 +25,32 @@ serve(async (req) => {
     if (engine !== undefined && engine !== "fish" && engine !== "elevenlabs") {
       return new Response(JSON.stringify({ error: "engine must be fish or elevenlabs" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Premium voice: only active subscribers/admins, with a daily cap.
+    const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
+    });
+    const { data: u } = await sb.auth.getUser();
+    if (!u?.user) {
+      return new Response(JSON.stringify({ error: "login required" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const [{ data: plan }, { data: admin }] = await Promise.all([
+      sb.rpc("get_effective_plan", { _user_id: u.user.id }),
+      sb.rpc("is_admin"),
+    ]);
+    if (plan !== "lifetime" && admin !== true) {
+      return new Response(JSON.stringify({ error: "subscription required" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { data: allowed } = await sb.rpc("consume_ai_quota", { _kind: "tts", _limit: DAILY_TTS_LIMIT });
+    if (allowed !== true) {
+      return new Response(JSON.stringify({ error: "daily limit" }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
