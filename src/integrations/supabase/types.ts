@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_daily_usage: {
+        Row: {
+          count: number
+          day: string
+          kind: string
+          user_id: string
+        }
+        Insert: {
+          count?: number
+          day?: string
+          kind: string
+          user_id: string
+        }
+        Update: {
+          count?: number
+          day?: string
+          kind?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       app_events: {
         Row: {
           country: string | null
@@ -388,6 +409,10 @@ export type Database = {
           _user_id: string
         }
         Returns: undefined
+      }
+      consume_ai_quota: {
+        Args: { _kind: string; _limit: number }
+        Returns: boolean
       }
       get_effective_plan: {
         Args: { _user_id: string }
