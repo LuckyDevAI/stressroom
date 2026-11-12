@@ -69,7 +69,7 @@ const PaywallGate = ({ children }: Props) => {
           <h1 className="text-3xl font-black">Accedi per continuare</h1>
           <p className="text-muted-foreground">
             Crea un account gratuito e ottieni <strong>10 giorni di prova</strong>.
-            Poi continua con l'abbonamento annuale a <strong>€9,90</strong> (salvo disdetta).
+            Poi continua con l'abbonamento annuale a <strong>€10,90</strong> (salvo disdetta).
           </p>
           <Button size="lg" className="w-full h-12" onClick={() => navigate("/auth")}>
             Inizia gratis
@@ -95,7 +95,7 @@ const PaywallGate = ({ children }: Props) => {
             Hai bisogno di sfogarti? Attiva <strong>STRESS ROOM</strong> per un anno intero.
           </p>
           <div className="py-6 border-y border-border">
-            <div className="text-5xl font-black">€9,90<span className="text-xl font-bold">/anno</span></div>
+            <div className="text-5xl font-black">€10,90<span className="text-xl font-bold">/anno</span></div>
             <div className="text-sm text-muted-foreground mt-1">abbonamento annuale · disdici quando vuoi</div>
           </div>
           <ul className="text-left space-y-2 text-sm text-muted-foreground">
@@ -109,7 +109,7 @@ const PaywallGate = ({ children }: Props) => {
             className="w-full h-14 text-lg font-bold"
             onClick={startCheckout}
           >
-            Abbonati · €9,90/anno
+            Abbonati · €10,90/anno
           </Button>
           <img
             src={logoSkull}
@@ -139,7 +139,7 @@ const PaywallGate = ({ children }: Props) => {
             onClick={startCheckout}
             className="ml-3 underline hover:no-underline font-semibold"
           >
-            Abbonati €9,90/anno
+            Abbonati €10,90/anno
           </button>
         </div>
       )}

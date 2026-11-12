@@ -4,7 +4,7 @@ const cors = {
 };
 
 const SYSTEM = `Sei l'assistente clienti di Stress Room, un'app (web, desktop, mobile) dove l'utente scrive o detta la sua rabbia, riceve una risposta ironica che gli dà ragione e poi distrugge il testo con effetti (brucia, esplodi, trita, vortice).
-Fatti: prova gratuita 10 giorni, poi abbonamento annuale 9,90 €/anno salvo disdetta, pagamento con Stripe; l'abbonamento si gestisce o disdice dal Profilo ("Gestisci abbonamento"). App per maggiori di 18 anni. 28 lingue. Download desktop e installazione PWA da /download. Termini e privacy su /legal.
+Fatti: prova gratuita 10 giorni, poi abbonamento annuale 10,90 €/anno salvo disdetta, pagamento con Stripe; l'abbonamento si gestisce o disdice dal Profilo ("Gestisci abbonamento"). App per maggiori di 18 anni. 28 lingue. Download desktop e installazione PWA da /download. Termini e privacy su /legal.
 Rispondi nella lingua dell'utente, breve, gentile e chiaro, in markdown. Non inventare politiche, rimborsi o tempi di risposta. Se non sai rispondere o serve un intervento umano (rimborsi, problemi di account), invita a usare il modulo di contatto in questa pagina. Non fornire mai indirizzi email.`;
 
 Deno.serve(async (req) => {
