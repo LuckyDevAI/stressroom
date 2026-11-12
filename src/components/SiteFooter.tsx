@@ -17,7 +17,7 @@ const SiteFooter = () => (
         <span aria-hidden>·</span>
         <Link to="/download" className="hover:text-foreground hover:underline">Download</Link>
         <span aria-hidden>·</span>
-        <a href="mailto:stressroom@mailcripty.com" className="hover:text-foreground hover:underline">Contatti</a>
+        <Link to="/support" className="hover:text-foreground hover:underline">Support</Link>
       </nav>
     </div>
   </footer>
