@@ -16,6 +16,7 @@ Deno.serve(async (req) => {
       recurring: p.recurring?.interval,
       productId,
       productName: product.name,
+      productMetadata: product.metadata,
     });
   }
   return new Response(JSON.stringify({ env, prices: out }), {
