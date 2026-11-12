@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 type SectionId = "terms" | "refund" | "privacy" | "eula" | "content-rating";
@@ -43,6 +44,8 @@ const Legal = () => {
   }, [current]);
 
   return (
+    <>
+    <SiteHeader />
     <main className="min-h-screen bg-background px-4 py-8">
       <div className="mx-auto max-w-3xl space-y-8">
         <div className="flex items-center justify-between gap-3">

@@ -1,4 +1,5 @@
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import AccountButton from "@/components/AccountButton";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Flame, Zap, Scissors, Wind, Mic, Volume2, Check, ShieldCheck, Download } from "lucide-react";
@@ -47,7 +48,7 @@ const Landing = () => {
           <Button asChild variant="ghost" size="sm"><Link to="/download"><Download className="mr-2 h-4 w-4" />Download</Link></Button>
           <LanguageSwitcher />
           <Button asChild variant="ghost" size="sm"><a href="#pricing">Prezzi</a></Button>
-          <Button asChild size="sm"><Link to="/auth">Accedi</Link></Button>
+          <AccountButton />
         </div>
       </header>
 
