@@ -20,7 +20,7 @@ export const SERVICE_CONFIG: Record<
   roast: {
     label: "Roast (AI)",
     provider: "OpenRouter",
-    model: "cognitivecomputations/dolphin3.0-r1-mistral-24b",
+    model: "cognitivecomputations/dolphin-mistral-24b-venice-edition",
     note: "Edge function roast-validate · filtro anti-violenza server-side",
   },
   tts_web: {

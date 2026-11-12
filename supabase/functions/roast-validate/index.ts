@@ -133,7 +133,7 @@ serve(async (req) => {
         "X-Title": "ScreamRoom",
       },
       body: JSON.stringify({
-        model: "cognitivecomputations/dolphin3.0-r1-mistral-24b",
+        model: "cognitivecomputations/dolphin-mistral-24b-venice-edition",
         messages: [
           { role: "system", content: SYSTEM_PROMPT(langName) },
           { role: "user", content: truncated },
