@@ -6,8 +6,8 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// Brian — aggressive deep male, multilingual v2 handles all 28 languages
-const DEFAULT_VOICE_ID = "nPczCjzI2devNBz1zQrb";
+// Callum — deep gravelly angry male, multilingual v2 handles all 30 languages
+const DEFAULT_VOICE_ID = "N2lVS1w4EtoT3dr4eOWO";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -57,11 +57,11 @@ serve(async (req) => {
           text: text.slice(0, 600),
           model_id: "eleven_multilingual_v2",
           voice_settings: {
-            stability: 0.35,
+            stability: 0.28,
             similarity_boost: 0.85,
-            style: 0.65,
+            style: 0.8,
             use_speaker_boost: true,
-            speed: 1.05,
+            speed: 0.98,
           },
         }),
       }
