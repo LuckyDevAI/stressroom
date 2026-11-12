@@ -2,6 +2,9 @@ import { ReactNode, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ShieldAlert, HeartPulse, Phone } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { supabase } from "@/integrations/supabase/client";
 
 const STORAGE_KEY = "sr_consent_v1";
 
@@ -23,8 +26,12 @@ const AgeDisclaimerGate = ({ children }: { children: ReactNode }) => {
   const [age18, setAge18] = useState(false);
   const [notTherapy, setNotTherapy] = useState(false);
   const [eula, setEula] = useState(false);
+  const { user } = useAuth();
+  const { isAdmin, loading: adminLoading } = useIsAdmin();
+  const cloudConsent = Boolean((user?.user_metadata as any)?.age_consent);
 
   useEffect(() => {
+    if (cloudConsent) { setAccepted(true); return; }
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { setAccepted(false); return; }
@@ -33,9 +40,17 @@ const AgeDisclaimerGate = ({ children }: { children: ReactNode }) => {
     } catch {
       setAccepted(false);
     }
-  }, []);
+  }, [cloudConsent]);
 
-  if (accepted === null) return null;
+  // Local consent exists but account doesn't have it yet: sync to account
+  useEffect(() => {
+    if (accepted && user && !cloudConsent) {
+      supabase.auth.updateUser({ data: { age_consent: true, age_consent_at: new Date().toISOString() } }).catch(() => {});
+    }
+  }, [accepted, user, cloudConsent]);
+
+  if (cloudConsent || isAdmin) return <>{children}</>;
+  if (accepted === null || adminLoading) return null;
   if (accepted) return <>{children}</>;
 
   const allChecked = age18 && notTherapy && eula;
