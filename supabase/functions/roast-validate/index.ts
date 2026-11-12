@@ -133,12 +133,14 @@ serve(async (req) => {
         "X-Title": "ScreamRoom",
       },
       body: JSON.stringify({
-        model: "qwen/qwen3.6-35b-a3b",
+        model: "cognitivecomputations/dolphin3.0-r1-mistral-24b",
         messages: [
           { role: "system", content: SYSTEM_PROMPT(langName) },
           { role: "user", content: truncated },
         ],
-        max_tokens: 120,
+        // R1 models spend tokens on <think> reasoning before the answer,
+        // so we need a higher budget than a plain chat model.
+        max_tokens: 600,
         temperature: 1.0,
       }),
     });
