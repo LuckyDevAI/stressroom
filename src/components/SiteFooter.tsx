@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const SiteFooter = () => (
   <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/95 pt-4 pb-3 backdrop-blur">
     <div className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 text-[11px] text-muted-foreground sm:flex-row sm:justify-between sm:text-xs">
-      <p>© 2026 Stress Room. All rights reserved.</p>
+      <p>© 2026-2030 Stress Room. All rights reserved.</p>
       <nav className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
         <Link to="/legal#terms" className="hover:text-foreground hover:underline">Termini</Link>
         <span aria-hidden>·</span>

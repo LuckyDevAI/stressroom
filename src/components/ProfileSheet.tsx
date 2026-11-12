@@ -148,7 +148,7 @@ const ProfileSheet = ({ open, onClose, lang }: Props) => {
         </div>
 
         <div className="mt-auto pt-8 text-center text-[11px] text-muted-foreground/70">
-          © 2026 Stress Room
+          © 2026-2030 Stress Room
         </div>
       </SheetContent>
 
