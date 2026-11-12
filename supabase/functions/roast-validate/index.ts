@@ -164,8 +164,15 @@ serve(async (req) => {
     }
 
     const data = await response.json();
-    const roast: string =
-      data?.choices?.[0]?.message?.content?.toString().trim() ?? "";
+    const raw: string =
+      data?.choices?.[0]?.message?.content?.toString() ?? "";
+
+    // Dolphin R1 wraps its reasoning in <think>...</think> — strip it
+    // (plus any stray closing tag) so only the roast reaches the user.
+    const roast = raw
+      .replace(/<think>[\s\S]*?<\/think>/gi, "")
+      .replace(/<\/?think>/gi, "")
+      .trim();
 
     return new Response(JSON.stringify({ roast: roast.toUpperCase() }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
