@@ -1,4 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const DAILY_ROAST_LIMIT = 30;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -117,6 +120,18 @@ serve(async (req) => {
     if (detectsRealHarm(text)) {
       const soft = softRoast(lang);
       return new Response(JSON.stringify({ roast: soft, softened: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Daily per-user cap keeps AI spend bounded (admins unlimited).
+    const auth = req.headers.get("Authorization") ?? "";
+    const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: auth } },
+    });
+    const { data: allowed } = await sb.rpc("consume_ai_quota", { _kind: "roast", _limit: DAILY_ROAST_LIMIT });
+    if (allowed !== true) {
+      return new Response(JSON.stringify({ roast: null, limited: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

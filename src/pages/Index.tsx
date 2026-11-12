@@ -11,6 +11,8 @@ import IntensitySlider from "@/components/IntensitySlider";
 import { LANGUAGES, LangCode, getTranslation, getIntensityLabel, getIntensityHint, resolveInitialLang } from "@/lib/i18n";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { useTTS } from "@/hooks/useTTS";
+import { usePlan } from "@/hooks/usePlan";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 import MicLevelMeter from "@/components/MicLevelMeter";
 import { supabase } from "@/integrations/supabase/client";
 import { logServiceStatus } from "@/lib/serviceStatus";
@@ -51,6 +53,11 @@ const Index = () => {
   const [profileOpen, setProfileOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const tts = useTTS();
+  const plan = usePlan();
+  const { isAdmin } = useIsAdmin();
+  const canHd = plan.status === "lifetime" || !!isAdmin;
+  const [hdVoice, setHdVoice] = useState(() => localStorage.getItem("sr_tts_hd") === "1");
+  useEffect(() => { localStorage.setItem("sr_tts_hd", hdVoice ? "1" : "0"); }, [hdVoice]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const t = useMemo(() => getTranslation(lang), [lang]);
@@ -97,7 +104,7 @@ const Index = () => {
     setTimeout(() => setShake(false), base);
   };
 
-  const playTTS = (roastText: string) => tts.speak(roastText, lang);
+  const playTTS = (roastText: string) => tts.speak(roastText, lang, canHd && hdVoice);
 
   const handleHome = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const handleChat = () => {
@@ -326,6 +333,16 @@ const Index = () => {
                         {ttsEnabled ? <Volume2 className="h-6 w-6 transition-transform group-active:scale-90" /> : <VolumeX className="h-6 w-6" />}
                       </button>
                       <span className={`font-display text-[11px] font-bold uppercase tracking-widest ${ttsEnabled ? "text-primary" : "text-muted-foreground"}`}>TTS</span>
+                      {canHd && (
+                        <button
+                          type="button"
+                          onClick={() => setHdVoice((v) => !v)}
+                          title="Voce realistica (abbonati)"
+                          className={`rounded-full border px-2 text-[10px] font-bold uppercase tracking-widest transition-colors ${hdVoice ? "border-primary bg-primary/20 text-primary" : "border-border text-muted-foreground"}`}
+                        >
+                          HD {hdVoice ? "ON" : "OFF"}
+                        </button>
+                      )}
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <button
