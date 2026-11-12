@@ -3,7 +3,7 @@ import { useRef, useState, useEffect, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { z } from "zod";
-import { ArrowLeft, Send, Loader2, Bot, Mail } from "lucide-react";
+import { ArrowLeft, Send, Loader2, Bot, Mail, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";

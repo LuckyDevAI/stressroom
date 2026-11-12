@@ -1,7 +1,7 @@
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowDownToLine, Apple, Monitor, Smartphone, Globe, Check } from "lucide-react";
+import { ArrowLeft, ArrowDownToLine, Apple, Monitor, Smartphone, Globe, Check, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import SiteFooter from "@/components/SiteFooter";
