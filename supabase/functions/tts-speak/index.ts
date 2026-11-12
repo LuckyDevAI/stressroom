@@ -6,22 +6,27 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// Callum — deep gravelly angry male, multilingual v2 handles all 30 languages
-const DEFAULT_VOICE_ID = "N2lVS1w4EtoT3dr4eOWO";
+// Adam — deep, dark, stable male; multilingual v2 handles all 30 languages
+const DEFAULT_VOICE_ID = "pNInz6obpgDQGcFmaJgB";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const { text, voiceId } = await req.json();
+    const { text, voiceId, engine } = await req.json();
     if (!text || typeof text !== "string") {
       return new Response(JSON.stringify({ error: "text required" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    if (engine !== undefined && engine !== "fish" && engine !== "elevenlabs") {
+      return new Response(JSON.stringify({ error: "engine must be fish or elevenlabs" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const FISH = Deno.env.get("FISH_AUDIO_API_KEY");
-    if (FISH) {
+    if (FISH && engine !== "elevenlabs") {
       const body: Record<string, unknown> = { text: text.slice(0, 600), format: "mp3", mp3_bitrate: 128, latency: "balanced" };
       const ref = Deno.env.get("FISH_AUDIO_VOICE_ID");
       if (ref) body.reference_id = ref;
@@ -57,11 +62,11 @@ serve(async (req) => {
           text: text.slice(0, 600),
           model_id: "eleven_multilingual_v2",
           voice_settings: {
-            stability: 0.28,
+            stability: 0.38,
             similarity_boost: 0.85,
-            style: 0.8,
+            style: 0.7,
             use_speaker_boost: true,
-            speed: 0.98,
+            speed: 0.95,
           },
         }),
       }
