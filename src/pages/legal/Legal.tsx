@@ -106,6 +106,7 @@ const Legal = () => {
       </div>
       <SiteFooter />
     </main>
+    </>
   );
 };
 
