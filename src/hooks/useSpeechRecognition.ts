@@ -33,6 +33,7 @@ export function useSpeechRecognition({ language, onFinalText }: UseSTTOptions) {
 
   const recognitionRef = useRef<any>(null);
   const manualStopRef = useRef(false);
+  const retryRef = useRef(0);
   const onFinalRef = useRef(onFinalText);
   onFinalRef.current = onFinalText;
 
@@ -61,26 +62,41 @@ export function useSpeechRecognition({ language, onFinalText }: UseSTTOptions) {
       setInterim(interimText.toUpperCase());
     };
     rec.onstart = () => { setStatus("listening"); setError(null); };
+    rec.onresult = ((orig) => (e: any) => { retryRef.current = 0; orig(e); })(rec.onresult);
     rec.onspeechend = () => { logServiceStatus("stt", true); };
     rec.onaudioend = () => setStatus("processing");
     rec.onend = () => {
       if (!manualStopRef.current) {
-        try { rec.start(); return; } catch {}
+        const delay = retryRef.current > 0 ? 600 * retryRef.current : 0;
+        setTimeout(() => {
+          if (manualStopRef.current) { setStatus("idle"); return; }
+          try { rec.start(); } catch { setStatus("idle"); }
+        }, delay);
+        return;
       }
       setStatus("idle");
       setInterim("");
     };
     rec.onerror = (event: any) => {
+      if (event.error === "no-speech" || event.error === "aborted") return;
+      if (event.error === "network" && retryRef.current < 3 && !manualStopRef.current) {
+        retryRef.current += 1;
+        setStatus("processing");
+        return; // onend will retry with backoff
+      }
       const msg =
         event.error === "no-speech" ? "Nessun parlato rilevato." :
         event.error === "audio-capture" ? "Microfono non accessibile." :
         event.error === "not-allowed" ? "Permesso microfono negato." :
-        event.error === "network" ? "Errore di rete." :
+        event.error === "network"
+          ? (/Electron|Brave/i.test(navigator.userAgent) || (navigator as any).brave
+              ? "Riconoscimento vocale non disponibile in questo browser. Usa Chrome, Edge o Safari."
+              : "Servizio vocale non raggiungibile. Controlla internet, VPN o blocchi e riprova.") :
         `Errore: ${event.error}`;
       setError(msg);
       setStatus("error");
       if (event.error !== "no-speech") logServiceStatus("stt", false, msg);
-      if (["not-allowed", "service-not-allowed", "audio-capture"].includes(event.error)) {
+      if (["network", "not-allowed", "service-not-allowed", "audio-capture"].includes(event.error)) {
         manualStopRef.current = true;
       }
     };
@@ -91,12 +107,21 @@ export function useSpeechRecognition({ language, onFinalText }: UseSTTOptions) {
     };
   }, [language, isSupported]);
 
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
     const rec = recognitionRef.current;
     if (!rec) return;
-    manualStopRef.current = false;
     setError(null);
     setInterim("");
+    try {
+      const s = await navigator.mediaDevices?.getUserMedia({ audio: true });
+      s?.getTracks().forEach((t) => t.stop());
+    } catch {
+      setError("Permesso microfono negato.");
+      setStatus("error");
+      return;
+    }
+    manualStopRef.current = false;
+    retryRef.current = 0;
     try { rec.start(); } catch {}
   }, []);
 
