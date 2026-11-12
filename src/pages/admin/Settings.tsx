@@ -32,7 +32,7 @@ const Settings = () => {
 
       <Card className="p-6">
         <h3 className="font-bold mb-2">Prezzo abbonamento</h3>
-        <div className="text-3xl font-black">€9,91 <span className="text-sm font-normal text-muted-foreground">/ anno · rinnovo automatico</span></div>
+        <div className="text-3xl font-black">€9,90 <span className="text-sm font-normal text-muted-foreground">/ anno · rinnovo automatico</span></div>
         <p className="text-sm text-muted-foreground mt-2">
           Prodotto: <code>stressroom_pro</code> · Prezzo: <code>stressroom_pro_yearly</code>. Per cambiare l'importo, chiedi in chat.
         </p>

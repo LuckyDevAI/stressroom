@@ -169,7 +169,7 @@ const TermsContent = () => (
       calcolo e riscossione delle imposte, ricevute e prevenzione frodi per nostro conto.
     </p>
     <p>
-      L'abbonamento costa <strong>€9,91 all'anno</strong> e si rinnova automaticamente salvo
+      L'abbonamento costa <strong>€9,90 all'anno</strong> e si rinnova automaticamente salvo
       disdetta prima della scadenza. Puoi annullarlo in qualsiasi momento dal portale di
       fatturazione o scrivendo al supporto. Gli acquisti effettuati tramite App Store o
       Google Play seguono invece le policy della rispettiva piattaforma di distribuzione.

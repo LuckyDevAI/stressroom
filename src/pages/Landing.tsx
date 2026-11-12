@@ -32,7 +32,7 @@ const Landing = () => {
   useEffect(() => {
     document.title = "Stress Room — Sfogati e distruggi la tua rabbia";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Stress Room: scrivi o detta la tua rabbia, scegli come distruggerla e guardala sparire. 10 giorni di prova, poi €9,91 all'anno.");
+    if (meta) meta.setAttribute("content", "Stress Room: scrivi o detta la tua rabbia, scegli come distruggerla e guardala sparire. 10 giorni di prova, poi €9,90 all'anno.");
   }, []);
 
   return (
@@ -128,7 +128,7 @@ const Landing = () => {
             <article className="rounded-2xl border border-border bg-card p-6">
               <h3 className="font-display text-lg font-bold">Prova gratuita</h3>
               <div className="mt-3 font-display text-4xl font-black">€0</div>
-              <p className="mt-1 text-sm text-muted-foreground">10 giorni, nessuna carta richiesta</p>
+              <p className="mt-1 text-sm text-muted-foreground">Inizia il tuo abbonamento con 10 giorni gratuiti. Poi 9,90 all'anno (salvo disdetta)</p>
               <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
                 {["Accesso completo per 10 giorni", "Tutte e quattro le modalità di distruzione", "Dettatura vocale e risposta parlata"].map((f) => (
                   <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{f}</li>
@@ -143,7 +143,7 @@ const Landing = () => {
                 <img src={iconFist} alt="" aria-hidden className="h-10 w-10 rounded-lg" />
               </div>
               <div className="mt-3 font-display text-4xl font-black">
-                €9,91<span className="text-lg font-bold">/anno</span>
+                €9,90<span className="text-lg font-bold">/anno</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">meno di 1 € al mese · rinnovo annuale · disdici quando vuoi</p>
               <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
@@ -158,7 +158,7 @@ const Landing = () => {
                   <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{f}</li>
                 ))}
               </ul>
-              <Button asChild className="mt-6 h-12 w-full text-base font-bold"><Link to="/auth">Inizia · poi €9,91/anno</Link></Button>
+              <Button asChild className="mt-6 h-12 w-full text-base font-bold"><Link to="/auth">Inizia · poi €9,90/anno</Link></Button>
               <p className="mt-3 text-xs text-muted-foreground">
                 Prezzi in euro, tasse incluse dove applicabile. I pagamenti sono elaborati in modo sicuro
                 da Stripe. Garanzia di rimborso di 30 giorni — vedi la{" "}
