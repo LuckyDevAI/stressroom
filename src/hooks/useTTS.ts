@@ -15,7 +15,7 @@ const BCP47: Record<LangCode, string> = {
   id: "id-ID", de: "de-DE", ja: "ja-JP", sw: "sw-KE", mr: "mr-IN",
   te: "te-IN", tr: "tr-TR", ta: "ta-IN", yue: "zh-HK", vi: "vi-VN",
   ko: "ko-KR", it: "it-IT", tl: "fil-PH", pl: "pl-PL", uk: "uk-UA",
-  ms: "ms-MY", fa: "fa-IR", th: "th-TH",
+  ms: "ms-MY", fa: "fa-IR", th: "th-TH", nl: "nl-NL", ro: "ro-RO",
 };
 
 /**

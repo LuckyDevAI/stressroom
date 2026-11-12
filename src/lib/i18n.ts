@@ -1,7 +1,7 @@
 export type LangCode =
   | "en" | "zh" | "hi" | "es" | "fr" | "ar" | "bn" | "ru" | "pt" | "ur"
   | "id" | "de" | "ja" | "sw" | "mr" | "te" | "tr" | "ta" | "yue" | "vi"
-  | "ko" | "it" | "tl" | "pl" | "uk" | "ms" | "fa" | "th";
+  | "ko" | "it" | "tl" | "pl" | "uk" | "ms" | "fa" | "th" | "nl" | "ro";
 
 export interface Language {
   code: LangCode;
@@ -11,7 +11,7 @@ export interface Language {
   rtl?: boolean;
 }
 
-// 28 most spoken languages (total speakers, native + L2)
+// 30 most spoken languages (total speakers, native + L2)
 export const LANGUAGES: Language[] = [
   { code: "en",  name: "English",            native: "English",        flag: "🇬🇧" },
   { code: "zh",  name: "Mandarin Chinese",   native: "中文",            flag: "🇨🇳" },
@@ -41,6 +41,8 @@ export const LANGUAGES: Language[] = [
   { code: "ms",  name: "Malay",              native: "Bahasa Melayu",  flag: "🇲🇾" },
   { code: "fa",  name: "Persian",            native: "فارسی",           flag: "🇮🇷", rtl: true },
   { code: "th",  name: "Thai",               native: "ไทย",             flag: "🇹🇭" },
+  { code: "nl",  name: "Dutch",              native: "Nederlands",     flag: "🇳🇱" },
+  { code: "ro",  name: "Romanian",           native: "Română",         flag: "🇷🇴" },
 ];
 
 export interface Translation {
@@ -605,6 +607,44 @@ const T: Record<LangCode, Translation> = {
     footer: "สร้างเพื่อวันที่แย่ที่สุด ห้องระบายเครียด · 100% ในเครื่อง · 0% ตัดสิน",
     language: "ภาษา",
   },
+  nl: {
+    tagline: "STRESS ROOM", brandSub: "Geen filter. Geen geheugen. Geen genade.", obliterated: "vernietigd", liveBadge: "Live uitlaatklep",
+    heroLine1: "Gooi", heroAll: "al", heroLine2: "je woede eruit", heroLine3: "tegen wie je maar wilt.",
+    heroSub: "Schrijf de woede, het gefrustreer,\nwat je niet kunt zeggen.\nKies hoe je het vernietigt.\nZie het voorgoed verdwijnen.",
+    ventLabel: "De Uitbarsting",
+    prompts: ["Wat vreet er nu aan je?","Wie wil je eens flink de waarheid zeggen?","Wat probeerde je vandaag af te pakken?","Spuug uit wat je niet hardop durft te zeggen.","Wat is de luidste gedachte in je hoofd?"],
+    placeholder: "GA. ALLES IN HOOFDLETTERS ALS HET MOET. NIEMAND LEEST HET.",
+    charCount: (n) => `${n} tekens pure eerlijkheid`, noSave: "Er wordt niets bewaard. Nooit.",
+    chooseWeapon: "Kies je wapen",
+    methods: { burn: ["VERBRAND","Steek de woorden in brand"], explode: ["LAAT ONTPLOFFEN","Elke letter tot ontploffing"], shred: ["VERSNIPPER","In dunne reepjes"], vortex: ["DE LEEGTE IN","Opgezogen in de afgrond"] },
+    cta: "💥 VERNIETIG ALLES 💥",
+    steps: [
+      { n: "01", t: "Schrijf het rauw", d: "Wat in je borst brandt. Spelling? Boeit niet." },
+      { n: "02", t: "Kies de chaos", d: "Verbrand, laat ontploffen, versnipper of de leegte in." },
+      { n: "03", t: "Zie het sterven", d: "Weg. Voorgoed. Geen spoor." },
+    ],
+    footer: "Gemaakt voor de slechtste dagen. Stress Room · 100% lokaal · 0% oordeel",
+    language: "Taal",
+  },
+  ro: {
+    tagline: "STRESS ROOM", brandSub: "Fără filtru. Fără memorie. Fără milă.", obliterated: "distruse", liveBadge: "Supapă de defulare live",
+    heroLine1: "Scoate", heroAll: "toată", heroLine2: "furia și descarcă-te", heroLine3: "pe cine vrei tu.",
+    heroSub: "Scrie furia, defularea,\nce nu poți spune.\nAlege cum să o distrugi.\nPrivește-o dispărând pentru totdeauna.",
+    ventLabel: "Defularea",
+    prompts: ["Ce te roade acum?","Cui vrei să-i spui verde în față?","Ce a încercat să-ți ia azi?","Scoate ce nu îndrăznești să spui cu voce tare.","Care e cel mai puternic gând din capul tău?"],
+    placeholder: "HAI. TOT CU MAJUSCULE DACĂ TREBUIE. NIMENI NU CITEȘTE.",
+    charCount: (n) => `${n} caractere de sinceritate pură`, noSave: "Nu se salvează nimic. Niciodată.",
+    chooseWeapon: "Alege-ți arma",
+    methods: { burn: ["ARDE","Dă foc cuvintelor"], explode: ["FĂ-L SĂ EXPLODEZE","Detonează fiecare literă"], shred: ["TOCĂ","În fâșii subțiri"], vortex: ["ÎN NEANT","Absorbit în abis"] },
+    cta: "💥 ANIHILEAZĂ TOT 💥",
+    steps: [
+      { n: "01", t: "Scrie crud", d: "Ce îți arde pieptul. Ortografie? Cui îi pasă." },
+      { n: "02", t: "Alege haosul", d: "Arde, explodează, tocă sau trimite în neant." },
+      { n: "03", t: "Privește-l murind", d: "Dispărut. Pentru totdeauna. Fără urmă." },
+    ],
+    footer: "Făcut pentru zilele cele mai grele. Stress Room · 100% local · 0% judecată",
+    language: "Limbă",
+  },
 };
 
 export const getTranslation = (code: LangCode): Translation => T[code] ?? T.en;
@@ -617,7 +657,7 @@ const INTENSITY_LABEL: Partial<Record<LangCode, string>> = {
   vi: "Cường độ", ko: "강도", ja: "強度", zh: "强度", yue: "強度",
   ar: "الشدة", fa: "شدت", ur: "شدت",
   hi: "तीव्रता", bn: "তীব্রতা", mr: "तीव्रता", te: "తీవ్రత", ta: "தீவிரம்",
-  th: "ความเข้ม", sw: "Ukali",
+  th: "ความเข้ม", sw: "Ukali", nl: "Intensiteit", ro: "Intensitate",
 };
 
 const INTENSITY_HINTS: Partial<Record<LangCode, [string, string]>> = {
@@ -648,6 +688,8 @@ const INTENSITY_HINTS: Partial<Record<LangCode, [string, string]>> = {
   te: ["గుసగుస", "నాశనం"],
   ta: ["கிசுகிசு", "அழிவு"],
   th: ["กระซิบ", "ทำลายล้าง"],
+  nl: ["fluistering", "vernietiging"],
+  ro: ["șoaptă", "anihilare"],
   sw: ["nong'ono", "maangamizi"],
 };
 
@@ -701,6 +743,8 @@ const PROFILE_TEXT: Partial<Record<LangCode, ProfileText>> = {
   ta: { title: "சுயவரவரம்", trial: "இலவச சோதனை", active: "சந்தா செயலில்", expired: "சோதனை முகிந்தது", days: "னாட்கள் மீதம்", manage: "சந்தாவை நிர்வகி", subscribe: "சந்தா · €9.90/ஆண்டு", signOut: "வெளியேறு", admin: "நிர்வாக பகுதி", close: "மூடு", portalError: "போர்டல் திரக்க முடியவில்லை" },
   th: { title: "โปรไฟล์", trial: "ทดลองใช้ฟรี", active: "สมาชิกอยู่", expired: "หมดช่วงทดลอง", days: "วันเหลือ", manage: "จัดการสมาชิก", subscribe: "สมัคร · €9.90/ปี", signOut: "ออกจากระบบ", admin: "พื้ททีผู้ดู้แล", close: "ปิด", portalError: "เปิดพอร์ทัลไมได" },
   sw: { title: "Wasifu", trial: "Jaribio la bure", active: "Usajili hai", expired: "Jaribio limeisha", days: "siku zimebaki", manage: "Simamia usajili", subscribe: "Jisajili · €9.90/mwaka", signOut: "Toka", admin: "Eneo la msimamizi", close: "Funga", portalError: "Haikuweza kufungua lango" },
+  nl: { title: "Profiel", trial: "Gratis proefperiode", active: "Abonnement actief", expired: "Proefperiode voorbij", days: "dagen over", manage: "Abonnement beheren", subscribe: "Abonneren · € 9,90/jaar", signOut: "Uitloggen", admin: "Beheer", close: "Sluiten", portalError: "Portaal kan niet worden geopend" },
+  ro: { title: "Profil", trial: "Probă gratuită", active: "Abonament activ", expired: "Proba s-a încheiat", days: "zile rămase", manage: "Gestionează abonamentul", subscribe: "Abonează-te · 9,90 €/an", signOut: "Deconectare", admin: "Zonă admin", close: "Închide", portalError: "Portalul nu poate fi deschis" },
 };
 
 export const getProfileText = (code: LangCode): ProfileText =>
