@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Flame, Zap, Scissors, Wind, Sparkles, Mic, MicOff, Volume2, VolumeX, Download } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import iconSkull from "@/assets/icon-angry-1.png";
@@ -19,6 +19,7 @@ import ReportButton from "@/components/ReportButton";
 import MobileFooter from "@/components/MobileFooter";
 import QuickActionPill from "@/components/QuickActionPill";
 import ProfileSheet from "@/components/ProfileSheet";
+import AccountButton from "@/components/AccountButton";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -105,6 +106,10 @@ const Index = () => {
     toast.info(t.heroLine3, { position: "top-center" });
   };
   const handleProfile = () => setProfileOpen(true);
+  const routerLocation = useLocation();
+  useEffect(() => {
+    if ((routerLocation.state as { openProfile?: boolean } | null)?.openProfile) setProfileOpen(true);
+  }, [routerLocation.state]);
   const handleShare = async () => {
     const shareData = {
       title: t.tagline,
@@ -242,6 +247,7 @@ const Index = () => {
             </div>
             <SafeModeBadge />
             <ReportButton />
+            <AccountButton onOpen={handleProfile} />
           </div>
         </header>
 

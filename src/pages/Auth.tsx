@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SiteHeader from "@/components/SiteHeader";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
@@ -58,6 +59,7 @@ const Auth = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <SiteHeader />
       <main className="flex flex-1 items-center justify-center px-4">
         <div className="w-full max-w-md space-y-8 py-8">
           <header className="text-center space-y-2">
