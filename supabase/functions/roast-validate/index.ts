@@ -16,7 +16,7 @@ const LANG_NAMES: Record<string, string> = {
   id: "Indonesian", de: "German", ja: "Japanese", sw: "Swahili", mr: "Marathi",
   te: "Telugu", tr: "Turkish", ta: "Tamil", yue: "Cantonese", vi: "Vietnamese",
   ko: "Korean", it: "Italian", tl: "Tagalog", pl: "Polish", uk: "Ukrainian",
-  ms: "Malay", fa: "Persian", th: "Thai",
+  ms: "Malay", fa: "Persian", th: "Thai", nl: "Dutch", ro: "Romanian",
 };
 
 const IT_PROMPT = `Sei STRESS ROOM: l'amico più stronzo e fedele dell'utente. Il tuo unico compito è dargli ragione al 100% e demolire chi lo ha fatto arrabbiare.
@@ -117,6 +117,7 @@ function softRoast(lang: string): string {
     tr: "ÖFKEYI ANLIYORUM AMA GERÇEK TEHDİT YOK — NE YAPTIĞINI ANLAT, KELIMELERLE PARÇALAYALIM.",
     pl: "ROZUMIEM WŚCIEKŁOŚĆ, ALE BEZ PRAWDZIWYCH GRÓŹB — POWIEDZ CO ZROBIŁ I ROZNIESIEMY GO SŁOWAMI.",
     nl: "IK SNAP DE WOEDE, MAAR GEEN ECHTE BEDREIGINGEN — VERTEL WAT HIJ DEED EN WE SLOPEN HEM MET WOORDEN.",
+    ro: "ÎNȚELEG FURIA, DAR FĂRĂ AMENINȚĂRI REALE — SPUNE-MI CE A FĂCUT ȘI ÎL DEMOLĂM CU CUVINTE.",
   };
   return map[lang] ?? map.en;
 }
