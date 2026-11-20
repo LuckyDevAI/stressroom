@@ -22,6 +22,8 @@ import MobileFooter from "@/components/MobileFooter";
 import QuickActionPill from "@/components/QuickActionPill";
 import ProfileSheet from "@/components/ProfileSheet";
 import AccountButton from "@/components/AccountButton";
+import CrisisDialog from "@/components/CrisisDialog";
+import { detectCrisis } from "@/lib/crisis";
 
 type Method = "burn" | "explode" | "shred" | "vortex";
 
@@ -50,6 +52,7 @@ const Index = () => {
   const [ttsEnabled, setTtsEnabled] = useState(true);
   const [roast, setRoast] = useState<string | null>(null);
   const [roastLoading, setRoastLoading] = useState(false);
+  const [crisisOpen, setCrisisOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const tts = useTTS();
@@ -176,6 +179,7 @@ const Index = () => {
     if (!text.trim()) { triggerShake(); return; }
     const id = Date.now();
     const userText = text.trim();
+    if (detectCrisis(userText)) { setCrisisOpen(true); return; }
     setText("");
     triggerShake(true);
 
@@ -478,6 +482,7 @@ const Index = () => {
 
       {destroying && <DestructionOverlay vented={destroying} />}
       {roast && <RoastOverlay text={roast} ttsOn={ttsEnabled} />}
+      <CrisisDialog open={crisisOpen} onOpenChange={setCrisisOpen} />
     </div>
   );
 };

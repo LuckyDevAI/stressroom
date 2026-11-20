@@ -15,7 +15,7 @@ const SECTIONS: { id: SectionId; label: string; title: string }[] = [
   { id: "content-rating", label: "18+",              title: "Valutazione contenuti" },
 ];
 
-const UPDATED = "30 aprile 2026";
+const UPDATED = "20 novembre 2026";
 
 const Legal = () => {
   const location = useLocation();
@@ -229,8 +229,8 @@ const PrivacyContent = () => (
 
     <h3>2. Dati raccolti</h3>
     <ul>
-      <li><strong>Account</strong>: email e password cifrata.</li>
-      <li><strong>Contenuti utente</strong>: testi e trascrizioni vocali inseriti nell'app.</li>
+      <li><strong>Account</strong>: email e password protetta con hashing irreversibile (bcrypt), mai salvata in chiaro né visibile all'amministratore.</li>
+      <li><strong>Sfoghi (testo e voce)</strong>: <strong>non vengono mai salvati</strong>. Il testo resta solo in memoria temporanea, viene inviato al provider AI per generare la risposta e poi eliminato; nessun database, archivio o log degli sfoghi.</li>
       <li>
         <strong>Audio del microfono</strong>: elaborato in tempo reale per la trascrizione.
         Su mobile, quando possibile, l'elaborazione avviene <em>on-device</em>; nessun
@@ -251,7 +251,7 @@ const PrivacyContent = () => (
     <h3>4. Conservazione</h3>
     <ul>
       <li>Account: finché attivo + 30 giorni dopo la cancellazione.</li>
-      <li>Contenuti utente: massimo 90 giorni, poi anonimizzati o cancellati.</li>
+      <li>Sfoghi: nessuna conservazione (eliminati subito dopo la risposta).</li>
       <li>Log tecnici: 30 giorni.</li>
     </ul>
 
@@ -259,7 +259,7 @@ const PrivacyContent = () => (
     <p>Utilizziamo fornitori che agiscono come responsabili del trattamento:</p>
     <ul>
       <li>Backend e database (Lovable Cloud / Supabase — UE).</li>
-      <li>Provider TTS / AI per generare risposte vocali (extra-UE con clausole standard SCC).</li>
+      <li>AI: OpenRouter (modello Dolphin) per generare la risposta; voce: sintesi del dispositivo o, per gli abbonati con voce HD, provider TTS esterni (extra-UE con clausole contrattuali standard SCC).</li>
       <li>
         <strong>Pagamenti</strong>: Stripe, per l'elaborazione delle transazioni, la gestione
         degli abbonamenti, la conformità fiscale e la fatturazione.
@@ -303,7 +303,7 @@ const EulaContent = () => (
     <p>
       Il presente <strong>Contratto di Licenza con l'Utente Finale</strong> ("EULA") è
       stipulato tra te e <strong>Apprentice.Technology</strong> (Stress Room) e regola l'uso
-      dell'applicazione mobile e web. È conforme allo Standard EULA di Apple e ai
+      dell'applicazione web, PWA, desktop (Windows, macOS, Linux) e mobile. È conforme allo Standard EULA di Apple e ai
       requisiti UGC di Google Play. Installando o utilizzando l'app accetti questo EULA.
       Se non accetti, non utilizzare l'app.
     </p>
