@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import SiteFooter from "@/components/SiteFooter";
 import iconSkull from "@/assets/icon-angry-1.png";
+import { useAuth } from "@/hooks/useAuth";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -29,6 +30,7 @@ function SupportChat() {
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const { session, loading: authLoading } = useAuth();
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -45,8 +47,12 @@ function SupportChat() {
     try {
       const res = await fetch(CHAT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
-        body: JSON.stringify({ messages: history.slice(1) }),
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${session?.access_token ?? ""}`,
+        },
+        body: JSON.stringify({ messages: history.filter((m) => m.role === "user").map((m) => m.content) }),
       });
       if (!res.ok || !res.body) {
         const j = await res.json().catch(() => ({}));
@@ -97,12 +103,18 @@ function SupportChat() {
         ))}
         <div ref={endRef} />
       </div>
-      <form onSubmit={send} className="flex gap-2 border-t border-border p-3">
-        <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Scrivi la tua domanda…" maxLength={2000} aria-label="Messaggio" />
-        <Button type="submit" size="icon" disabled={busy || !input.trim()} aria-label="Invia">
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-        </Button>
-      </form>
+      {!authLoading && !session ? (
+        <div className="border-t border-border p-3 text-center text-sm text-muted-foreground">
+          <Link to="/auth" className="font-semibold text-primary underline">Accedi</Link> per usare l'assistente, oppure scrivici con il modulo di contatto.
+        </div>
+      ) : (
+        <form onSubmit={send} className="flex gap-2 border-t border-border p-3">
+          <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Scrivi la tua domanda…" maxLength={2000} aria-label="Messaggio" />
+          <Button type="submit" size="icon" disabled={busy || !input.trim()} aria-label="Invia">
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+          </Button>
+        </form>
+      )}
     </section>
   );
 }

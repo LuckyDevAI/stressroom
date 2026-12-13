@@ -1,6 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
+import { safeAppOrigin } from "../_shared/return-url.ts";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -29,7 +30,7 @@ async function createPortalSession(options: {
   const stripe = createStripeClient(options.environment);
   const portal = await stripe.billingPortal.sessions.create({
     customer: sub.stripe_customer_id as string,
-    ...(options.returnUrl && { return_url: options.returnUrl }),
+    return_url: safeAppOrigin(options.returnUrl),
   });
   return portal.url;
 }

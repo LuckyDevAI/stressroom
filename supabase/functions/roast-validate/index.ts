@@ -154,6 +154,23 @@ serve(async (req) => {
     const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
       global: { headers: { Authorization: auth } },
     });
+    // Same rule as the paywall: only trial, subscribers and admins get paid AI replies.
+    const { data: u } = await sb.auth.getUser();
+    if (!u?.user) {
+      return new Response(JSON.stringify({ error: "login required" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const [{ data: plan }, { data: admin }, { data: subscribed }] = await Promise.all([
+      sb.rpc("get_effective_plan", { _user_id: u.user.id }),
+      sb.rpc("is_admin"),
+      sb.rpc("has_active_subscription", { user_uuid: u.user.id, check_env: "live" }),
+    ]);
+    if (plan !== "trial" && plan !== "lifetime" && admin !== true && subscribed !== true) {
+      return new Response(JSON.stringify({ roast: null, limited: true, reason: "plan" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const { data: allowed } = await sb.rpc("consume_ai_quota", { _kind: "roast", _limit: DAILY_ROAST_LIMIT });
     if (allowed !== true) {
       return new Response(JSON.stringify({ roast: null, limited: true }), {

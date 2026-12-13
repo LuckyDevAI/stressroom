@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Loader2, Download } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
+import { toCsv } from "@/lib/csv";
 
 interface Payment {
   id: string;
@@ -48,13 +49,11 @@ const Payments = () => {
   }, []);
 
   const exportCsv = () => {
-    const header = "data,utente,provider,transazione,importo,valuta,stato\n";
-    const body = rows
-      .map((r) =>
-        [r.created_at, r.email ?? r.user_id, r.provider, r.transaction_id ?? "", (r.amount_cents / 100).toFixed(2), r.currency, r.status].join(",")
-      )
-      .join("\n");
-    const blob = new Blob([header + body], { type: "text/csv" });
+    const csv = toCsv(
+      ["data", "utente", "provider", "transazione", "importo", "valuta", "stato"],
+      rows.map((r) => [r.created_at, r.email ?? r.user_id, r.provider, r.transaction_id ?? "", (r.amount_cents / 100).toFixed(2), r.currency, r.status]),
+    );
+    const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
